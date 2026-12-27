@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {categories, site} from '../site/site.config.mjs';
+import {calculatorPage, ownersStrip, CALC_PATH} from './owners.mjs';
 import {countWords, escapeHtml, parseFrontMatter, renderInline, renderMarkdown, smartQuotes} from './markdown.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -98,7 +99,7 @@ ${ld}
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${site.name} home"><img src="/assets/icon.svg" alt="" width="34" height="34"><span>howloop</span></a>
-    <nav class="primary-nav" aria-label="Topics">${nav}<a href="/about/">About</a></nav>
+    <nav class="primary-nav" aria-label="Topics">${nav}<a href="${CALC_PATH}">For owners</a><a href="/about/">About</a></nav>
   </div>
 </header>
 <main id="main">
@@ -112,6 +113,7 @@ ${body}
     </div>
     <nav aria-label="Site">
       <a href="/articles/">All articles</a>
+      <a href="${CALC_PATH}">Break-even calculator</a>
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
       <a href="/editorial-policy/">Editorial policy</a>
@@ -247,6 +249,7 @@ function homePage(articles, version) {
 </section>
 <div class="wrap">
 <section aria-labelledby="start-here"><h2 id="start-here" class="kicker">Start here</h2><div class="grid">${featured.map(card).join('\n')}</div></section>
+${ownersStrip}
 ${sections}
 <section class="about-strip" aria-labelledby="about-strip">
   <h2 id="about-strip">Written in a real kitchen</h2>
@@ -326,6 +329,8 @@ export async function build() {
   for (const category of categories) await writePage(`/topics/${category.id}/`, categoryPage(category, articles, version));
   for (const article of articles) await writePage(article.path, articlePage(article, articles, version));
   for (const page of pages) await writePage(page.path, staticPage(page, version));
+  const owners = [calculatorPage()];
+  for (const page of owners) await writePage(page.pagePath, layout({...page, version}));
   await writePage('/404.html', notFoundPage(articles, version));
 
   const today = new Date().toISOString().slice(0, 10);
@@ -333,6 +338,7 @@ export async function build() {
     {loc: '/', lastmod: today},
     {loc: '/articles/', lastmod: today},
     ...categories.map(c => ({loc: `/topics/${c.id}/`, lastmod: today})),
+    ...owners.map(p => ({loc: p.pagePath, lastmod: today})),
     ...articles.map(a => ({loc: a.path, lastmod: a.updated})),
     ...pages.map(p => ({loc: p.path, lastmod: p.updated || today})),
   ];

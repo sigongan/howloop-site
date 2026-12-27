@@ -57,6 +57,10 @@ Body text. Use :::chef, :::tip or :::safety blocks for callouts.
 
 Keep articles original and useful: at least ~900 words of real explanation, sources for every factual claim, and no invented personal anecdotes or test results. Food-safety statements should match official guidance (FSANZ, USDA FSIS).
 
+## Owners' page
+
+`/owners/break-even/` (free calculator) is built by `scripts/owners.mjs`. The maths lives once in `site/static/assets/break-even.js` and is used by the page, the build and `tests/break-even.test.mjs`. Never put a real venue's recipes, supplier prices or sales on it.
+
 ## AdSense
 
 - Publisher: `ca-pub-9777958537717885` (set in `site/site.config.mjs`). Every page carries the `google-adsense-account` meta tag and the Auto ads script; `dist/ads.txt` is generated from the same ID.
