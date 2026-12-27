@@ -239,6 +239,7 @@ ${crumbs('How we check the label maker')}
 </div>
 <div class="table-wrap"><table><thead><tr><th>Date</th><th>What was wrong</th><th>What to do</th></tr></thead><tbody>
 <tr><td>28 December 2026</td><td>When someone typed an ingredient instead of picking it from the list, the tool warned about a possible allergen but still let them print. Now it won’t print until each question has an answer.</td><td>If you printed a label before 9:30 am on 28 December 2026, Brisbane time, check its “Contains” line against your recipe.</td></tr>
+<tr><td>28 December 2026</td><td>When someone picked an ingredient from the list and then typed a different name over it, the numbers and allergens of the first one stayed, with no warning. Now the tool asks whether to keep or clear them.</td><td>If you renamed an ingredient before 10 am on 28 December 2026, Brisbane time, check its numbers and allergens.</td></tr>
 </tbody></table></div>
 <div class="prose"><h2>Found a mistake?</h2>
 <p>Email <a href="mailto:${site.email}">${site.email}</a>. Tell us what you typed and what you saw.</p></div>
