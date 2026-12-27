@@ -31,7 +31,7 @@ const problems = [];
 const pub = site.adsensePublisher;
 
 // Required pages for trust and policy.
-for (const page of ['/', '/about/', '/contact/', '/privacy/', '/terms/', '/editorial-policy/', '/articles/']) {
+for (const page of ['/', '/about/', '/contact/', '/privacy/', '/terms/', '/editorial-policy/', '/how-we-check/', '/articles/']) {
   if (!(await exists(resolveLink(page)))) problems.push(`Missing required page ${page}`);
 }
 for (const c of categories) {
@@ -59,7 +59,7 @@ for (const file of htmlFiles) {
   const isNotFound = rel === '/404.html';
 
   if (!head.includes(`<meta name="google-adsense-account" content="${pub}">`)) problems.push(`${rel}: missing google-adsense-account meta`);
-  if (!head.includes(`adsbygoogle.js?client=${pub}`)) problems.push(`${rel}: missing AdSense script`);
+  if (head.includes(`adsbygoogle.js?client=${pub}`) !== site.ads) problems.push(`${rel}: AdSense script doesn’t match site.ads`);
   if (!/<title>[^<]{10,}<\/title>/.test(head)) problems.push(`${rel}: missing or very short <title>`);
   const description = head.match(/<meta name="description" content="([^"]*)">/);
   if (!description || description[1].length < 50) problems.push(`${rel}: missing or short meta description`);

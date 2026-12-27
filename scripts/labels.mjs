@@ -89,6 +89,22 @@ const GUIDES = [
   ['calculator', '/nutrition-panel-method/', 'How the nutrition panel is worked out', 'The sums, a worked example and where the ingredient numbers come from.'],
 ];
 
+// Every line here is something the site does and the tests check.
+const PROOF = [
+  ['book-2', 'Built from the official rules', 'Each guide links the government page it comes from.'],
+  ['database', 'Government food data', `${data.foods.length} basics with numbers from the <a href="/nutrition-panel-method/">Australian Food Composition Database</a>.`],
+  ['shield-check', 'Stops on allergens', 'It won’t print while an allergen question is open. <a href="/how-we-check/">How we check it</a>.'],
+  ['lock', 'Your recipe stays with you', 'It is saved in your browser and never sent to us.'],
+];
+// The picture beside the headline is the tool's own output, with notes on what each part does.
+function heroLabel() {
+  const notes = [['<p>Ingredients: ', 'Heaviest first, with allergens in bold'], ['<p class="lab-has">', 'The allergen line, in the official words'], ['<caption>', 'Worked out from your recipe'], ['<p>Sample Bakery, ', 'A street address, not a PO box']];
+  return notes.reduce((html, [at, note]) => {
+    if (html.split(at).length !== 2) throw new Error(`Home label: "${at}" is not on the sample label exactly once.`);
+    return html.replace(at, at.replace('>', ` style="position:relative"><span class="note">${note}</span>`));
+  }, labelHtml(sample));
+}
+
 export function homePage() {
   const number = 'type="number" min="0" step="any" inputmode="decimal"';
   const STEPS = ['Your recipe', 'Finished food', 'Rest of the label', 'Before you print'];
@@ -106,16 +122,18 @@ export function homePage() {
         <a class="btn-primary" href="#form">Start a label</a><a class="btn" href="/do-i-need-a-label/">Do I need a label?</a>
       </div>
     </div>
-    <div class="basis-5/12 self-end max-lg:hidden" aria-hidden="true"><div class="pouch"><div class="pouch-label">${labelHtml(sample)}</div></div></div>
+    <div class="hero-label basis-5/12 py-12 max-lg:hidden" aria-hidden="true">${heroLabel()}</div>
   </div>
+  <ul class="proof mx-auto max-w-7xl px-4 sm:px-6">${PROOF.map(([i, name, text]) => `<li><span>${icon(i, 'size-6')}</span><div><p>${name}</p><p>${text}</p></div></li>`).join('')}</ul>
 </section>
-<div class="mx-auto max-w-7xl sm:px-6 lg:relative lg:-mt-6" id="maker">
+<div class="mx-auto max-w-7xl sm:px-6 lg:relative" id="maker">
 <div class="maker">
   <form id="form" class="maker-in" autocomplete="off">
     <ol class="steps">${STEPS.map((t, k) => `<li><button type="button" data-step="${k + 1}"${k ? '' : ' aria-current="step"'}><i>${k + 1}</i>${t}</button></li>`).join('')}</ol>
     <noscript><style>.step[hidden] { display: block !important; }</style><p class="callout callout-safety">The label maker needs JavaScript. The guides below work without it.</p></noscript>
     ${step(1, `<div class="calc-head">${name(1)}<button type="button" id="clear">Start empty</button></div>
       <p class="small sample-note">This opens with a sample, not a real product. Change anything, or start empty.</p>
+      <div class="cleared" id="cleared" role="status" hidden><p></p><button type="button" id="undo">Undo</button></div>
       <div class="step-one fields">${f('product', 'What is the food?', 'maxlength="80"').replace('<label ', '<label style="grid-column:1/-1" ')}</div>
       <h3 id="ing-name">Ingredients in the batch</h3>
       <p class="small" style="margin:0">Weigh everything in grams. Pick a common ingredient from the list, or type your own and copy the numbers from its pack.</p>
@@ -171,9 +189,10 @@ ${packShown ? `<div class="wrap">${packSection()}</div>` : ''}
   <div class="grid gap-4 md:grid-cols-6 md:gap-6">
     ${GUIDES.map(([i, href, name, text], k) => `<div class="card ${k < 2 ? 'md:col-span-3' : 'md:col-span-2'}"><span class="mb-5 text-primary">${icon(i, 'size-10')}</span><h3><a href="${href}">${name}</a></h3><p>${text}</p><span class="mt-auto pt-4 text-primary">${icon('arrow-right', 'size-5')}</span></div>`).join('\n    ')}
   </div>
-  <div class="mx-auto mt-12 flex max-w-4xl items-start gap-4 rounded-lg border border-line bg-white p-6 md:p-8">
-    <span class="mt-0.5 flex-none text-primary">${icon('info-circle', 'size-7')}</span>
-    <div><h2 class="text-xl font-bold">What this tool does not do</h2>
+  <div class="mt-12 grid gap-4 md:grid-cols-2 md:gap-6">
+    <div class="rounded-lg border border-line bg-white p-6 md:p-8"><h2 class="text-xl font-bold">Who makes this</h2>
+    <p class="mt-2 text-muted">Howloop is an independent website run from Queensland. It isn’t a government service. AI tools do much of the building and checking, and no food scientist has signed it off. So every rule shows its official source, and you can read <a class="font-medium text-primary underline" href="/how-we-check/">what we test and what we have had to fix</a>.</p></div>
+    <div class="rounded-lg border border-line bg-white p-6 md:p-8"><h2 class="text-xl font-bold">What this tool does not do</h2>
     <p class="mt-2 text-muted">It doesn’t draw the kangaroo country of origin label, which most foods other than biscuits, snacks and confectionery need. The government has a <a class="font-medium text-primary underline" href="https://business.gov.au/foodlabels">free tool for that</a>. It doesn’t work out shelf life, check health claims or replace a lab test. It covers Australia only.</p></div>
   </div>
 </div></section>
@@ -191,6 +210,42 @@ ${packShown ? `<div class="wrap">${packSection()}</div>` : ''}
       publisher: {'@type': 'Organization', name: site.name, url: site.url},
     }],
   };
+}
+
+// What is tested, what isn't, and what went wrong. Keep the list true: each line has a test behind it.
+export function checkPage() {
+  const body = `<div class="wrap article-wrap">
+${crumbs('How we check the label maker')}
+<article class="article"><header class="article-header"><h1>How we check the label maker</h1><p class="dek">What we test, what nobody has checked, and what we have had to fix.</p></header>
+<div class="prose">
+<h2>What we test every time the site changes</h2>
+<ul>
+  <li><strong>The sums:</strong> every figure on the sample label is worked out a second way and compared.</li>
+  <li><strong>Weight lost in the oven:</strong> this step gives the same answer as the worked example that Food Standards Australia New Zealand publishes for its own calculator.</li>
+  <li><strong>Rounding:</strong> about 27,000 values are checked against exact arithmetic.</li>
+  <li><strong>Allergens:</strong> each of the ${ALLERGENS.length} names is checked in the ingredient list and after “Contains”.</li>
+  <li><strong>Open allergen questions:</strong> a label can’t print while one is left. We test plurals, other spellings, pack text and common names in other languages.</li>
+</ul>
+<h2>What nobody has checked</h2>
+<ul>
+  <li>No food scientist, lawyer or government body has approved Howloop.</li>
+  <li>We haven’t compared whole recipes with the government’s own calculator or with a lab test.</li>
+  <li>The tool can’t see your packs. If you leave out an ingredient, it can’t know.</li>
+</ul>
+<p>Ask your council’s food safety team to look at your label before you sell.</p>
+<h2>Check a label by hand</h2>
+<p>The <a href="/nutrition-panel-method/">nutrition panel page</a> shows each step with real numbers, so you can repeat it on paper.</p>
+<h2>Corrections</h2>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>What was wrong</th><th>What to do</th></tr></thead><tbody>
+<tr><td>28 December 2026</td><td>When someone typed an ingredient instead of picking it from the list, the tool warned about a possible allergen but still let them print. Now it won’t print until each question has an answer.</td><td>If you printed a label before 9:30 am on 28 December 2026, Brisbane time, check its “Contains” line against your recipe.</td></tr>
+</tbody></table></div>
+<div class="prose"><h2>Found a mistake?</h2>
+<p>Email <a href="mailto:${site.email}">${site.email}</a>. Tell us what you typed and what you saw.</p></div>
+${sources('npcCalc', 'std128', 'qldAllergen', 'afcd')}
+<p class="mt-8"><a class="button" href="/">Make a label</a></p>
+</article></div>`;
+  return {title: 'How we check the label maker', description: 'What Howloop tests in its Australian food label maker, what nobody has checked, and every correction we have made.', pagePath: '/how-we-check/', body};
 }
 
 export function needPage() {

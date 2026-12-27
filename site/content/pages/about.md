@@ -16,11 +16,11 @@ AI tools do much of the building, research and checking. No food scientist or la
 
 ## How the tool is checked
 
-The sums and the label wording are tested automatically every time the site changes. The nutrition numbers in the starter list come from the government's food composition database. The [method page](/nutrition-panel-method/) shows each step, so you can check a label by hand.
+The sums and the label wording are tested automatically every time the site changes. The nutrition numbers in the starter list come from the government's food composition database. The [method page](/nutrition-panel-method/) shows each step, so you can check a label by hand. We also keep a list of [what we test and what we have had to fix](/how-we-check/).
 
 ## How it makes money
 
-The label maker is free. The site may show ads, and it may sell extra tools to people who print labels every week. Nobody pays to be mentioned here.
+The label maker is free, and there are no ads on the site now. We may add ads later, and we may sell extra tools to people who print labels every week. Nobody pays to be mentioned here.
 
 ## The kitchen guides
 

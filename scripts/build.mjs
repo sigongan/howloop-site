@@ -5,7 +5,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {categories, site} from '../site/site.config.mjs';
 import {calculatorPage, CALC_PATH} from './owners.mjs';
-import {allergenPage, examplePage, homePage, marketPage, methodPage, needPage} from './labels.mjs';
+import {allergenPage, checkPage, examplePage, homePage, marketPage, methodPage, needPage} from './labels.mjs';
 import {icon} from './icons.mjs';
 import {countWords, escapeHtml, parseFrontMatter, renderInline, renderMarkdown, smartQuotes} from './markdown.mjs';
 
@@ -67,9 +67,9 @@ const formatDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-AU
 
 const NAV = [['/', 'Label maker'], ['/do-i-need-a-label/', 'Do I need a label?'], ['/allergen-names/', 'Allergen names'], ['/nutrition-panel-method/', 'Nutrition panel']];
 const FOOT = [
-  ['Label maker', [['/food-label-example/', 'Food label example'], ['/market-stall-food-labels/', 'Food labels for market stalls'], ['/do-i-need-a-label/', 'Do I need a label?'], ['/allergen-names/', 'Allergen names'], ['/nutrition-panel-method/', 'Nutrition panel'], [CALC_PATH, 'Break-even calculator']]],
-  ['Kitchen guides', [['/articles/', 'All articles'], ...categories.map(c => [`/topics/${c.id}/`, c.name])]],
-  ['About', [['/about/', 'About'], ['/contact/', 'Contact'], ['/editorial-policy/', 'Editorial policy'], ['/privacy/', 'Privacy policy'], ['/terms/', 'Terms of use'], ['/feed.xml', 'RSS']]],
+  ['Label maker', [['/food-label-example/', 'Food label example'], ['/market-stall-food-labels/', 'Food labels for market stalls'], ['/do-i-need-a-label/', 'Do I need a label?'], ['/allergen-names/', 'Allergen names'], ['/nutrition-panel-method/', 'Nutrition panel']]],
+  ['Also here', [[CALC_PATH, 'Break-even calculator'], ['/articles/', 'Kitchen guides']]],
+  ['About', [['/about/', 'About'], ['/how-we-check/', 'How we check it'], ['/contact/', 'Contact'], ['/editorial-policy/', 'Editorial policy'], ['/privacy/', 'Privacy policy'], ['/terms/', 'Terms of use'], ['/feed.xml', 'RSS']]],
 ];
 const MENU = `const b=document.getElementById('menu'),n=document.getElementById('nav');b.onclick=()=>{const o=n.classList.toggle('max-lg:hidden');b.setAttribute('aria-expanded',String(!o))};n.onclick=e=>{if(e.target.closest('a')){n.classList.add('max-lg:hidden');b.setAttribute('aria-expanded','false')}}`;
 
@@ -86,8 +86,8 @@ function layout({title, description, pagePath, body, ogType = 'website', jsonLd 
 <link rel="canonical" href="${absolute(pagePath)}">
 ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
 <meta name="google-adsense-account" content="${site.adsensePublisher}">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsensePublisher}" crossorigin="anonymous"></script>
-<meta property="og:site_name" content="${site.name}">
+${site.ads ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsensePublisher}" crossorigin="anonymous"></script>
+` : ''}<meta property="og:site_name" content="${site.name}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description)}">
@@ -299,7 +299,7 @@ export async function build() {
     .replace(/(["'])(\/assets\/[\w-]+\.(?:js|json|svg))\1/g, `$1$2?v=${version}$1`)
     .replace(/from '(\.\/[\w-]+\.js)'/g, `from '$1?v=${version}'`);
 
-  const tools = [homePage(), examplePage(), marketPage(), needPage(), allergenPage(), methodPage(), calculatorPage()];
+  const tools = [homePage(), examplePage(), marketPage(), needPage(), allergenPage(), methodPage(), checkPage(), calculatorPage()];
   for (const page of tools) await writePage(page.pagePath, layout({...page, version}));
   await writePage('/articles/', allArticlesPage(articles, version));
   for (const category of categories) await writePage(`/topics/${category.id}/`, categoryPage(category, articles, version));

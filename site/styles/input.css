@@ -196,11 +196,15 @@
   .parts li::before { content: counter(part); @apply mt-0.5 grid size-6 flex-none place-items-center rounded-full bg-primary text-xs font-bold text-white; }
   .maker #to-print { @apply mt-4 w-full max-lg:hidden; }
 
-  /* The picture beside the headline: a kraft pouch carrying the live sample label */
-  .pouch { position: relative; width: 25.5rem; margin: 2.6rem auto -7.5rem; padding: 4.6rem 0 6rem; border-radius: 10px 10px 0 0; transform: rotate(4deg) scale(.86); transform-origin: 50% 0; background: linear-gradient(90deg, rgba(70,40,5,.28), rgba(70,40,5,0) 9%, rgba(255,255,255,.22) 26%, rgba(255,255,255,0) 48%, rgba(70,40,5,.05) 80%, rgba(70,40,5,.3)), #c99f68; box-shadow: 0 30px 50px -20px rgba(50,30,5,.45); }
-  .pouch::before { content: ""; position: absolute; inset: 0 0 auto; height: 2rem; border-radius: 10px 10px 0 0; background: repeating-linear-gradient(0deg, rgba(70,40,5,.16) 0 1px, transparent 1px 4px); border-bottom: 1px solid rgba(70,40,5,.25); }
-  .pouch::after { content: ""; position: absolute; inset: 2.9rem .6rem auto; height: 5px; border-radius: 3px; background: linear-gradient(rgba(70,40,5,.3), rgba(255,255,255,.35)); }
-  .pouch-label .lab { border-color: transparent; border-radius: 3px; box-shadow: 0 1px 3px rgba(50,30,5,.4); }
+  /* Facts under the headline. Each one is something the tests check. */
+  .proof { @apply grid grid-cols-2 gap-x-4 gap-y-3 pb-8 lg:grid-cols-4 lg:gap-x-8 lg:pb-10; }
+  .proof li { @apply flex items-start gap-3; }
+  .proof li > span { @apply mt-0.5 flex-none text-primary; }
+  .proof p { @apply text-sm text-muted text-pretty max-sm:hidden; }
+  .proof p:first-child { @apply block text-[0.95rem] font-semibold leading-snug text-heading; }
+  .proof a { @apply text-primary underline; }
+  .cleared { @apply my-4 flex items-center justify-between gap-3 rounded-lg bg-tint py-2 pr-2 pl-4 text-sm; }
+  .cleared + .step-one { @apply mt-0; }
 
   #pack-tools { @apply mt-6 grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] items-end gap-3 border-t border-line pt-5; }
   .pack { @apply mt-12 grid gap-8 rounded-2xl border border-primary bg-white p-8 ring-1 ring-primary lg:grid-cols-[1.5fr_1fr]; }
@@ -252,6 +256,13 @@
 .lab, .lab * { letter-spacing: normal; }
 .lab .lab-open { border: .3mm dashed #92400e; background: #fffbeb; color: #7c2d12; font-weight: 700; padding: 1mm; }
 .lab .lab-ing + p { margin-top: 1.5mm; }
+.lab .lab-ghost { color: #5b6963; border-bottom: .25mm dashed #b6c4bd; padding-bottom: .6mm; }
+.lab .lab-ghost-panel { border: .25mm dashed #b6c4bd; padding: 5mm 2mm; margin: 1.5mm 0; text-align: center; }
+.hero-label .lab { margin: 0; border-radius: 6px; border-color: #c9d6cf; box-shadow: 0 1px 2px rgba(9, 40, 28, .1), 0 24px 48px -18px rgba(9, 40, 28, .35); }
+.note { position: absolute; top: 0; left: calc(100% + 3mm + 34px); width: 9.5rem; font: 500 .875rem/1.35 "Inter Variable", sans-serif; color: #17211c; text-align: left; overflow-wrap: normal; }
+.note::before { content: ""; position: absolute; top: .6em; right: calc(100% + 8px); width: 36px; border-top: 2px solid #047857; }
+.note::after { content: ""; position: absolute; top: calc(.6em - 3px); right: calc(100% + 40px); width: 8px; height: 8px; border-radius: 50%; background: #047857; }
+@media (max-width: 1279px) { .note { display: none; } }
 .lab .lab-made { margin-top: 1mm; font-size: 6pt; }
 /* Label pack: A4 label paper and the allergen sheet */
 .a4 { position: relative; width: 210mm; height: 296.8mm; overflow: hidden; background: #fff; }

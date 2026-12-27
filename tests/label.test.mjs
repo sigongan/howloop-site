@@ -198,6 +198,15 @@ test('an empty label shows no half sentences, and the name is compared with the 
   assert.doesNotMatch(problems({...ready, product: 'Nut free cookies'}).check.join(), /points to/);
 });
 
+test('the grey hints for empty parts show in the preview only', () => {
+  const none = {ingredients: [], panel: true};
+  assert.equal((labelHtml(none, {ghost: true}).match(/class="lab-ghost/g) || []).length, 7);
+  assert.doesNotMatch(labelHtml(none), /lab-ghost/);
+  assert.equal(labelHtml(SAMPLE(foods), {ghost: true}), labelHtml(SAMPLE(foods)));
+  // Every hinted part also stops the print.
+  assert.equal(problems(none).stop.length, 8);
+});
+
 test('the label question gives the right answer', () => {
   assert.equal(need({sell: 'away', small: 'no'}), null);
   assert.match(need({sell: 'away', small: 'no', claim: 'no'}).title, /^Yes/);

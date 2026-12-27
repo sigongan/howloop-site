@@ -201,7 +201,9 @@ export function dateText(iso) {
 }
 
 // credit: the small line on labels made without the label pack. It is only used once the pack can be bought.
-export function labelHtml(p, {credit = false} = {}) {
+// ghost: the preview on the page names the parts that are still empty. They never print, because the same parts stop the print.
+export function labelHtml(p, {credit = false, ghost = false} = {}) {
+  const hint = (missing, text, cls = '') => ghost && missing ? `<p class="lab-ghost${cls}">${text}</p>` : '';
   const ings = ordered(p.ingredients || []);
   const row = (a, b) => b ? `<p><span>${a}</span> ${b}</p>` : '';
   let panel = '';
@@ -215,13 +217,13 @@ ${NUTRIENTS.map(([n, u], k) => `<tr><th scope="row"${n[0] === '-' ? ' class="in"
   }
   const al = contains(ings), left = open(p);
   return `<div class="lab" style="--w:${[62, 80, 100].includes(Number(p.width)) ? Number(p.width) : 80}mm">
-<p class="lab-name">${esc(p.product)}</p>
-<p class="lab-net">${num(p.pack) ? `${esc(num(p.pack))} g net` : ''}</p>
-<div class="lab-ing">${ings.length ? `<p>Ingredients: ${ings.map(i => ingredientHtml(i, ings)).join(', ')}.</p>` : ''}
-${left.length ? `<p class="lab-open">Allergen line not ready. Still to answer: ${esc(left.map(i => i.name.trim()).join(', '))}.</p>` : al.length ? `<p class="lab-has"><b>Contains ${esc(al.join(', '))}.</b></p>` : ''}</div>
-${panel}
-${row(p.dateType === 'use' ? 'Use by' : 'Best before', esc(dateText(p.date)))}${row('Batch', esc(p.lot))}${row('', esc(p.storage))}${row('', esc(p.origin))}${row('', esc(p.extra))}
-<p>${esc(p.business)}${p.business && p.address ? ', ' : ''}${esc(p.address)}</p>${credit ? '\n<p class="lab-made">Made with howloop.how</p>' : ''}
+${hint(!(p.product || '').trim(), 'Name of the food', ' lab-name') || `<p class="lab-name">${esc(p.product)}</p>`}
+${hint(!num(p.pack), 'Net weight') || `<p class="lab-net">${num(p.pack) ? `${esc(num(p.pack))} g net` : ''}</p>`}
+<div class="lab-ing">${ings.length ? `<p>Ingredients: ${ings.map(i => ingredientHtml(i, ings)).join(', ')}.</p>` : hint(true, 'Ingredients, heaviest first')}
+${left.length ? `<p class="lab-open">Allergen line not ready. Still to answer: ${esc(left.map(i => i.name.trim()).join(', '))}.</p>` : al.length ? `<p class="lab-has"><b>Contains ${esc(al.join(', '))}.</b></p>` : hint(!ings.length, 'Contains, then each allergen')}</div>
+${panel || hint(p.panel !== false, 'Nutrition panel, once steps 1 and 2 are filled in', ' lab-ghost-panel')}
+${hint(!p.date, 'Date')}${row(p.dateType === 'use' ? 'Use by' : 'Best before', esc(dateText(p.date)))}${row('Batch', esc(p.lot))}${row('', esc(p.storage))}${row('', esc(p.origin))}${row('', esc(p.extra))}
+${hint(!(p.business || '').trim() && !(p.address || '').trim(), 'Business name and street address') || `<p>${esc(p.business)}${p.business && p.address ? ', ' : ''}${esc(p.address)}</p>`}${credit ? '\n<p class="lab-made">Made with howloop.how</p>' : ''}
 </div>`;
 }
 

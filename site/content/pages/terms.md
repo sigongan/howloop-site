@@ -39,7 +39,7 @@ Please do not republish whole articles or substantial parts of them, or use the 
 
 ## Advertising and external links
 
-Howloop shows advertising provided by Google. Ads are selected by Google, not by us, and their appearance is not an endorsement. Links to other websites are provided for reference; we are not responsible for their content.
+There are no ads on Howloop now. If we show ads from Google later, Google selects them, not us, and their appearance is not an endorsement. Links to other websites are provided for reference; we are not responsible for their content.
 
 ## Changes
 

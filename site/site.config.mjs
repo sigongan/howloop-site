@@ -6,6 +6,8 @@ export const site = {
   description: 'Free food label maker for home bakers, market stalls and small food makers in Australia. Turns a recipe into an ingredient list, allergen line and nutrition panel.',
   email: 'hello@howloop.how',
   adsensePublisher: 'ca-pub-9777958537717885',
+  // No ads are shown, so no ad code is loaded. Turn this on, and change the privacy, terms and editorial pages, before asking Google for a review.
+  ads: false,
   locale: 'en-AU',
   // The paid label pack stays off the site until both values are filled in.
   pack: {price: 19, checkoutUrl: '', organizationId: ''},

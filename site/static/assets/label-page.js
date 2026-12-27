@@ -67,7 +67,7 @@ function drawAsks() {
   }
 }
 function draw() {
-  $('label').firstElementChild.innerHTML = label();
+  $('label').firstElementChild.innerHTML = labelHtml(p, {credit: credit(), ghost: true});
   const {stop, check} = problems(p);
   const list = (t, xs) => xs.length ? `<p class="callout-title">${t}</p><ul>${xs.map(x => `<li><button type="button" data-step="${stepOf(x)}">${esc(x)}</button></li>`).join('')}</ul>` : '';
   $('left').innerHTML = list('Still needed', stop) + list('Check these', check);
@@ -95,7 +95,7 @@ if ('IntersectionObserver' in window) {
   });
   watch.observe($('label')); watch.observe($('form'));
 }
-$('peek').addEventListener('click', () => { $('big-label').innerHTML = label(); $('big').showModal(); });
+$('peek').addEventListener('click', () => { $('big-label').innerHTML = $('label').firstElementChild.innerHTML; $('big').showModal(); });
 $('big').addEventListener('click', e => { if (e.target === $('big')) $('big').close(); });
 
 $('form').addEventListener('submit', e => e.preventDefault());
@@ -153,7 +153,16 @@ $('add').addEventListener('click', () => {
   p.ingredients.push(blank()); drawRows(); changed();
   $('rows').lastElementChild.querySelector('[data-f="name"]').focus();
 });
-$('clear').addEventListener('click', () => { const keep = isSample ? {} : {business: p.business, address: p.address}; p = {...empty(), ...keep}; fill(); changed(); go(1, false); $('product').focus(); });
+let undo = null;
+$('clear').addEventListener('click', () => {
+  const keep = isSample ? {} : {business: p.business, address: p.address};
+  undo = {p, isSample};
+  p = {...empty(), ...keep}; fill(); changed(); go(1, false);
+  $('cleared').firstElementChild.textContent = keep.business || keep.address ? 'Cleared. Your business name and address are still there.' : 'Cleared.';
+  $('cleared').hidden = false;
+  $('product').focus();
+});
+$('undo').addEventListener('click', () => { p = undo.p; fill(); changed(); isSample = undo.isSample; draw(); if (isSample) localStorage.removeItem(KEY); $('cleared').hidden = true; $('clear').focus(); });
 $('width').addEventListener('change', e => { p.width = e.target.value; if (!isSample) write(KEY, p); draw(); });
 $('checked').addEventListener('change', draw);
 

@@ -2,7 +2,7 @@
 title: Editorial policy
 description: How Howloop researches and checks its tools and guides, uses AI, handles food safety and corrects mistakes.
 dek: How Howloop is made and how we keep it accurate.
-updated: 2026-11-18
+updated: 2026-12-28
 ---
 ## Who is responsible
 
@@ -10,9 +10,9 @@ Howloop is an independent website run from Queensland, Australia, and is respons
 
 ## The label maker
 
-The label maker follows the Food Standards Code and guides from Australian food authorities. Each rule page lists its sources and the date we checked them. The sums and the label wording are tested automatically before every change goes live.
+The label maker follows the Food Standards Code and guides from Australian food authorities. Each rule page lists its sources and the date we checked them. The sums and the label wording are tested automatically every time the site changes. [How we check it](/how-we-check/) lists the tests and every correction.
 
-## How topics are chosen
+## The kitchen guides: how topics are chosen
 
 We write about questions that come up in real cooking: kitchen rules that are repeated without explanation, common mistakes and their causes, and food myths that deserve a closer look. We favour evergreen topics — things that will still be useful in five years — over news.
 
@@ -34,4 +34,4 @@ If you think we got something wrong, please [contact us](/contact/). We review e
 
 ## Independence and advertising
 
-Howloop is supported by display advertising served by Google AdSense. Advertisers have no influence over what we write, and ads are not endorsements. We do not publish sponsored articles or accept payment for coverage. If that ever changes, the content will be clearly labelled.
+There are no ads on Howloop now. If we add them, advertisers will have no influence over what we write, and an ad will not be an endorsement. We do not publish sponsored articles or accept payment for coverage. If that ever changes, the content will be clearly labelled.

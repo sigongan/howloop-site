@@ -1,6 +1,6 @@
 ---
 title: Privacy policy
-description: How howloop.how handles information, including cookies used by Google AdSense advertising and how to opt out of personalised ads.
+description: How howloop.how handles information. Recipes stay in your browser, there are no accounts and there are no ads on the site now.
 dek: What information this site handles, who else receives it and the choices you have.
 updated: 2026-12-28
 ---
@@ -22,14 +22,14 @@ The site is hosted by Cloudflare. Like any web host, Cloudflare necessarily proc
 
 ## Advertising and cookies
 
-Howloop uses **Google AdSense** to show advertising, which helps pay for the site. Google and its partners may use cookies, web beacons, device identifiers and similar technologies to serve and measure ads.
+**There are no ads on Howloop now, and our pages load no advertising code.** We may add **Google AdSense** later to help pay for the site. This is what would change, and we will update this page before it does. Google and its partners may use cookies, web beacons, device identifiers and similar technologies to serve and measure ads.
 
 - Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.
 - Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the internet.
 - You can opt out of personalised advertising by visiting Google's [My Ad Center](https://myadcenter.google.com/) or [Ads Settings](https://adssettings.google.com/).
 - You can also opt out of some third-party vendors' use of cookies for personalised advertising at [www.aboutads.info/choices](https://www.aboutads.info/choices/) (United States) or [www.youronlinechoices.eu](https://www.youronlinechoices.eu/) (Europe).
 
-If you opt out, you may still see ads, but they will be less tailored to you — for example, based on the page you are reading rather than your browsing history.
+If you opt out, you may still see ads once we show them, but they will be less tailored to you — for example, based on the page you are reading rather than your browsing history.
 
 To learn more about how Google uses information from sites that use its services, see [How Google uses information from sites or apps that use our services](https://policies.google.com/technologies/partner-sites).
 
