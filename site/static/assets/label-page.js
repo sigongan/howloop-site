@@ -41,7 +41,7 @@ function go(n, focus = true) {
   for (let k = 1; k <= 4; k++) $(`step-${k}`).hidden = k !== n;
   if (!focus) return;
   const top = $('form').getBoundingClientRect().top;
-  if (top < 0) window.scrollTo({top: window.scrollY + top - 8, behavior: 'instant'});
+  if (top < 84) window.scrollTo({top: window.scrollY + top - 84, behavior: 'instant'}); // clears the sticky header
   $(`step-${n}-name`).focus({preventScroll: true});
 }
 $('form').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) go(Number(b.dataset.step)); });

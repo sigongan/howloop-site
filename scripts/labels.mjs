@@ -142,7 +142,7 @@ export function homePage() {
 <dialog class="big" id="big" aria-label="Your label"><form method="dialog"><span>Your label</span><button aria-label="Close">×</button></form><div class="scroll"><div class="roll" id="big-label"></div></div></dialog>
 </div>
 ${packShown ? `<div class="wrap">${packSection()}</div>` : ''}
-<section class="wrap scroll-mt-20 py-14 md:py-20" aria-labelledby="has">
+<section class="wrap py-14 md:py-20" aria-labelledby="has">
   <div class="headline"><h2 class="text-3xl font-bold leading-tighter tracking-tighter md:text-4xl" id="has">What goes on the label</h2>
   <p class="mt-4 text-xl text-muted text-pretty">Packaged food sold in a shop, at a market or online in Australia generally needs all of these:</p></div>
   <ul class="mx-auto grid max-w-5xl gap-x-12 gap-y-7 sm:grid-cols-2">
@@ -214,7 +214,7 @@ ${crumbs('Do I need a label?')}
 <p>A label is one part of selling food. Most sellers also need to tell the council or get a licence before the first sale, and the rules differ between states. Ask your council which one applies to you.</p>
 </div>
 ${sources('nsw', 'qldBuster', 'geelong', 'fund')}
-<p><a class="button" href="/">Make a label</a></p>
+<p class="mt-8"><a class="button" href="/">Make a label</a></p>
 </article></div>
 <script type="module" src="/assets/need-page.js"></script>`;
   return {title: 'Do I need a food label? Australian rules for small sellers', description: 'Three questions that tell home bakers, market stalls and small food makers in Australia whether they need a food label and a nutrition panel.', pagePath: '/do-i-need-a-label/', body};
@@ -254,7 +254,7 @@ ${ALLERGENS.map(a => `<tr><td><strong>${[a.list, ...(a.also || [])].join(' or ')
 <p>“May contain” is a voluntary warning about traces from shared equipment. It never replaces the “Contains” line for something that is in the recipe. The label maker leaves it out unless you type it yourself.</p>
 </div>
 ${sources('qldAllergen', 'qldBuster', 'geelong')}
-<p><a class="button" href="/">Make a label</a></p>
+<p class="mt-8"><a class="button" href="/">Make a label</a></p>
 </article></div>`;
   return {title: 'Allergen names for Australian food labels', description: 'The exact allergen words Australian food labels must use, in the ingredient list and after “Contains”, with common ingredients that hide them.', pagePath: '/allergen-names/', body};
 }
@@ -285,7 +285,7 @@ ${crumbs('How the nutrition panel is worked out')}
 <p>The government’s free <a href="https://www.foodstandards.gov.au/business/labelling/nutrition-panel-calculator">Nutrition Panel Calculator</a> has many more ingredients, and you can type its results in here. Deep-fried, fermented, brined and strained foods are hard to work out from a recipe, because fat, salt or sugar moves in or out. A lab test is safer for those.</p>
 </div>
 ${sources('std128', 'npcCalc', 'npc', 'afcd')}
-<p><a class="button" href="/">Make a label</a></p>
+<p class="mt-8"><a class="button" href="/">Make a label</a></p>
 </article></div>`;
   return {title: 'How the nutrition panel is worked out', description: 'How to turn a recipe into an Australian nutrition information panel: the four steps, a worked example and where the ingredient numbers come from.', pagePath: '/nutrition-panel-method/', body};
 }
