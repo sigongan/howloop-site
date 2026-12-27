@@ -178,6 +178,18 @@
   .roll { width: max-content; margin-inline: auto; }
   .roll .lab { border-radius: 6px; box-shadow: 0 1px 2px rgba(9, 40, 28, .12), 0 14px 30px -12px rgba(9, 40, 28, .35); }
   .maker-stick > .small { @apply mt-4; }
+
+  /* Label example page: the label stays beside the numbered list */
+  .example, .example .article { @apply max-w-5xl; }
+  .example .article > :not(.example-grid) { @apply max-w-3xl; }
+  .example-grid { @apply grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14; }
+  .example-label { @apply rounded-2xl bg-[#e8f1ec] px-3 py-6 sm:p-8 lg:sticky lg:top-24; }
+  .example-label .roll { width: 100%; max-width: 100mm; }
+  .example-label .lab { width: 100%; }
+  .example-grid h2 { @apply mb-6 text-2xl font-bold tracking-tight md:text-3xl; }
+  .parts { @apply space-y-4; counter-reset: part; list-style: none; }
+  .parts li { @apply flex items-start gap-3 leading-relaxed; counter-increment: part; }
+  .parts li::before { content: counter(part); @apply mt-0.5 grid size-6 flex-none place-items-center rounded-full bg-primary text-xs font-bold text-white; }
   .maker #to-print { @apply mt-4 w-full max-lg:hidden; }
 
   /* The picture beside the headline: a kraft pouch carrying the live sample label */
@@ -234,6 +246,7 @@
 .lab td:not([colspan]), .lab .h th:not(:first-child) { text-align: right; white-space: nowrap; }
 .lab .h th { border-top: .2mm solid #000; border-bottom: .2mm solid #000; } .lab .in { padding-left: 3mm; }
 .lab, .lab * { letter-spacing: normal; }
+.example-label .mark { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; margin-right: .3em; border-radius: 50%; background: #047857; color: #fff; font: 700 7.5pt/1 Arial, Helvetica, sans-serif; vertical-align: middle; }
 .lab table { border-collapse: collapse; width: 100%; } .lab sup { all: revert; }
 
 @media print {

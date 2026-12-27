@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {ALLERGENS, SAMPLE, contains, ingredientHtml, labelHtml, per100, problems, servings, show, suspects} from '../site/static/assets/label.js';
-import {methodPage} from '../scripts/labels.mjs';
+import {examplePage, methodPage} from '../scripts/labels.mjs';
 import {need} from '../site/static/assets/need.js';
 
 const {foods} = JSON.parse(await readFile(new URL('../site/static/assets/ingredients.json', import.meta.url)));
@@ -146,4 +146,11 @@ test('the label question gives the right answer', () => {
   assert.match(need({sell: 'away', small: 'yes', claim: 'no'}).lines.join(' '), /No nutrition panel/);
   assert.match(need({sell: 'away', small: 'yes', claim: 'yes'}).lines.join(' '), /A nutrition panel, because/);
   for (const sell of ['same', 'front', 'fund']) assert.match(need({sell, small: 'no', claim: 'no'}).title + need({sell, small: 'no', claim: 'no'}).lines[0], /^No.*allergens/);
+});
+
+test('the label example has one number for each part in its list', () => {
+  const {body} = examplePage();
+  const marks = [...body.matchAll(/class="mark" aria-hidden="true">(\d+)</g)].map(m => Number(m[1]));
+  assert.deepEqual(marks, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.equal(body.split('<li><p><strong>').length - 1, 12);
 });

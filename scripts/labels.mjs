@@ -20,6 +20,9 @@ const SOURCES = {
   fund: src('https://www.foodstandards.gov.au/business/charities/labelling', 'Food Standards Australia New Zealand: labelling for charities and fundraising'),
   std128: src('https://www.legislation.gov.au/F2015L00395/2021-06-03/2021-06-03/text/original/pdf', 'Food Standards Code, Standard 1.2.8: nutrition information requirements (PDF)'),
   origin: src('https://www.accc.gov.au/business/advertising-and-promotions/country-of-origin-food-labelling', 'ACCC: country of origin food labelling'),
+  nswMarkets: src('https://foodauthority.nsw.gov.au/retail/markets-and-temporary-events', 'NSW Food Authority: markets and temporary events'),
+  qldHome: src('https://www.qld.gov.au/health/staying-healthy/food-pantry/starting-a-food-business/specific-requirements/home-based-food-business', 'Queensland Government: home-based food business'),
+  vicStalls: src('https://health.vic.gov.au/food-safety/food-trucks-vans-and-market-stalls', 'Victorian Department of Health: food trucks, vans and market stalls'),
   npcCalc: src('https://www.foodstandards.gov.au/sites/default/files/2026-07/Calculations%20in%20the%20NPC.pdf', 'FSANZ: calculations in the Nutrition Panel Calculator (PDF)'),
   npc: src('https://www.foodstandards.gov.au/business/labelling/nutrition-panel-calculator', 'FSANZ: Nutrition Panel Calculator, the free official calculator'),
   afcd: src('https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd', 'FSANZ: Australian Food Composition Database'),
@@ -68,6 +71,8 @@ const NEEDS = [
   ['scale', 'The net weight, and where the food was made.'],
 ];
 const GUIDES = [
+  ['tag', '/food-label-example/', 'Food label example', 'A complete Australian food label for a pack of cookies, explained line by line: ingredients, allergens, nutrition panel, dates and address.'],
+  ['building-store', '/market-stall-food-labels/', 'Food labels for market stalls', 'Whether your market food needs a label, what goes on it, and who to tell before your first stall in Queensland, NSW and Victoria.'],
   ['help-circle', '/do-i-need-a-label/', 'Do I need a label?', 'It depends on where the food is packed and where it is sold. Three questions give you the answer.'],
   ['letter-case', '/allergen-names/', 'Allergen names you must use', 'The exact word for each allergen in the ingredient list and after “Contains”.'],
   ['calculator', '/nutrition-panel-method/', 'How the nutrition panel is worked out', 'The sums, a worked example and where the ingredient numbers come from.'],
@@ -150,8 +155,8 @@ ${packShown ? `<div class="wrap">${packSection()}</div>` : ''}
   </ul>
 </section>
 <section class="border-y border-line bg-tint"><div class="wrap py-14 md:py-20">
-  <div class="grid gap-4 md:grid-cols-3 md:gap-6">
-    ${GUIDES.map(([i, href, name, text]) => `<div class="card"><span class="mb-5 text-primary">${icon(i, 'size-10')}</span><h3><a href="${href}">${name}</a></h3><p>${text}</p><span class="mt-auto pt-4 text-primary">${icon('arrow-right', 'size-5')}</span></div>`).join('\n    ')}
+  <div class="grid gap-4 md:grid-cols-6 md:gap-6">
+    ${GUIDES.map(([i, href, name, text], k) => `<div class="card ${k < 2 ? 'md:col-span-3' : 'md:col-span-2'}"><span class="mb-5 text-primary">${icon(i, 'size-10')}</span><h3><a href="${href}">${name}</a></h3><p>${text}</p><span class="mt-auto pt-4 text-primary">${icon('arrow-right', 'size-5')}</span></div>`).join('\n    ')}
   </div>
   <div class="mx-auto mt-12 flex max-w-4xl items-start gap-4 rounded-lg border border-line bg-white p-6 md:p-8">
     <span class="mt-0.5 flex-none text-primary">${icon('info-circle', 'size-7')}</span>
@@ -288,4 +293,101 @@ ${sources('std128', 'npcCalc', 'npc', 'afcd')}
 <p class="mt-8"><a class="button" href="/">Make a label</a></p>
 </article></div>`;
   return {title: 'How the nutrition panel is worked out', description: 'How to turn a recipe into an Australian nutrition information panel: the four steps, a worked example and where the ingredient numbers come from.', pagePath: '/nutrition-panel-method/', body};
+}
+
+// Page: a finished label with a number on every part. The numbers match the list beside it.
+const PARTS = [
+  ['Name', 'it has to say what the food is. A brand name on its own doesn’t.'],
+  ['Net weight', 'in grams or kilograms, without the packaging.'],
+  ['Ingredients', 'heaviest first, by the weight that went into the bowl.'],
+  ['The 23%', 'chocolate is in the name of the food, so the label says how much of it there is.'],
+  ['Brackets', 'chocolate and butter are made of other ingredients. When a mixed ingredient is 5% or more of the food, its own ingredients are listed too.'],
+  ['Allergens', 'in bold in the ingredient list, then again in a separate line that starts with “Contains”.'],
+  ['Nutrition panel', 'seven rows, per serving and per 100 g. Most packaged food needs it.'],
+  ['Date', '“best before” is about quality. “Use by” is for food that becomes unsafe, and it can’t be sold after that date.'],
+  ['Batch', 'lets you find the right packs if something goes wrong.'],
+  ['Storage', 'what the customer must do for the food to last until its date.'],
+  ['Where it was made', 'biscuits can use a plain sentence. Bread, sauces and honey need the official mark with the bar chart as well.'],
+  ['Name and address', 'a street address in Australia. A PO box, email or Facebook page isn’t enough.'],
+];
+function numberedLabel() {
+  // Each mark goes in front of the text it explains. The build stops if the sample label changes and a mark has no place.
+  const at = ['Dark chocolate chip cookies<', '240 g net<', 'Ingredients: ', '(23%)', '(sugar, cocoa mass', '<b>Contains ', 'Nutrition information<', '<span>Best before', '<span>Batch', 'Store in a cool', 'Made in Australia from', 'Sample Bakery, '];
+  return at.reduce((html, text, k) => {
+    if (html.split(text).length !== 2) throw new Error(`Label example: "${text}" is not on the sample label exactly once.`);
+    return html.replace(text, `<i class="mark" aria-hidden="true">${k + 1}</i>${text}`);
+  }, labelHtml({...sample, width: 100}));
+}
+
+export function examplePage() {
+  const body = `<div class="wrap article-wrap example">
+${crumbs('Food label example')}
+<article class="article"><header class="article-header"><h1>Food label example for Australia</h1><p class="dek">This is a full label for a pack of cookies baked at home and sold at a market. The bakery and the address are made up. The numbers come from our label maker.</p></header>
+<div class="example-grid">
+  <div class="example-label"><div class="roll">${numberedLabel()}</div></div>
+  <section aria-labelledby="parts"><h2 id="parts">What each part does</h2>
+  <ol class="parts">${PARTS.map(([name, text]) => `<li><p><strong>${name}:</strong> ${text}</p></li>`).join('')}</ol></section>
+</div>
+<div class="prose">
+<h2>Four mistakes to check for</h2>
+<ul>
+  <li>Writing “nuts” or “dairy”. Each nut goes by its own name, and dairy is “milk”.</li>
+  <li>Leaving out what is inside the chocolate, the sauce or the spread.</li>
+  <li>Dividing the nutrition numbers by the raw weight. Use the weight after baking.</li>
+  <li>Copying a best before date from a similar product in a shop. Yours depends on your recipe and your packaging.</li>
+</ul>
+<h2>When you don’t need all of this</h2>
+<p>Food packed in front of the customer doesn’t need a full label, and neither does food made, packed and sold at the same address. You still have to be able to tell people the allergens. A pack with a total surface under 100 cm² can leave out the nutrition panel, unless you make a claim such as “low fat”.</p>
+</div>
+<p class="mt-8"><a class="button" href="/#form">Make your own label</a></p>
+${sources('qldBuster', 'nsw', 'geelong', 'origin')}
+</article></div>`;
+  return {title: 'Food label example for Australia, with every part explained', description: 'A complete Australian food label for a pack of cookies, explained line by line: ingredients, allergens, nutrition panel, dates and address.', pagePath: '/food-label-example/', body};
+}
+
+export function marketPage() {
+  const body = `<div class="wrap article-wrap">
+${crumbs('Food labels for market stalls')}
+<article class="article"><header class="article-header"><h1>Food labels for market stalls in Australia</h1><p class="dek">If you pack the food before the market and customers pick it up themselves, it needs a full label. Being small or baking at home doesn’t change that.</p></header>
+<div class="table-wrap"><table><thead><tr><th>How you sell it</th><th>What it needs</th></tr></thead><tbody>
+<tr><td>Loose, or packed in front of the customer</td><td>No label. Customers must be able to get the allergens, on a sign or by asking.</td></tr>
+<tr><td>Packed before the market, and customers pick it up</td><td>A full label.</td></tr>
+<tr><td>Packed before the market, in a cabinet only you can reach</td><td>Less than a full label. The City of Greater Geelong asks for the food’s name, allergens, storage directions, and your business name and address, with the ingredients ready if someone asks. Check with your own council.</td></tr>
+<tr><td>Sold only to raise money for a charity or community cause</td><td>Usually no full label. Keep a list of the ingredients and allergens.</td></tr>
+</tbody></table></div>
+<div class="prose">
+<h2>Why home baking gets caught</h2>
+<p>Food made and packed at the place where it is sold doesn’t need a full label. Biscuits baked at home and sold at a stall were packed somewhere else, so the exemption doesn’t cover them.</p>
+<h2>What goes on a full label</h2>
+<ul>
+  <li>The name of the food and the net weight.</li>
+  <li>Ingredients, heaviest first, with allergens in bold.</li>
+  <li>A separate line that starts with “Contains”.</li>
+  <li>A nutrition panel. Jam, honey, cakes, biscuits and sauces all need one.</li>
+  <li>A best before or use by date, unless the food keeps for more than two years.</li>
+  <li>A batch number and any storage directions.</li>
+  <li>Your business name and a street address.</li>
+  <li>Where the food was made. Most foods other than biscuits, snacks and confectionery also need the official origin mark.</li>
+</ul>
+<h2>Who to tell before your first market</h2>
+<ul>
+  <li><strong>Queensland:</strong> making food at home to sell at a market may need a licence. Ask your council before you start.</li>
+  <li><strong>New South Wales:</strong> tell the local council about your stall. If your food is ready to eat and has to stay hot or cold, you may also need a food safety supervisor.</li>
+  <li><strong>Victoria:</strong> stalls apply through the state’s online portal, FoodTrader.</li>
+  <li><strong>Everywhere else:</strong> call the council’s environmental health team where the market is held.</li>
+</ul>
+<h2>Pack this for the day</h2>
+<ul>
+  <li>A written ingredient and allergen list for everything on the table, including the samples.</li>
+  <li>Spare labels from the same batch.</li>
+  <li>A note of which batch went to which market.</li>
+  <li>Any registration or certificate your council gave you.</li>
+</ul>
+<h2>Selling online as well?</h2>
+<p>The pack you send still needs its label. Put the ingredients and the “Contains” line on the product page too, so people see them before they order.</p>
+</div>
+<p class="mt-8"><a class="button" href="/#form">Make a label</a></p>
+${sources('geelong', 'nswMarkets', 'qldHome', 'vicStalls', 'origin')}
+</article></div>`;
+  return {title: 'Food labels for market stalls in Australia: what you need', description: 'Whether your market food needs a label, what goes on it, and who to tell before your first stall in Queensland, NSW and Victoria.', pagePath: '/market-stall-food-labels/', body};
 }

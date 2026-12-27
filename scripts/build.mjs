@@ -5,7 +5,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {categories, site} from '../site/site.config.mjs';
 import {calculatorPage, CALC_PATH} from './owners.mjs';
-import {allergenPage, homePage, methodPage, needPage} from './labels.mjs';
+import {allergenPage, examplePage, homePage, marketPage, methodPage, needPage} from './labels.mjs';
 import {icon} from './icons.mjs';
 import {countWords, escapeHtml, parseFrontMatter, renderInline, renderMarkdown, smartQuotes} from './markdown.mjs';
 
@@ -67,7 +67,7 @@ const formatDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-AU
 
 const NAV = [['/', 'Label maker'], ['/do-i-need-a-label/', 'Do I need a label?'], ['/allergen-names/', 'Allergen names'], ['/nutrition-panel-method/', 'Nutrition panel']];
 const FOOT = [
-  ['Label maker', [['/do-i-need-a-label/', 'Do I need a label?'], ['/allergen-names/', 'Allergen names'], ['/nutrition-panel-method/', 'Nutrition panel'], [CALC_PATH, 'Break-even calculator']]],
+  ['Label maker', [['/food-label-example/', 'Food label example'], ['/market-stall-food-labels/', 'Food labels for market stalls'], ['/do-i-need-a-label/', 'Do I need a label?'], ['/allergen-names/', 'Allergen names'], ['/nutrition-panel-method/', 'Nutrition panel'], [CALC_PATH, 'Break-even calculator']]],
   ['Kitchen guides', [['/articles/', 'All articles'], ...categories.map(c => [`/topics/${c.id}/`, c.name])]],
   ['About', [['/about/', 'About'], ['/contact/', 'Contact'], ['/editorial-policy/', 'Editorial policy'], ['/privacy/', 'Privacy policy'], ['/terms/', 'Terms of use'], ['/feed.xml', 'RSS']]],
 ];
@@ -299,7 +299,7 @@ export async function build() {
     .replace(/(["'])(\/assets\/[\w-]+\.(?:js|json|svg))\1/g, `$1$2?v=${version}$1`)
     .replace(/from '(\.\/[\w-]+\.js)'/g, `from '$1?v=${version}'`);
 
-  const tools = [homePage(), needPage(), allergenPage(), methodPage(), calculatorPage()];
+  const tools = [homePage(), examplePage(), marketPage(), needPage(), allergenPage(), methodPage(), calculatorPage()];
   for (const page of tools) await writePage(page.pagePath, layout({...page, version}));
   await writePage('/articles/', allArticlesPage(articles, version));
   for (const category of categories) await writePage(`/topics/${category.id}/`, categoryPage(category, articles, version));
