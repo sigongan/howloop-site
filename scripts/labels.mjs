@@ -75,7 +75,7 @@ export function homePage() {
     <ol class="steps">${STEPS.map((t, k) => `<li><button type="button" data-step="${k + 1}"${k ? '' : ' aria-current="step"'}><i>${k + 1}</i>${t}</button></li>`).join('')}</ol>
     <noscript><style>.step[hidden] { display: block !important; }</style><p class="callout callout-safety">The label maker needs JavaScript. The guides below work without it.</p></noscript>
     ${step(1, `<div class="calc-head">${name(1)}<button type="button" id="clear">Start empty</button></div>
-      <p class="small" id="sample-note">This opens with a sample, not a real product. Change anything, or start empty.</p>
+      <p class="small sample-note">This opens with a sample, not a real product. Change anything, or start empty.</p>
       <div class="step-one fields">${f('product', 'What is the food?', 'maxlength="80"').replace('<label ', '<label style="grid-column:1/-1" ')}</div>
       <h3 id="ing-name">Ingredients in the batch</h3>
       <p class="small" style="margin:0">Weigh everything in grams. Pick a common ingredient from the list, or type your own and copy the numbers from its pack.</p>
@@ -101,6 +101,7 @@ export function homePage() {
         ${f('extra', 'Anything else', 'maxlength="160"')}
       </div>`)}
     ${step(4, `${name(4)}
+      <p class="small sample-note">This opens with a sample, not a real product. Change anything, or start empty.</p>
       <div id="left" role="status"></div>
       <label class="tick" for="checked"><input type="checkbox" id="checked"> I have checked every pack for allergens and compared this label with my recipe.</label>
       <button type="button" class="button" id="print" disabled>Print or save as PDF</button>

@@ -55,7 +55,7 @@ function draw() {
   const ready = !stop.length && $('checked').checked && !isSample;
   $('print').disabled = !ready;
   if ($('print-sheet')) $('print-sheet').disabled = !ready;
-  $('sample-note').hidden = !isSample;
+  document.querySelectorAll('.sample-note').forEach(n => { n.hidden = !isSample; });
   steps.forEach((b, k) => b.classList.toggle('done', !isSample && (k < 3 ? !stop.some(m => stepOf(m) === k + 1) : ready)));
 }
 function changed() {
