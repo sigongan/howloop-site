@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "site" / "static"
-GREEN = (11, 75, 52)
+GREEN = (4, 120, 87)
 GOLD = (255, 199, 44)
 WHITE = (255, 255, 255)
 
@@ -50,7 +50,7 @@ def main():
     og.paste(mark(110, background=False), (72, 78), mark(110, background=False))
     d.text((190, 92), "howloop", font=font(["LiberationSans-Bold.ttf", *bold], 76), fill=WHITE)
     d.text((80, 300), "Make a food label.", font=font(["LiberationSans-Bold.ttf", *bold], 88), fill=WHITE)
-    d.text((82, 420), "Free, for small food makers in Australia.", font=font(regular, 42), fill=(214, 228, 221))
+    d.text((82, 420), "Free, for small food makers in Australia.", font=font(regular, 42), fill=(222, 242, 233))
     d.rectangle([82, 520, 402, 528], fill=GOLD)
     og.save(STATIC / "assets" / "og-default.png", optimize=True)
     print("Icons and share image written to site/static/")

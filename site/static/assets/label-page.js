@@ -123,6 +123,8 @@ function printLabels(n) {
   window.print();
 }
 $('print').addEventListener('click', () => printLabels(1));
+// The button under the label prints when the label is ready, and otherwise shows what is left.
+$('to-print').addEventListener('click', () => $('print').disabled ? go(4) : printLabels(1));
 
 // ---------- label pack: only on the page once the checkout is live ----------
 const pack = $('pack-tools');

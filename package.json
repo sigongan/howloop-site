@@ -6,6 +6,7 @@
   "engines": {"node": ">=20"},
   "scripts": {
     "build": "node scripts/build.mjs",
+    "css": "npx -y -p @tailwindcss/cli@4.3.5 -p @tailwindcss/typography@0.5.20 tailwindcss -i site/styles/input.css -o site/static/assets/styles.css --minify",
     "test": "node --test tests/*.test.mjs",
     "check:readiness": "node scripts/check.mjs",
     "dev": "python3 -m http.server 4325 --directory dist --bind 127.0.0.1",

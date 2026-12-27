@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {categories, site} from '../site/site.config.mjs';
 import {calculatorPage, CALC_PATH} from './owners.mjs';
 import {allergenPage, homePage, methodPage, needPage} from './labels.mjs';
+import {icon} from './icons.mjs';
 import {countWords, escapeHtml, parseFrontMatter, renderInline, renderMarkdown, smartQuotes} from './markdown.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -64,7 +65,13 @@ async function loadPages() {
 const absolute = p => site.url + p;
 const formatDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-AU', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
 
-const NAV = [['/', 'Label maker'], ['/do-i-need-a-label/', 'Do I need a label?'], ['/allergen-names/', 'Allergen names'], ['/nutrition-panel-method/', 'Nutrition panel'], ['/articles/', 'Kitchen guides'], ['/about/', 'About']];
+const NAV = [['/', 'Label maker'], ['/do-i-need-a-label/', 'Do I need a label?'], ['/allergen-names/', 'Allergen names'], ['/nutrition-panel-method/', 'Nutrition panel']];
+const FOOT = [
+  ['Label maker', [['/do-i-need-a-label/', 'Do I need a label?'], ['/allergen-names/', 'Allergen names'], ['/nutrition-panel-method/', 'Nutrition panel'], [CALC_PATH, 'Break-even calculator']]],
+  ['Kitchen guides', [['/articles/', 'All articles'], ...categories.map(c => [`/topics/${c.id}/`, c.name])]],
+  ['About', [['/about/', 'About'], ['/contact/', 'Contact'], ['/editorial-policy/', 'Editorial policy'], ['/privacy/', 'Privacy policy'], ['/terms/', 'Terms of use'], ['/feed.xml', 'RSS']]],
+];
+const MENU = `const b=document.getElementById('menu'),n=document.getElementById('nav');b.onclick=()=>{const o=n.classList.toggle('max-lg:hidden');b.setAttribute('aria-expanded',String(!o))};n.onclick=e=>{if(e.target.closest('a')){n.classList.add('max-lg:hidden');b.setAttribute('aria-expanded','false')}}`;
 
 function layout({title, description, pagePath, body, ogType = 'website', jsonLd = [], noindex = false, version}) {
   const fullTitle = pagePath === '/' ? `${site.name} — ${site.tagline}` : `${title} | ${site.name}`;
@@ -88,46 +95,51 @@ ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" cont
 <meta property="og:image" content="${site.url}/assets/og-default.png">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b4b34">
+<meta name="theme-color" content="#047857">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="${site.name}" href="/feed.xml">
-<link rel="preload" href="/assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v=${version}">
 ${ld}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="${site.name} home"><img src="/assets/icon.svg" alt="" width="34" height="34"><span>howloop</span></a>
-    <nav class="primary-nav" aria-label="Main">${NAV.map(([href, name]) => `<a href="${href}"${href === pagePath ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>
+  <div class="relative mx-auto w-full max-w-7xl px-4 py-2.5 sm:px-6 lg:flex lg:items-center lg:justify-between">
+    <div class="flex items-center justify-between">
+      <a class="flex min-h-11 items-center gap-2.5" href="/" aria-label="${site.name} home"><img class="rounded-lg" src="/assets/icon.svg" alt="" width="34" height="34"><span class="text-2xl font-bold tracking-tight text-heading">howloop</span></a>
+      <button type="button" id="menu" class="group flex size-12 flex-col items-center justify-center rounded lg:hidden" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span aria-hidden="true" class="my-1 h-0.5 w-6 rounded-full bg-heading transition duration-200 group-aria-expanded:translate-y-2.5 group-aria-expanded:rotate-45"></span>
+        <span aria-hidden="true" class="my-1 h-0.5 w-6 rounded-full bg-heading transition duration-200 group-aria-expanded:opacity-0"></span>
+        <span aria-hidden="true" class="my-1 h-0.5 w-6 rounded-full bg-heading transition duration-200 group-aria-expanded:-translate-y-2.5 group-aria-expanded:-rotate-45"></span>
+      </button>
+    </div>
+    <div id="nav" class="max-lg:hidden items-center max-lg:pb-4 lg:flex">
+      <nav class="primary-nav" aria-label="Main"><ul class="flex flex-col text-xl font-medium lg:flex-row lg:text-[0.9375rem]">${NAV.map(([href, name]) => `<li><a class="max-lg:px-0" href="${href}"${href === pagePath ? ' aria-current="page"' : ''}>${name}</a></li>`).join('')}</ul></nav>
+      <a class="btn-primary px-5 py-2.5 text-sm shadow-none max-lg:mt-3 max-lg:w-full max-lg:py-3.5 max-lg:text-base lg:ml-4 lg:px-6" href="/#form">Start a label</a>
+    </div>
   </div>
 </header>
 <main id="main">
 ${body}
 </main>
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div>
-      <p class="footer-brand">howloop</p>
-      <p>${escapeHtml(site.tagline)}.</p>
+<footer class="site-footer relative mt-20 border-t border-line bg-tint">
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="grid grid-cols-12 gap-4 gap-y-8 py-10 sm:gap-8 md:py-14">
+      <div class="col-span-12 lg:col-span-4">
+        <a class="mb-3 inline-flex items-center gap-2.5 text-xl font-bold tracking-tight text-heading" href="/"><img class="rounded-lg" src="/assets/icon.svg" alt="" width="30" height="30">howloop</a>
+        <p class="max-w-xs text-sm text-muted">${escapeHtml(site.tagline)}.</p>
+      </div>
+      <nav class="col-span-12 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8" aria-label="Site">
+        ${FOOT.map(([name, links]) => `<div><p class="mb-2 font-semibold text-heading">${name}</p><ul class="text-sm">${links.map(([href, text]) => `<li><a class="inline-block py-1.5 text-muted transition hover:text-primary hover:underline" href="${href}">${escapeHtml(text)}</a></li>`).join('')}</ul></div>`).join('')}
+      </nav>
     </div>
-    <nav aria-label="Site">
-      <a href="/">Label maker</a>
-      <a href="/articles/">Kitchen guides</a>
-      <a href="${CALC_PATH}">Break-even calculator</a>
-      <a href="/about/">About</a>
-      <a href="/contact/">Contact</a>
-      <a href="/editorial-policy/">Editorial policy</a>
-      <a href="/privacy/">Privacy policy</a>
-      <a href="/terms/">Terms of use</a>
-      <a href="/feed.xml">RSS</a>
-    </nav>
+    <p class="border-t border-line py-6 text-sm text-muted">© ${new Date().getUTCFullYear()} ${site.name}. Information on this site is general in nature and is not legal, medical, dietary or food-safety advice for your specific situation.</p>
   </div>
-  <p class="wrap copyright">© ${new Date().getUTCFullYear()} ${site.name}. Information on this site is general in nature and is not legal, medical, dietary or food-safety advice for your specific situation.</p>
 </footer>
+<script>${MENU}</script>
 </body>
 </html>
 `;
