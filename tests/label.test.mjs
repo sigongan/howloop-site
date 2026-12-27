@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {ALLERGENS, SAMPLE, contains, ingredientHtml, labelHtml, per100, problems, servings, show, suspects} from '../site/static/assets/label.js';
+import {methodPage} from '../scripts/labels.mjs';
 import {need} from '../site/static/assets/need.js';
 
 const {foods} = JSON.parse(await readFile(new URL('../site/static/assets/ingredients.json', import.meta.url)));
@@ -29,6 +30,52 @@ test('numbers show at most three significant figures', () => {
   assert.equal(show(0.4, 'mg'), 'less than 1 mg');
   assert.equal(show(99.96, 'g'), '100 g');
   assert.equal(show(1234, 'mg'), '1230 mg');
+});
+
+test('numbers are rounded once, from the unrounded value', () => {
+  assert.equal(show(1.647, 'g'), '1.6 g');   // 1.65 on the way would give 1.7
+  assert.equal(show(1.6455, 'g'), '1.6 g');
+  assert.equal(show(2.349, 'g'), '2.3 g');
+  assert.equal(show(9.949, 'g'), '9.9 g');
+  assert.equal(show(99.949, 'g'), '99.9 g');
+  assert.equal(show(0.0499, 'g'), 'less than 0.1 g');
+  assert.equal(show(1.45, 'g'), '1.5 g');
+  assert.equal(show(4.35 * 3, 'g'), '13.1 g');
+  assert.equal(show(99.46, 'mg'), '99 mg');  // 99.5 on the way would give 100
+  assert.equal(show(9.496, 'mg'), '9 mg');
+  assert.equal(show(999.4, 'kJ'), '999 kJ');
+  assert.equal(show(999.6, 'kJ'), '1000 kJ');
+  assert.equal(show(2064.9, 'kJ'), '2060 kJ');
+  assert.equal(show(2065, 'kJ'), '2070 kJ');
+});
+
+test('rounding matches exact integer arithmetic across the range', () => {
+  for (let n = 1; n < 1200000; n += 37) { // v = n / 1000
+    const step = n < 99950 ? 100 : 1000, want = Math.floor((n + step / 2) / step) * step;
+    const got = show(n / 1000, 'g');
+    if (n >= 999500) break;
+    assert.equal(got, want === 0 ? 'less than 0.1 g' : step === 100 ? `${(want / 1000).toFixed(1)} g` : `${want / 1000} g`, String(n));
+    let s = 1000; while (n >= 999.5 * s) s *= 10;
+    const w = Math.floor((n + s / 2) / s) * s;
+    assert.equal(show(n / 1000, 'mg'), w === 0 ? 'less than 1 mg' : `${w / 1000} mg`, String(n));
+  }
+});
+
+test('every figure on the sample label, and the method page, agree with the sums', () => {
+  const s = SAMPLE(foods), t = text(labelHtml(s));
+  // Batch totals by hand in thousandths, then per 100 g (finished weight 1000 g) and per 30 g serving.
+  const want = [['Energy', 'kJ', 0], ['Protein', 'g', 1], ['Fat, total', 'g', 2], ['- saturated', 'g', 3], ['Carbohydrate', 'g', 4], ['- sugars', 'g', 5], ['Sodium', 'mg', 6]];
+  for (const [name, unit, k] of want) {
+    const batch = s.ingredients.reduce((x, i) => x + Math.round(i.grams * i.per[k] * 100), 0) / 1e4;
+    const fig = v => unit === 'g' ? (Math.round(v * 10) / 10).toFixed(1) : String(v >= 1000 ? Math.round(v / 10) * 10 : Math.round(v));
+    assert.ok(t.includes(`${name}${fig(batch * 0.03)} ${unit}${fig(batch * 0.1)} ${unit}`), `${name} ${fig(batch * 0.03)} ${fig(batch * 0.1)}\n${t}`);
+  }
+  const method = text(methodPage().body);
+  assert.match(method, /bring 54\.85 g\./);
+  assert.match(method, /is 5\.485 g per 100 g/);
+  assert.match(method, /which is 1\.6455 g/);
+  assert.match(method, /shows 5\.5 g per 100 g and 1\.6 g per serving/);
+  assert.match(t, /Protein1\.6 g5\.5 g/);
 });
 
 test('servings', () => { assert.equal(servings(240, 30), '8'); assert.equal(servings(250, 30), '8.3'); assert.equal(servings('', 30), ''); });

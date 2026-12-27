@@ -72,12 +72,17 @@ export function per100(ings, finalWeight) {
 }
 
 // At most three significant figures (1.2.8), and no false precision: whole kJ and mg, one decimal for grams.
+// Rounds once, from the unrounded value. The tiny nudge stops 1.45 stored as 1.4499999 from going down.
 export function show(v, unit) {
-  let x = v === 0 ? 0 : Number(v.toPrecision(3));
-  x = unit === 'g' ? Math.round(x * 10) / 10 : Math.round(x);
-  if (unit === 'g' && x === 0 && v > 0) return 'less than 0.1 g';
-  if (unit !== 'g' && x === 0 && v > 0) return `less than 1 ${unit}`;
-  return `${unit === 'g' && x < 100 ? x.toFixed(1) : x} ${unit}`;
+  const round = step => Math.round(v / step + 1e-9) * step;
+  if (unit === 'g') {
+    if (v > 0 && round(0.1) === 0) return 'less than 0.1 g';
+    return v < 99.95 ? `${round(0.1).toFixed(1)} g` : `${round(1)} g`;
+  }
+  if (v > 0 && round(1) === 0) return `less than 1 ${unit}`;
+  let step = 1;
+  while (v / step >= 999.5) step *= 10;
+  return `${round(step)} ${unit}`;
 }
 
 export function servings(pack, serve) {

@@ -1,7 +1,7 @@
 // The food label maker (home page) and its three supporting pages.
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
-import {ALLERGENS, SAMPLE, labelHtml, per100, total} from '../site/static/assets/label.js';
+import {ALLERGENS, SAMPLE, labelHtml, per100, show, total} from '../site/static/assets/label.js';
 import {site} from '../site/site.config.mjs';
 
 const data = JSON.parse(readFileSync(path.resolve(import.meta.dirname, '../site/static/assets/ingredients.json'), 'utf8'));
@@ -228,6 +228,7 @@ ${sources('qldAllergen', 'qldBuster', 'geelong')}
 export function methodPage() {
   const t = total(sample.ingredients), v = per100(sample.ingredients, sample.finalWeight);
   const flour = sample.ingredients[0];
+  const exact = x => String(Number(x.toFixed(4)));
   const protein = sample.ingredients.reduce((s, i) => s + i.grams * i.per[1] / 100, 0);
   const body = `<div class="wrap article-wrap">
 ${crumbs('How the nutrition panel is worked out')}
@@ -235,10 +236,10 @@ ${crumbs('How the nutrition panel is worked out')}
 <div class="prose">
 <h2>The four steps</h2>
 <ol>
-  <li><strong>Add up the batch.</strong> For each ingredient, multiply its weight by its number per 100 g. ${flour.grams} g of flour with ${flour.per[1]} g of protein per 100 g brings ${(flour.grams * flour.per[1] / 100).toFixed(0)} g of protein. All the ingredients together bring ${protein.toFixed(1)} g.</li>
-  <li><strong>Divide by the finished weight.</strong> The sample goes in at ${t} g and comes out of the oven at ${sample.finalWeight} g, because water leaves. ${protein.toFixed(1)} g in ${sample.finalWeight} g is ${v[1].toFixed(1)} g per 100 g.</li>
-  <li><strong>Work out one serving.</strong> A ${sample.serve} g serving has ${sample.serve}% of the number per 100 g, which is ${(v[1] * sample.serve / 100).toFixed(1)} g.</li>
-  <li><strong>Round.</strong> The Food Standards Code allows no more than three significant figures.</li>
+  <li><strong>Add up the batch.</strong> For each ingredient, multiply its weight by its number per 100 g. ${flour.grams} g of flour with ${flour.per[1]} g of protein per 100 g brings ${(flour.grams * flour.per[1] / 100).toFixed(0)} g of protein. All the ingredients together bring ${exact(protein)} g.</li>
+  <li><strong>Divide by the finished weight.</strong> The sample goes in at ${t} g and comes out of the oven at ${sample.finalWeight} g, because water leaves. ${exact(protein)} g in ${sample.finalWeight} g is ${exact(v[1])} g per 100 g.</li>
+  <li><strong>Work out one serving.</strong> A ${sample.serve} g serving has ${sample.serve}% of that number, which is ${exact(v[1] * sample.serve / 100)} g.</li>
+  <li><strong>Round once, at the end.</strong> The label shows ${show(v[1], 'g')} per 100 g and ${show(v[1] * sample.serve / 100, 'g')} per serving. The Food Standards Code allows no more than three significant figures.</li>
 </ol>
 <p>Weigh the finished batch. If you use the weight that went in, every number per 100 g comes out too low.</p>
 <h2>Pack numbers beat average numbers</h2>
