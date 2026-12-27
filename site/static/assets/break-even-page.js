@@ -15,10 +15,9 @@ function draw() {
   const r = calc(i);
   $('results').hidden = !r.ok;
   if (!r.ok) {
-    $('say').textContent = 'No number of guests breaks even';
-    $('sub').textContent = i.days > 0
-      ? 'Each guest costs as much as they pay, or more. Raise the spend per guest or cut the food and card costs first.'
-      : 'Enter how many days a week you open.';
+    const missing = !i.spend ? 'Enter the average spend per guest.' : !(i.days > 0) ? 'Enter how many days a week you open.' : '';
+    $('say').textContent = missing ? 'One number is missing' : 'No number of guests breaks even';
+    $('sub').textContent = missing || 'Each guest costs as much as they pay, or more. Raise the spend per guest or cut the food and card costs first.';
     return;
   }
   $('say').textContent = `${plain(r.day)} guests a day to break even`;
