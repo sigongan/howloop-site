@@ -91,17 +91,17 @@ const GUIDES = [
 
 // Every line here is something the site does and the tests check.
 const PROOF = [
-  ['book-2', 'Built from the official rules', 'Each guide links the government page it comes from.'],
+  ['book-2', 'Built from the official rules', 'Every label guide links the government pages behind it.'],
   ['database', 'Government food data', `${data.foods.length} basics with numbers from the <a href="/nutrition-panel-method/">Australian Food Composition Database</a>.`],
   ['shield-check', 'Stops on allergens', 'It won’t print while an allergen question is open. <a href="/how-we-check/">How we check it</a>.'],
   ['lock', 'Your recipe stays with you', 'It is saved in your browser and never sent to us.'],
 ];
 // The picture beside the headline is the tool's own output, with notes on what each part does.
 function heroLabel() {
-  const notes = [['<p>Ingredients: ', 'Heaviest first, with allergens in bold'], ['<p class="lab-has">', 'The allergen line, in the official words'], ['<caption>', 'Worked out from your recipe'], ['<p>Sample Bakery, ', 'A street address, not a PO box']];
-  return notes.reduce((html, [at, note]) => {
+  const notes = [['<p>Ingredients: ', 'Heaviest first, with allergens in bold'], ['<p class="lab-has">', 'The official allergen words'], ['<caption>', 'Seven rows, worked out from your recipe', ' low'], ['<p>Sample Bakery, ', 'A street address, not a PO box']];
+  return notes.reduce((html, [at, note, low = '']) => {
     if (html.split(at).length !== 2) throw new Error(`Home label: "${at}" is not on the sample label exactly once.`);
-    return html.replace(at, at.replace('>', ` style="position:relative"><span class="note">${note}</span>`));
+    return html.replace(at, at.replace('>', ` style="position:relative"><span class="note${low}">${note}</span>`));
   }, labelHtml(sample));
 }
 
