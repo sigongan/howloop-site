@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {ALLERGENS, SAMPLE, SHEETS, allergenSheetHtml, cellsHtml, contains, ingredientHtml, labelHtml, needsCopy, open, per100, problems, servings, settle, show, suspects} from '../site/static/assets/label.js';
+import {ALLERGENS, SAMPLE, SHEETS, allergenSheetHtml, asksHtml, cellsHtml, contains, ingredientHtml, labelHtml, needsCopy, open, per100, problems, servings, settle, show, suspects} from '../site/static/assets/label.js';
 import {examplePage, methodPage} from '../scripts/labels.mjs';
 import {need} from '../site/static/assets/need.js';
 
@@ -249,4 +249,13 @@ test('the small line is on a label only when asked for', () => {
 test('nothing about the label pack is on the site while it can’t be bought', async () => {
   const {homePage, packLive} = await import('../scripts/labels.mjs');
   if (!packLive) assert.doesNotMatch(homePage().body, /label pack|pack-tools|Made with howloop/i);
+});
+
+test('a renamed ingredient cannot keep the old numbers unnoticed', () => {
+  const flour = {name: 'granola', grams: 100, per: [1, 1, 1, 1, 1, 1, 1], allergens: ['wheat'], from: 'plain wheat flour'};
+  assert.equal(settle(flour).swap, true);
+  assert.equal(settle({...flour, kept: true}).swap, false);
+  assert.equal(settle({...flour, name: 'plain wheat flour'}).swap, false);
+  assert.ok(problems({product: 'x', ingredients: [flour]}).stop.some(m => m.includes('still those of plain wheat flour')));
+  assert.match(asksHtml(flour), /Clear them/);
 });
