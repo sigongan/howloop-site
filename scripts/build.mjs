@@ -290,8 +290,14 @@ export async function build() {
   await rm(dist, {recursive: true, force: true});
   await mkdir(dist, {recursive: true});
   await cp(staticDir, dist, {recursive: true});
-  const css = await readFile(path.join(staticDir, 'assets/styles.css'));
-  const version = createHash('sha256').update(css).digest('hex').slice(0, 10);
+  // One version for every asset, so a returning visitor never gets a new page with an old script or logo.
+  const assetNames = (await readdir(path.join(staticDir, 'assets'))).filter(n => /\.(css|js|json|svg)$/.test(n)).sort();
+  const hash = createHash('sha256');
+  for (const n of assetNames) hash.update(n).update(await readFile(path.join(staticDir, 'assets', n)));
+  const version = hash.digest('hex').slice(0, 10);
+  const stamp = text => text
+    .replace(/(["'])(\/assets\/[\w-]+\.(?:js|json|svg))\1/g, `$1$2?v=${version}$1`)
+    .replace(/from '(\.\/[\w-]+\.js)'/g, `from '$1?v=${version}'`);
 
   const tools = [homePage(), needPage(), allergenPage(), methodPage(), calculatorPage()];
   for (const page of tools) await writePage(page.pagePath, layout({...page, version}));
@@ -313,6 +319,14 @@ export async function build() {
   await writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
   await writeFile(path.join(dist, 'ads.txt'), `google.com, ${site.adsensePublisher.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
   await writeFile(path.join(dist, 'feed.xml'), rss(articles));
+
+  for (const n of await readdir(dist, {recursive: true})) {
+    if (!/\.(html|js)$/.test(n)) continue;
+    const file = path.join(dist, n);
+    const text = await readFile(file, 'utf8');
+    const stamped = stamp(text);
+    if (stamped !== text) await writeFile(file, stamped);
+  }
 
   const totalWords = articles.reduce((sum, a) => sum + a.words, 0);
   console.log(`Built ${articles.length} articles (${totalWords.toLocaleString('en-AU')} words), ${categories.length} topic pages and ${pages.length} site pages into dist/.`);
