@@ -247,6 +247,22 @@
 .lab td:not([colspan]), .lab .h th:not(:first-child) { text-align: right; white-space: nowrap; }
 .lab .h th { border-top: .2mm solid #000; border-bottom: .2mm solid #000; } .lab .in { padding-left: 3mm; }
 .lab, .lab * { letter-spacing: normal; }
+.lab .lab-made { margin-top: 1mm; font-size: 6pt; }
+/* Label pack: A4 label paper and the allergen sheet */
+.a4 { position: relative; width: 210mm; height: 296.8mm; overflow: hidden; background: #fff; }
+.cell { position: absolute; box-sizing: border-box; overflow: hidden; }
+.cell .lab { width: 100%; border: 0; font-size: 1em; }
+.cell .lab .lab-name { font-size: 1.5em; } .cell .lab .lab-net { font-size: 1.25em; }
+.cell .lab table { font-size: .9375em; } .cell .lab caption { font-size: 1.13em; }
+.cell.cols .lab { display: grid; grid-template-columns: minmax(0, 1fr) max-content; grid-template-rows: repeat(10, auto) 1fr; column-gap: 3mm; }
+.cell.cols .lab > * { grid-column: 1; } .cell.cols .lab table { grid-column: 2; grid-row: 1 / -1; align-self: start; width: auto; margin: 0; }
+.cell.cols .lab th, .cell.cols .lab td { white-space: nowrap; }
+.measure { position: absolute; left: -9999px; top: 0; visibility: hidden; }
+.all-sheet { width: 100%; color: #000; font: 10pt/1.35 Arial, Helvetica, sans-serif; }
+.all-sheet h1 { font: 700 20pt/1.2 Arial, Helvetica, sans-serif; color: #000; margin: 0 0 1mm; } .all-sheet p { margin: 0 0 4mm; }
+.all-sheet table { width: 100%; border-collapse: collapse; } .all-sheet thead { display: table-header-group; } .all-sheet tr { break-inside: avoid; }
+.all-sheet th, .all-sheet td { border: .3mm solid #000; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+.all-sheet th { font-weight: 700; } .all-sheet thead th:nth-child(1) { width: 25%; } .all-sheet thead th:nth-child(2) { width: 25%; }
 .example-label .mark { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; margin-right: .3em; border-radius: 50%; background: #047857; color: #fff; font: 700 7.5pt/1 Arial, Helvetica, sans-serif; vertical-align: middle; }
 .lab table { border-collapse: collapse; width: 100%; } .lab sup { all: revert; }
 

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {ALLERGENS, SAMPLE, contains, ingredientHtml, labelHtml, per100, problems, servings, show, suspects} from '../site/static/assets/label.js';
+import {ALLERGENS, SAMPLE, SHEETS, allergenSheetHtml, cellsHtml, contains, ingredientHtml, labelHtml, per100, problems, servings, show, suspects} from '../site/static/assets/label.js';
 import {examplePage, methodPage} from '../scripts/labels.mjs';
 import {need} from '../site/static/assets/need.js';
 
@@ -153,4 +153,33 @@ test('the label example has one number for each part in its list', () => {
   const marks = [...body.matchAll(/class="mark" aria-hidden="true">(\d+)</g)].map(m => Number(m[1]));
   assert.deepEqual(marks, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   assert.equal(body.split('<li><p><strong>').length - 1, 12);
+});
+
+test('A4 sheets hold 8, 6 or 4 labels inside the page and never overlap', () => {
+  for (const n of [8, 6, 4]) {
+    const cells = [...cellsHtml(n, 'x').matchAll(/left:([\d.]+)mm;top:([\d.]+)mm;width:([\d.]+)mm;height:([\d.]+)mm/g)].map(m => m.slice(1).map(Number));
+    assert.equal(cells.length, n);
+    for (const [l, t, w, h] of cells) assert.ok(l >= 0 && t >= 0 && l + w <= 210 && t + h <= 297);
+    cells.forEach((a, i) => cells.slice(i + 1).forEach(b => assert.ok(a[0] + a[2] <= b[0] + 0.02 || b[0] + b[2] <= a[0] + 0.02 || a[1] + a[3] <= b[1] + 0.02 || b[1] + b[3] <= a[1] + 0.02)));
+    assert.ok(SHEETS[n].rows * 2 === n);
+  }
+});
+
+test('the allergen sheet lists every product with its own allergens', () => {
+  const s = SAMPLE(foods), jam = {...s, product: 'Jam <b>', ingredients: [ing('strawberries', 500), ing('sugar', 400)]};
+  const html = allergenSheetHtml([s, jam], '2026-12-28');
+  assert.match(html, /Dark chocolate chip cookies<\/th><td><b>wheat, gluten, milk, egg, soy<\/b>/);
+  assert.match(html, /Jam &lt;b&gt;<\/th><td>None that must be declared/);
+  assert.match(html, /Sample Bakery, 28 Dec 2026/);
+});
+
+test('the small line is on a label only when asked for', () => {
+  const s = SAMPLE(foods);
+  assert.ok(!labelHtml(s).includes('howloop'));
+  assert.ok(labelHtml(s, {credit: true}).includes('Made with howloop.how'));
+});
+
+test('nothing about the label pack is on the site while it can’t be bought', async () => {
+  const {homePage, packLive} = await import('../scripts/labels.mjs');
+  if (!packLive) assert.doesNotMatch(homePage().body, /label pack|pack-tools|Made with howloop/i);
 });

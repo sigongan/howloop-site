@@ -165,7 +165,8 @@ export function dateText(iso) {
   return m ? `${Number(m[3])} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(m[2]) - 1] || ''} ${m[1]}` : '';
 }
 
-export function labelHtml(p) {
+// credit: the small line on labels made without the label pack. It is only used once the pack can be bought.
+export function labelHtml(p, {credit = false} = {}) {
   const ings = ordered(p.ingredients || []);
   const row = (a, b) => b ? `<p><span>${a}</span> ${b}</p>` : '';
   let panel = '';
@@ -185,8 +186,31 @@ ${NUTRIENTS.map(([n, u], k) => `<tr><th scope="row"${n[0] === '-' ? ' class="in"
 ${al.length ? `<p class="lab-has"><b>Contains ${esc(al.join(', '))}.</b></p>` : ''}</div>
 ${panel}
 ${row(p.dateType === 'use' ? 'Use by' : 'Best before', esc(dateText(p.date)))}${row('Batch', esc(p.lot))}${row('', esc(p.storage))}${row('', esc(p.origin))}${row('', esc(p.extra))}
-<p>${esc(p.business)}${p.business && p.address ? ', ' : ''}${esc(p.address)}</p>
+<p>${esc(p.business)}${p.business && p.address ? ', ' : ''}${esc(p.address)}</p>${credit ? '\n<p class="lab-made">Made with howloop.how</p>' : ''}
 </div>`;
+}
+
+// ---------- label pack ----------
+// A4 label paper sold in Australia with 8, 6 or 4 labels, all 99.1 mm wide in two columns. Sizes in millimetres.
+export const SHEETS = {8: {rows: 4, h: 67.7}, 6: {rows: 3, h: 93.1}, 4: {rows: 2, h: 139}};
+const CELL = {w: 99.1, left: 4.65, across: 101.6};
+export function cellsHtml(n, inner, {pt = 8, cols = false} = {}) {
+  const {rows, h} = SHEETS[n], top = (297 - rows * h) / 2;
+  const at = v => String(Math.round(v * 100) / 100);
+  return `<div class="a4">${Array.from({length: n}, (_, k) => `<div class="cell${cols ? ' cols' : ''}" style="left:${at(CELL.left + (k % 2) * CELL.across)}mm;top:${at(top + Math.floor(k / 2) * h)}mm;width:${CELL.w}mm;height:${h}mm;font-size:${pt}pt">${inner}</div>`).join('')}</div>`;
+}
+// Layouts to try, biggest type first. 6.5 pt is the smallest we print.
+export const FITS = [8, 7.5, 7, 6.5].flatMap(pt => [{pt, cols: false}, {pt, cols: true}]);
+
+// One page for the stall: every saved product with its allergens and its ingredient list.
+export function allergenSheetHtml(products, today = '') {
+  const rows = [...products].sort((a, b) => a.product.localeCompare(b.product)).map(p => {
+    const ings = ordered(p.ingredients || []), al = contains(ings);
+    return `<tr><th scope="row">${esc(p.product)}</th><td>${al.length ? `<b>${esc(al.join(', '))}</b>` : 'None that must be declared'}</td><td>${ings.map(i => ingredientHtml(i, ings)).join(', ')}.</td></tr>`;
+  });
+  const names = [...new Set(products.map(p => (p.business || '').trim()).filter(Boolean))];
+  return `<div class="all-sheet"><h1>Allergens</h1><p>${[names.length === 1 ? esc(names[0]) : '', esc(dateText(today))].filter(Boolean).join(', ')}</p>
+<table><thead><tr><th scope="col">Food</th><th scope="col">Contains</th><th scope="col">Ingredients</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
 
 // Which step of the form a message belongs to.

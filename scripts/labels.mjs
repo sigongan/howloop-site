@@ -32,13 +32,17 @@ const sources = (...ids) => `<section class="sources" aria-labelledby="sources">
 const packSection = () => packShown ? `<section class="pack" id="label-pack" aria-labelledby="pack-title" data-org="${site.pack.organizationId}">
   <div>
     <h2 id="pack-title">Label pack: A$${site.pack.price} once</h2>
-    <p>The label maker is free for one product at a time. The pack is for people who sell every week.</p>
+    <p>For people who sell food in Australia and print labels more than once.</p>
     <ul>
-      <li>Fill an A4 sheet with copies of your label.</li>
-      <li>Save every product and open it again next week.</li>
-      <li>Download a backup file and move it to another computer.</li>
+      <li>Labels without the “Made with howloop.how” line.</li>
+      <li>Print full A4 sheets that line up with common label paper: 8, 6 or 4 labels to a sheet.</li>
+      <li>Save every product and open it again next time.</li>
+      <li>Print one allergen sheet that covers all your products, ready for your stall.</li>
+      <li>Download a backup and move it to another computer.</li>
     </ul>
-    <p class="small">One payment, no subscription. If the pack doesn’t do what this page says, email <a href="mailto:${site.email}">${site.email}</a> within 30 days for a refund.</p>
+    <p>One payment, no subscription. Your products are saved in your own browser, not on our server. The pack doesn’t approve your label or replace advice from your council.</p>
+    <p class="small">Your key appears as soon as you pay. Open howloop.how, paste it under “Already have a key?” and the tools switch on in that browser.</p>
+    <p class="small">If the pack doesn’t do what this page says, email <a href="mailto:${site.email}">${site.email}</a> within 30 days and we’ll refund you in full. This is on top of your rights under Australian Consumer Law.</p>
   </div>
   <div class="pack-buy">
     <a class="button" id="pack-link" href="${site.pack.checkoutUrl || '#label-pack'}">Buy the label pack</a>
@@ -49,14 +53,21 @@ const packSection = () => packShown ? `<section class="pack" id="label-pack" ari
 </section>` : '';
 
 const packTools = () => packShown ? `<div id="pack-tools" hidden>
-      <label for="copies">Copies on an A4 sheet<input id="copies" type="number" min="1" max="60" value="8" inputmode="numeric"></label>
+      <label for="per-sheet">Labels on an A4 sheet<select id="per-sheet"><option value="8">8, each 99.1 × 67.7 mm</option><option value="6">6, each 99.1 × 93.1 mm</option><option value="4">4, each 99.1 × 139 mm</option></select></label>
       <button type="button" id="print-sheet">Print the sheet</button>
+      <p class="small">Buy label paper with the same size on the packet. In the print window, choose A4 and 100%.</p>
       <label for="saved">Saved products<select id="saved"></select></label>
       <button type="button" id="save">Save this product</button>
       <button type="button" id="delete">Delete it</button>
+      <button type="button" id="print-allergens">Print the allergen sheet</button>
       <button type="button" id="backup">Download backup</button>
       <label for="restore">Restore a backup<input id="restore" type="file" accept="application/json,.json"></label>
+      <p id="tools-say" role="status" class="small"></p>
     </div>` : '';
+
+// Shown to people without the pack, only while the pack can be bought.
+const packLine = () => packShown ? `<p class="small pack-line">Free labels carry a small “Made with howloop.how” line. The A$${site.pack.price} <a href="#label-pack">label pack</a> takes it off.</p>` : '';
+const credit = packShown;
 
 const f = (id, label, extra = '', hint = '') => `<label for="${id}">${label}<input id="${id}" name="${id}" value="${esc(sample[id])}" ${extra}>${hint ? `<span class="hint">${hint}</span>` : ''}</label>`;
 
@@ -134,12 +145,14 @@ export function homePage() {
       <div id="left" role="status"></div>
       <label class="tick" for="checked"><input type="checkbox" id="checked"> I have checked every pack for allergens and compared this label with my recipe.</label>
       <button type="button" class="button" id="print" disabled>Print or save as PDF</button>
+      ${packLine()}
       ${packTools()}`)}
   </form>
   <section class="maker-out" aria-label="Your label"><div class="maker-stick">
     <div class="out-head"><h2>Your label</h2><label for="width">Width<select id="width"><option value="62">62 mm</option><option value="80" selected>80 mm</option><option value="100">100 mm</option></select></label></div>
-    <div id="label" tabindex="0" role="group" aria-label="Your label"><div class="roll">${labelHtml(sample)}</div></div>
+    <div id="label" tabindex="0" role="group" aria-label="Your label"><div class="roll">${labelHtml(sample, {credit})}</div></div>
     <button type="button" class="button" id="to-print">Print or save as PDF</button>
+    ${packLine()}
     <p class="small">What you type stays in this browser. You are responsible for the label on your food. Ask your council’s food safety team to look at it before you sell.</p>
   </div></section>
 </div>

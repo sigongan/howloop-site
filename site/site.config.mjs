@@ -8,7 +8,7 @@ export const site = {
   adsensePublisher: 'ca-pub-9777958537717885',
   locale: 'en-AU',
   // The paid label pack stays off the site until both values are filled in.
-  pack: {price: 29, checkoutUrl: '', organizationId: ''},
+  pack: {price: 19, checkoutUrl: '', organizationId: ''},
 };
 
 // Each topic needs real introductory text and at least three articles (checked at build time).

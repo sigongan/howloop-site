@@ -1,5 +1,5 @@
 // Connects the form on the home page to label.js. Everything stays in this browser.
-import {ALLERGENS, NUTRIENTS, SAMPLE, esc, labelHtml, problems, rowHtml, stepOf} from './label.js';
+import {ALLERGENS, FITS, NUTRIENTS, SAMPLE, allergenSheetHtml, cellsHtml, esc, labelHtml, problems, rowHtml, stepOf} from './label.js';
 
 const $ = id => document.getElementById(id);
 const KEY = 'howloop-label-v1', SAVED = 'howloop-label-saved-v1', LICENCE = 'howloop-label-key-v1';
@@ -21,12 +21,17 @@ function clean(p) {
     allergens: (Array.isArray(i?.allergens) ? i.allergens : []).filter(a => ids.has(a)), text: s(i?.text), pack: ['y', '5'].includes(i?.pack) ? i.pack : '', percent: i?.percent === true,
   }));
   if (!out.ingredients.length) out.ingredients = [blank()];
+  if (p.checked === true) out.checked = true; // saved after the allergen check was ticked
   return out;
 }
 
 const {foods} = await (await fetch('/assets/ingredients.json')).json();
 let p = clean(read(KEY, null) || SAMPLE(foods));
 let isSample = !read(KEY, null);
+// The pack is on the page only when it can be bought. Free labels carry the small line only then.
+const pack = $('pack-tools');
+const credit = () => Boolean(pack) && !read(LICENCE, null)?.ok;
+const label = () => labelHtml(p, {credit: credit()});
 
 function drawRows() { $('rows').innerHTML = p.ingredients.map(rowHtml).join(''); }
 function fill() {
@@ -47,7 +52,7 @@ function go(n, focus = true) {
 $('form').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) go(Number(b.dataset.step)); });
 
 function draw() {
-  $('label').firstElementChild.innerHTML = labelHtml(p);
+  $('label').firstElementChild.innerHTML = label();
   const {stop, check} = problems(p);
   const list = (t, xs) => xs.length ? `<p class="callout-title">${t}</p><ul>${xs.map(x => `<li><button type="button" data-step="${stepOf(x)}">${esc(x)}</button></li>`).join('')}</ul>` : '';
   $('left').innerHTML = list('Still needed', stop) + list('Check these', check);
@@ -74,7 +79,7 @@ if ('IntersectionObserver' in window) {
   });
   watch.observe($('label')); watch.observe($('form'));
 }
-$('peek').addEventListener('click', () => { $('big-label').innerHTML = labelHtml(p); $('big').showModal(); });
+$('peek').addEventListener('click', () => { $('big-label').innerHTML = label(); $('big').showModal(); });
 $('big').addEventListener('click', e => { if (e.target === $('big')) $('big').close(); });
 
 $('form').addEventListener('submit', e => e.preventDefault());
@@ -117,20 +122,25 @@ $('checked').addEventListener('change', draw);
 
 // The sheet stays on the page until the next change, because some phones build the print view after print() returns.
 const sheet = document.body.appendChild(Object.assign(document.createElement('div'), {id: 'sheet'}));
-function printLabels(n) {
-  sheet.innerHTML = labelHtml(p).repeat(n);
+const pageRule = document.head.appendChild(document.createElement('style'));
+function print(html, page = '') {
+  sheet.innerHTML = html;
+  pageRule.textContent = page;
   document.body.classList.add('printing');
   window.print();
 }
-$('print').addEventListener('click', () => printLabels(1));
+const printOne = () => print(label());
+$('print').addEventListener('click', printOne);
 // The button under the label prints when the label is ready, and otherwise shows what is left.
-$('to-print').addEventListener('click', () => $('print').disabled ? go(4) : printLabels(1));
+$('to-print').addEventListener('click', () => $('print').disabled ? go(4) : printOne());
 
 // ---------- label pack: only on the page once the checkout is live ----------
-const pack = $('pack-tools');
 if (pack) {
-  const say = t => { $('pack-say').textContent = t; };
-  const open = () => { pack.hidden = false; list(); };
+  const say = t => { $('pack-say').textContent = $('tools-say').textContent = t; };
+  const open = () => {
+    pack.hidden = false; list(); draw();
+    document.querySelectorAll('.pack-line').forEach(n => { n.hidden = true; });
+  };
   const list = () => { $('saved').innerHTML = '<option value="">Choose a product</option>' + read(SAVED, []).map((x, k) => `<option value="${k}">${esc(x.product)}</option>`).join(''); };
   if (read(LICENCE, null)?.ok) open();
   $('pack-use').addEventListener('click', async () => {
@@ -139,15 +149,31 @@ if (pack) {
     say('Checking the key.');
     try {
       const r = await fetch('https://api.polar.sh/v1/customer-portal/license-keys/validate', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({key, organization_id: org})});
-      if (r.ok && (await r.json()).status === 'granted') { write(LICENCE, {ok: true}); open(); say('The label pack is on in this browser. The tools are under your label.'); }
+      if (r.ok && (await r.json()).status === 'granted') { write(LICENCE, {ok: true}); open(); say('The label pack is on in this browser. The tools are in step 4, Before you print.'); }
       else if (r.status === 404 || r.ok) say('That key didn’t work. Check it against your receipt.');
       else say('We couldn’t check the key just now. Try again in a few minutes.');
     } catch { say('We couldn’t reach the key checker. Check your connection and try again.'); }
   });
-  $('print-sheet').addEventListener('click', () => printLabels(Math.min(60, Math.max(1, Math.round(Number($('copies').value)) || 1))));
+  // Tries the biggest type first and measures one label on the page, out of sight.
+  $('print-sheet').addEventListener('click', () => {
+    const n = Number($('per-sheet').value), html = labelHtml(p);
+    const box = document.body.appendChild(Object.assign(document.createElement('div'), {className: 'measure'}));
+    const fit = FITS.find(f => { box.innerHTML = cellsHtml(n, html, f); const c = box.querySelector('.cell'); return c.scrollHeight <= c.clientHeight && c.scrollWidth <= c.clientWidth; });
+    box.remove();
+    if (!fit) return say(n === 4 ? 'This label is too long for the sheet. Shorten the text.' : 'This label is too long for that size. Choose fewer labels to a sheet.');
+    say(''); print(cellsHtml(n, html, fit), '@page { size: A4; margin: 0; }');
+  });
+  $('print-allergens').addEventListener('click', () => {
+    const all = read(SAVED, []).map(clean);
+    if (!all.length) return say('Save your products first.');
+    const open = all.filter(x => !x.checked || !x.ingredients.some(i => i.name.trim()));
+    if (open.length) return say(`Open ${open.map(x => x.product).join(', ')}, tick the allergen check and save again. Then the sheet can print.`);
+    const d = new Date(); say('');
+    print(allergenSheetHtml(all, `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`), '@page { size: A4; margin: 12mm; }');
+  });
   $('save').addEventListener('click', () => {
     if (!p.product.trim()) return say('Name the food first.');
-    const all = read(SAVED, []).filter(x => x.product !== p.product); all.push(clean(p)); all.sort((a, b) => a.product.localeCompare(b.product));
+    const all = read(SAVED, []).filter(x => x.product !== p.product); all.push({...clean(p), checked: $('checked').checked}); all.sort((a, b) => a.product.localeCompare(b.product));
     write(SAVED, all); list(); say(`Saved ${p.product}.`);
   });
   $('saved').addEventListener('change', e => { const x = read(SAVED, [])[e.target.value]; if (!x) return; p = clean(x); fill(); changed(); $('saved').value = e.target.value; });
