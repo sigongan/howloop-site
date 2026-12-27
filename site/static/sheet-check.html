@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Sheet check</title><link rel="stylesheet" href="/assets/styles.css"><style>body{background:#ccc}#out{zoom:.55;display:flex;flex-wrap:wrap;gap:20px;padding:10px}.cell{outline:.2mm dashed #999}.all-sheet{background:#fff;width:186mm;padding:12mm;height:270mm}</style></head><body><pre id="log" style="font-size:13px;white-space:pre-wrap"></pre><div id="out"></div>
+<script type="module">
+import {FITS, SAMPLE, allergenSheetHtml, cellsHtml, labelHtml} from '/assets/label.js';
+const {foods} = await (await fetch('/assets/ingredients.json')).json(), s = SAMPLE(foods), log = t => { document.getElementById('log').textContent += t + '\n'; };
+const short = {...s, product: 'Shortbread', ingredients: [s.ingredients[0], s.ingredients[2], s.ingredients[4]]};
+const long = {...s, product: 'Chocolate, hazelnut and salted caramel celebration cake', ingredients: [...s.ingredients, ...foods.slice(20, 38).map((f, k) => ({...f, grams: 40 + k}))]};
+const np = {...s, panel: false};
+const fit = (n, html) => { const box = document.body.appendChild(Object.assign(document.createElement('div'), {className: 'measure'})); const f = FITS.find(f => { box.innerHTML = cellsHtml(n, html, f); const c = box.querySelector('.cell'); return c.scrollHeight <= c.clientHeight && c.scrollWidth <= c.clientWidth; }); box.remove(); return f; };
+for (const [name, p] of Object.entries({short, sample: s, long, 'no panel': np})) for (const n of [8, 6, 4]) { const f = fit(n, labelHtml(p)); log(`${name} ${n}: ${JSON.stringify(f)}`); if (name === 'sample' || (name === 'long' && f)) document.getElementById('out').innerHTML += cellsHtml(n, labelHtml(p), f || {pt: 6.5, cols: true}); }
+document.getElementById('out').innerHTML += allergenSheetHtml([s, short, long], '2026-12-28');
+try { const r = await fetch('https://api.polar.sh/v1/customer-portal/license-keys/validate', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({key: 'TEST-NOT-A-KEY', organization_id: '00000000-0000-4000-8000-000000000000'})}); log('key check answered ' + r.status); } catch (e) { log('key check blocked: ' + e.message); }
+</script></body></html>
