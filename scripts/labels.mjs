@@ -84,7 +84,7 @@ export function homePage() {
   const body = `<section class="relative overflow-hidden bg-linear-to-b from-tint to-white">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:flex lg:items-center lg:gap-12">
     <div class="basis-7/12 py-10 text-center md:py-14 lg:py-16 lg:text-left">
-      <h1 class="mb-4 text-4xl font-bold leading-tighter tracking-tighter sm:text-5xl lg:text-6xl">Make a food label for Australia</h1>
+      <h1 class="mb-4 text-4xl font-bold leading-tighter tracking-tighter sm:text-5xl lg:text-6xl">Make a food label <span class="block">for Australia</span></h1>
       <p class="mx-auto mb-7 max-w-2xl text-lg text-muted text-pretty md:text-xl lg:mx-0">For home bakers, market stalls and small food makers. Type in your recipe and get the ingredient list, the allergen line and the nutrition panel, laid out and ready to print. Free, with no sign-up.</p>
       <div class="m-auto flex max-w-xs flex-col gap-3 sm:max-w-md sm:flex-row sm:justify-center sm:gap-4 lg:m-0 lg:max-w-none lg:justify-start">
         <a class="btn-primary" href="#form">Start a label</a><a class="btn" href="/do-i-need-a-label/">Do I need a label?</a>

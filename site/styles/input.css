@@ -134,8 +134,8 @@
 
   /* Label maker */
   .maker { @apply grid rounded-2xl border border-line bg-white shadow-[0_24px_60px_-20px_rgba(6,60,44,0.28)] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]; scroll-margin-top: 5.5rem; }
-  .maker-in { @apply min-w-0 px-4 pb-24 sm:px-8 lg:pb-8; }
-  .steps { @apply -mx-4 mb-6 grid grid-cols-4 border-b border-line sm:-mx-8 sm:px-4; }
+  .maker-in { @apply min-w-0 px-4 pb-20 sm:px-8 lg:pb-8; }
+  .steps { @apply -mx-4 mb-6 grid grid-cols-4 border-b border-line sm:-mx-8 sm:px-4 xl:grid-cols-[repeat(4,auto)]; }
   .maker .steps button { @apply relative flex h-full min-h-16 w-full flex-col items-center justify-start gap-1.5 rounded-none border-0 bg-transparent px-1 py-3 text-xs font-medium leading-tight text-muted sm:text-sm xl:flex-row xl:justify-center xl:gap-2.5 xl:py-4; }
   .maker .steps button:hover { @apply text-heading; }
   .steps i { @apply grid size-7 flex-none place-items-center rounded-full bg-emerald-50 text-sm font-bold not-italic text-primary ring-1 ring-emerald-200; }
