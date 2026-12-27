@@ -1,5 +1,5 @@
 // Connects the form on the home page to label.js. Everything stays in this browser.
-import {ALLERGENS, NUTRIENTS, SAMPLE, esc, labelHtml, problems} from './label.js';
+import {ALLERGENS, NUTRIENTS, SAMPLE, esc, labelHtml, problems, rowHtml, stepOf} from './label.js';
 
 const $ = id => document.getElementById(id);
 const KEY = 'howloop-label-v1', SAVED = 'howloop-label-saved-v1', LICENCE = 'howloop-label-key-v1';
@@ -28,49 +28,64 @@ const {foods} = await (await fetch('/assets/ingredients.json')).json();
 let p = clean(read(KEY, null) || SAMPLE(foods));
 let isSample = !read(KEY, null);
 
-function rowHtml(i, k) {
-  return `<div class="row" data-k="${k}">
-  <div class="row-main">
-    <label>Ingredient<input list="foods" data-f="name" maxlength="120" value="${esc(i.name)}"></label>
-    <label>Grams<input data-f="grams" type="number" min="0" step="any" inputmode="decimal" value="${esc(i.grams)}"></label>
-    <button type="button" data-do="remove" aria-label="Remove ${esc(i.name || 'this ingredient')}">Remove</button>
-  </div>
-  <details${i.open ? ' open' : ''}><summary>Allergens, pack text and numbers per 100 g</summary>
-    <fieldset class="ticks"><legend>Allergens in it</legend>${ALLERGENS.map(a => `<label class="tick"><input type="checkbox" data-a="${a.id}"${i.allergens.includes(a.id) ? ' checked' : ''}> ${a.list}</label>`).join('')}</fieldset>
-    <label>Ingredients on its pack, if it has any<input data-f="text" maxlength="2000" value="${esc(i.text)}"></label>
-    <label class="tick"><input type="checkbox" data-f="percent"${i.percent ? ' checked' : ''}> Show its percentage. Needed when it is in the name or a picture on the pack.</label>
-    <div class="per">${NUTRIENTS.map(([n, u], j) => `<label>${n.replace('- ', '')} (${u})<input data-p="${j}" type="number" min="0" step="any" inputmode="decimal" value="${esc(i.per[j])}"></label>`).join('')}</div>
-  </details></div>`;
-}
 function drawRows() { $('rows').innerHTML = p.ingredients.map(rowHtml).join(''); }
 function fill() {
   for (const k of TEXT) $(k).value = p[k];
   $('panel').checked = p.panel;
   drawRows(); draw();
 }
+// ---------- steps ----------
+const steps = [...document.querySelectorAll('.steps button')];
+function go(n, focus = true) {
+  steps.forEach((b, k) => k + 1 === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+  for (let k = 1; k <= 4; k++) $(`step-${k}`).hidden = k !== n;
+  if (!focus) return;
+  const top = $('form').getBoundingClientRect().top;
+  if (top < 0) window.scrollTo({top: window.scrollY + top - 8, behavior: 'instant'});
+  $(`step-${n}-name`).focus({preventScroll: true});
+}
+$('form').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) go(Number(b.dataset.step)); });
+
 function draw() {
-  $('label').innerHTML = labelHtml(p);
+  $('label').firstElementChild.innerHTML = labelHtml(p);
   const {stop, check} = problems(p);
-  const list = (t, xs) => xs.length ? `<p class="callout-title">${t}</p><ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  const list = (t, xs) => xs.length ? `<p class="callout-title">${t}</p><ul>${xs.map(x => `<li><button type="button" data-step="${stepOf(x)}">${esc(x)}</button></li>`).join('')}</ul>` : '';
   $('left').innerHTML = list('Still needed', stop) + list('Check these', check);
   $('left').className = stop.length || check.length ? 'callout callout-safety' : '';
   const ready = !stop.length && $('checked').checked && !isSample;
   $('print').disabled = !ready;
   if ($('print-sheet')) $('print-sheet').disabled = !ready;
   $('sample-note').hidden = !isSample;
+  steps.forEach((b, k) => b.classList.toggle('done', !isSample && (k < 3 ? !stop.some(m => stepOf(m) === k + 1) : ready)));
 }
 function changed() {
   isSample = false;
   $('checked').checked = false;
+  document.body.classList.remove('printing');
   write(KEY, p); draw();
 }
+
+// ---------- phone: see the label from anywhere in the form ----------
+const peek = document.querySelector('.peek'), seen = {label: true, form: false};
+if ('IntersectionObserver' in window) {
+  const watch = new IntersectionObserver(es => {
+    for (const e of es) seen[e.target.id === 'label' ? 'label' : 'form'] = e.isIntersecting;
+    peek.classList.toggle('on', seen.form && !seen.label);
+  });
+  watch.observe($('label')); watch.observe($('form'));
+}
+$('peek').addEventListener('click', () => { $('big-label').innerHTML = labelHtml(p); $('big').showModal(); });
+$('big').addEventListener('click', e => { if (e.target === $('big')) $('big').close(); });
 
 $('form').addEventListener('submit', e => e.preventDefault());
 $('form').addEventListener('input', e => {
   const t = e.target, row = t.closest('.row');
   if (row) {
     const i = p.ingredients[row.dataset.k];
-    if (t.dataset.a) i.allergens = ALLERGENS.map(a => a.id).filter(a => a === t.dataset.a ? t.checked : i.allergens.includes(a));
+    if (t.dataset.a) {
+      i.allergens = ALLERGENS.map(a => a.id).filter(a => a === t.dataset.a ? t.checked : i.allergens.includes(a));
+      row.querySelector('summary b').textContent = ALLERGENS.filter(a => i.allergens.includes(a.id)).map(a => a.list).join(', ');
+    }
     else if (t.dataset.p) i.per[t.dataset.p] = t.value;
     else if (t.dataset.f === 'percent') i.percent = t.checked;
     else if (t.dataset.f) i[t.dataset.f] = t.value;
@@ -82,7 +97,7 @@ $('form').addEventListener('input', e => {
     }
     return changed();
   }
-  if (t.id === 'panel') p.panel = t.checked; else if (TEXT.includes(t.id)) p[t.id] = t.value;
+  if (t.id === 'panel') p.panel = t.checked; else if (TEXT.includes(t.id)) p[t.id] = t.value; else return;
   changed();
 });
 $('form').addEventListener('click', e => {
@@ -96,18 +111,15 @@ $('add').addEventListener('click', () => {
   p.ingredients.push(blank()); drawRows(); changed();
   $('rows').lastElementChild.querySelector('[data-f="name"]').focus();
 });
-$('clear').addEventListener('click', () => { const keep = isSample ? {} : {business: p.business, address: p.address}; p = {...empty(), ...keep}; fill(); changed(); $('product').focus(); });
+$('clear').addEventListener('click', () => { const keep = isSample ? {} : {business: p.business, address: p.address}; p = {...empty(), ...keep}; fill(); changed(); go(1, false); $('product').focus(); });
 $('width').addEventListener('change', e => { p.width = e.target.value; if (!isSample) write(KEY, p); draw(); });
 $('checked').addEventListener('change', draw);
 
+// The sheet stays on the page until the next change, because some phones build the print view after print() returns.
+const sheet = document.body.appendChild(Object.assign(document.createElement('div'), {id: 'sheet'}));
 function printLabels(n) {
-  const sheet = document.createElement('div');
-  sheet.id = 'sheet';
   sheet.innerHTML = labelHtml(p).repeat(n);
-  document.body.append(sheet);
   document.body.classList.add('printing');
-  const done = () => { sheet.remove(); document.body.classList.remove('printing'); };
-  window.addEventListener('afterprint', done, {once: true});
   window.print();
 }
 $('print').addEventListener('click', () => printLabels(1));

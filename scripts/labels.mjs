@@ -1,7 +1,7 @@
 // The food label maker (home page) and its three supporting pages.
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
-import {ALLERGENS, SAMPLE, labelHtml, per100, show, total} from '../site/static/assets/label.js';
+import {ALLERGENS, SAMPLE, esc, labelHtml, per100, rowHtml, show, total} from '../site/static/assets/label.js';
 import {site} from '../site/site.config.mjs';
 
 const data = JSON.parse(readFileSync(path.resolve(import.meta.dirname, '../site/static/assets/ingredients.json'), 'utf8'));
@@ -54,36 +54,42 @@ const packTools = () => packShown ? `<div id="pack-tools" hidden>
       <label for="restore">Restore a backup<input id="restore" type="file" accept="application/json,.json"></label>
     </div>` : '';
 
-const f = (id, label, extra = '', hint = '') => `<label for="${id}">${label}<input id="${id}" name="${id}" ${extra}>${hint ? `<span class="hint">${hint}</span>` : ''}</label>`;
+const f = (id, label, extra = '', hint = '') => `<label for="${id}">${label}<input id="${id}" name="${id}" value="${esc(sample[id])}" ${extra}>${hint ? `<span class="hint">${hint}</span>` : ''}</label>`;
 
 export function homePage() {
-  const body = `<section class="hero lab-hero"><div class="wrap">
-  <h1>Make a food label for Australia</h1>
-  <p class="lede">For home bakers, market stalls and small food makers. Type in your recipe and get the ingredient list, the allergen line and the nutrition panel, laid out and ready to print. Free, with no sign-up.</p>
-  <p class="hero-links"><a class="button" href="#maker">Start a label</a><a class="text-link" href="/do-i-need-a-label/">Do I need a label?</a></p>
+  const number = 'type="number" min="0" step="any" inputmode="decimal"';
+  const STEPS = ['Your recipe', 'Finished food', 'Rest of the label', 'Before you print'];
+  const step = (n, inner) => `<section class="step" id="step-${n}" aria-labelledby="step-${n}-name"${n > 1 ? ' hidden' : ''}>
+      ${inner}
+      ${n < 4 ? `<p class="step-next"><button type="button" class="button" data-step="${n + 1}">${STEPS[n]} <span aria-hidden="true">&nbsp;→</span></button></p>` : ''}
+    </section>`;
+  const name = n => `<h2 id="step-${n}-name" tabindex="-1">${STEPS[n - 1]}</h2>`;
+  const body = `<section class="lab-hero"><div class="wrap">
+  <div><h1>Make a food label for Australia</h1>
+  <p class="lede">For home bakers, market stalls and small food makers. Type in your recipe and get the ingredient list, the allergen line and the nutrition panel, laid out and ready to print. Free, with no sign-up.</p></div>
+  <p class="hero-links"><a class="button" href="#form">Start a label</a><a class="text-link" href="/do-i-need-a-label/">Do I need a label?</a></p>
 </div></section>
 <div class="wrap" id="maker">
-<noscript><p class="callout callout-safety">The label maker needs JavaScript. The guides below work without it.</p></noscript>
 <div class="maker">
   <form id="form" class="maker-in" autocomplete="off">
-    <div class="calc-head"><h2>Your recipe</h2><button type="button" id="clear">Start empty</button></div>
-    <p class="small" id="sample-note">This opens with a sample, not a real product. Change anything, or start empty.</p>
-    <div class="fields">${f('product', 'What is the food?', 'maxlength="80"')}</div>
-    <fieldset><legend>Ingredients in the batch</legend>
-      <p class="small">Weigh everything in grams. Pick a common ingredient from the list, or type your own and copy the numbers from its pack.</p>
-      <div id="rows"></div>
+    <ol class="steps">${STEPS.map((t, k) => `<li><button type="button" data-step="${k + 1}"${k ? '' : ' aria-current="step"'}><i>${k + 1}</i>${t}</button></li>`).join('')}</ol>
+    <noscript><style>.step[hidden] { display: block !important; }</style><p class="callout callout-safety">The label maker needs JavaScript. The guides below work without it.</p></noscript>
+    ${step(1, `<div class="calc-head">${name(1)}<button type="button" id="clear">Start empty</button></div>
+      <p class="small" id="sample-note">This opens with a sample, not a real product. Change anything, or start empty.</p>
+      <div class="step-one fields">${f('product', 'What is the food?', 'maxlength="80"').replace('<label ', '<label style="grid-column:1/-1" ')}</div>
+      <h3 id="ing-name">Ingredients in the batch</h3>
+      <p class="small" style="margin:0">Weigh everything in grams. Pick a common ingredient from the list, or type your own and copy the numbers from its pack.</p>
+      <div id="rows" role="group" aria-labelledby="ing-name">${sample.ingredients.map(rowHtml).join('')}</div>
       <button type="button" id="add">Add an ingredient</button>
-      <datalist id="foods">${data.foods.map(x => `<option value="${x.name}"></option>`).join('')}</datalist>
-    </fieldset>
-    <fieldset><legend>Finished food</legend>
-      <label class="tick" for="panel"><input type="checkbox" id="panel"> Show the nutrition panel</label>
+      <datalist id="foods">${data.foods.map(x => `<option value="${x.name}"></option>`).join('')}</datalist>`)}
+    ${step(2, `${name(2)}
+      <label class="tick" for="panel"><input type="checkbox" id="panel" checked> Show the nutrition panel</label>
       <div class="fields">
-        ${f('finalWeight', 'Finished batch weight (g)', 'type="number" min="0" step="any" inputmode="decimal"', 'After baking or cooking.')}
-        ${f('pack', 'Net weight of one pack (g)', 'type="number" min="0" step="any" inputmode="decimal"')}
-        ${f('serve', 'One serving (g)', 'type="number" min="0" step="any" inputmode="decimal"')}
-      </div>
-    </fieldset>
-    <fieldset><legend>Rest of the label</legend>
+        ${f('finalWeight', 'Finished batch weight (g)', number, 'After baking or cooking.')}
+        ${f('pack', 'Net weight of one pack (g)', number)}
+        ${f('serve', 'One serving (g)', number)}
+      </div>`)}
+    ${step(3, `${name(3)}
       <div class="fields">
         ${f('business', 'Business name', 'maxlength="80"')}
         ${f('address', 'Street address in Australia', 'maxlength="120"', 'A PO box isn’t enough.')}
@@ -93,29 +99,26 @@ export function homePage() {
         ${f('storage', 'Storage', 'maxlength="120"')}
         ${f('origin', 'Where it was made', 'maxlength="140"')}
         ${f('extra', 'Anything else', 'maxlength="160"')}
-      </div>
-    </fieldset>
+      </div>`)}
+    ${step(4, `${name(4)}
+      <div id="left" role="status"></div>
+      <label class="tick" for="checked"><input type="checkbox" id="checked"> I have checked every pack for allergens and compared this label with my recipe.</label>
+      <button type="button" class="button" id="print" disabled>Print or save as PDF</button>
+      ${packTools()}`)}
   </form>
-  <section class="maker-out" aria-label="Your label">
-    <div class="out-head"><h2>Your label</h2><label for="width">Width<select id="width"><option value="62">62 mm</option><option value="80">80 mm</option><option value="100">100 mm</option></select></label></div>
-    <div id="label">${labelHtml(sample)}</div>
-    <div id="left" role="status"></div>
-    <label class="tick" for="checked"><input type="checkbox" id="checked"> I have checked every pack for allergens and compared this label with my recipe.</label>
-    <button type="button" class="button" id="print" disabled>Print or save as PDF</button>
-    ${packTools()}
+  <section class="maker-out" aria-label="Your label"><div class="maker-stick">
+    <div class="out-head"><h2>Your label</h2><label for="width">Width<select id="width"><option value="62">62 mm</option><option value="80" selected>80 mm</option><option value="100">100 mm</option></select></label></div>
+    <div id="label" tabindex="0" role="group" aria-label="Your label"><div class="roll">${labelHtml(sample)}</div></div>
     <p class="small">What you type stays in this browser. You are responsible for the label on your food. Ask your council’s food safety team to look at it before you sell.</p>
-  </section>
+  </div></section>
 </div>
+<div class="peek"><button type="button" class="button" id="peek">Your label</button></div>
+<dialog class="big" id="big" aria-label="Your label"><form method="dialog"><span>Your label</span><button aria-label="Close">×</button></form><div class="scroll"><div class="roll" id="big-label"></div></div></dialog>
 ${packSection()}
-<section aria-labelledby="before"><h2 id="before" class="kicker">Before you print</h2>
-<div class="grid">
-  <article class="card"><h3><a href="/do-i-need-a-label/">Do I need a label?</a></h3><p>It depends on where the food is packed and where it is sold. Three questions give you the answer.</p></article>
-  <article class="card"><h3><a href="/allergen-names/">Allergen names you must use</a></h3><p>The exact word for each allergen in the ingredient list and after “Contains”.</p></article>
-  <article class="card"><h3><a href="/nutrition-panel-method/">How the nutrition panel is worked out</a></h3><p>The sums, a worked example and where the ingredient numbers come from.</p></article>
-</div></section>
+<div class="after">
 <section class="prose" aria-labelledby="has"><h2 id="has">What goes on the label</h2>
 <p>Packaged food sold in a shop, at a market or online in Australia generally needs all of these:</p>
-<ul>
+<ul class="checks">
   <li>The name of the food, or a description that says what it is.</li>
   <li>Ingredients, heaviest first, with allergens in bold.</li>
   <li>A separate line that starts with “Contains” and lists the allergens.</li>
@@ -125,9 +128,17 @@ ${packSection()}
   <li>The business name and a street address in Australia.</li>
   <li>The net weight, and where the food was made.</li>
 </ul>
+</section>
+<div>
+<ul class="guides">
+  <li><h3><a href="/do-i-need-a-label/">Do I need a label?</a></h3><p>It depends on where the food is packed and where it is sold. Three questions give you the answer.</p></li>
+  <li><h3><a href="/allergen-names/">Allergen names you must use</a></h3><p>The exact word for each allergen in the ingredient list and after “Contains”.</p></li>
+  <li><h3><a href="/nutrition-panel-method/">How the nutrition panel is worked out</a></h3><p>The sums, a worked example and where the ingredient numbers come from.</p></li>
+</ul>
 <h2>What this tool does not do</h2>
 <p>It doesn’t draw the kangaroo country of origin label, which most foods other than biscuits, snacks and confectionery need. The government has a <a href="https://business.gov.au/foodlabels">free tool for that</a>. It doesn’t work out shelf life, check health claims or replace a lab test. It covers Australia only.</p>
-</section>
+</div>
+</div>
 ${sources('qldBuster', 'nsw', 'geelong', 'origin')}
 </div>
 <script type="module" src="/assets/label-page.js"></script>`;

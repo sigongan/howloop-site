@@ -64,6 +64,8 @@ async function loadPages() {
 const absolute = p => site.url + p;
 const formatDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-AU', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
 
+const NAV = [['/', 'Label maker'], ['/do-i-need-a-label/', 'Do I need a label?'], ['/allergen-names/', 'Allergen names'], ['/nutrition-panel-method/', 'Nutrition panel'], ['/articles/', 'Kitchen guides'], ['/about/', 'About']];
+
 function layout({title, description, pagePath, body, ogType = 'website', jsonLd = [], noindex = false, version}) {
   const fullTitle = pagePath === '/' ? `${site.name} — ${site.tagline}` : `${title} | ${site.name}`;
   const ld = jsonLd.map(item => `<script type="application/ld+json">${JSON.stringify(item).replaceAll('<', '\\u003c')}</script>`).join('\n');
@@ -86,11 +88,12 @@ ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" cont
 <meta property="og:image" content="${site.url}/assets/og-default.png">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbf8f3">
+<meta name="theme-color" content="#0b4b34">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="${site.name}" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v=${version}">
 ${ld}
 </head>
@@ -99,7 +102,7 @@ ${ld}
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${site.name} home"><img src="/assets/icon.svg" alt="" width="34" height="34"><span>howloop</span></a>
-    <nav class="primary-nav" aria-label="Main"><a href="/">Label maker</a><a href="/do-i-need-a-label/">Do I need a label?</a><a href="/allergen-names/">Allergen names</a><a href="/nutrition-panel-method/">Nutrition panel</a><a href="/articles/">Kitchen guides</a><a href="/about/">About</a></nav>
+    <nav class="primary-nav" aria-label="Main">${NAV.map(([href, name]) => `<a href="${href}"${href === pagePath ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>
   </div>
 </header>
 <main id="main">

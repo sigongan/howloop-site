@@ -189,6 +189,26 @@ ${row(p.dateType === 'use' ? 'Use by' : 'Best before', esc(dateText(p.date)))}${
 </div>`;
 }
 
+// Which step of the form a message belongs to.
+export const stepOf = m => /finished batch|one serving|size of one|net weight/i.test(m) ? 2 : /business name|street address|date mark|where the food was made|are claims/i.test(m) ? 3 : 1;
+
+// One ingredient row of the form. Used by the build for the sample and by the page.
+export function rowHtml(i, k) {
+  const names = (i.allergens || []).map(id => byId.get(id)?.list).filter(Boolean);
+  return `<div class="row" data-k="${k}">
+  <div class="row-main">
+    <label><span class="cap">Ingredient</span><input list="foods" data-f="name" maxlength="120" value="${esc(i.name)}"></label>
+    <label><span class="cap">Grams</span><input data-f="grams" type="number" min="0" step="any" inputmode="decimal" value="${esc(i.grams)}"></label>
+    <button type="button" data-do="remove" aria-label="Remove ${esc(i.name || 'this ingredient')}">Remove</button>
+  </div>
+  <details${i.open ? ' open' : ''}><summary><b>${names.join(', ')}</b> Allergens, pack text and numbers per 100 g</summary>
+    <fieldset class="ticks"><legend>Allergens in it</legend>${ALLERGENS.map(a => `<label class="tick"><input type="checkbox" data-a="${a.id}"${(i.allergens || []).includes(a.id) ? ' checked' : ''}> ${a.list}</label>`).join('')}</fieldset>
+    <label>Ingredients on its pack, if it has any<input data-f="text" maxlength="2000" value="${esc(i.text)}"></label>
+    <label class="tick"><input type="checkbox" data-f="percent"${i.percent ? ' checked' : ''}> Show its percentage. Needed when it is in the name or a picture on the pack.</label>
+    <div class="per">${NUTRIENTS.map(([n, u], j) => `<label>${n.replace('- ', '')} (${u})<input data-p="${j}" type="number" min="0" step="any" inputmode="decimal" value="${esc(i.per[j])}"></label>`).join('')}</div>
+  </details></div>`;
+}
+
 export const SAMPLE = foods => {
   const pick = (name, g, more = {}) => { const f = foods.find(x => x.name === name); if (!f) throw new Error(`No starter food ${name}`); return {name: f.name, grams: g, per: [...f.per], allergens: [...f.allergens], text: f.text, pack: f.pack, percent: false, ...more}; };
   return {
