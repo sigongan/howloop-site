@@ -210,7 +210,9 @@ export function labelHtml(p, {credit = false, ghost = false} = {}) {
   const ings = ordered(p.ingredients || []);
   const row = (a, b) => b ? `<p><span>${a}</span> ${b}</p>` : '';
   let panel = '';
-  if (p.panel !== false && num(p.serve) && ings.length) {
+  const blankNumbers = p.panel === false ? [] : ings.filter(i => NUTRIENTS.some((_, k) => Number.isNaN(num(i.per?.[k])))).map(i => (i.name || '').trim() || 'one ingredient');
+  if (blankNumbers.length) panel = `<p class="lab-open">Nutrition panel not ready. Still to fill in: ${esc(blankNumbers.join(', '))}.</p>`;
+  else if (p.panel !== false && num(p.serve) && ings.length) {
     const v = per100(ings, p.finalWeight);
     panel = `<table><caption>Nutrition information</caption><tbody>
 <tr><td colspan="3">Servings per package: ${esc(servings(p.pack, p.serve))}<br>Serving size: ${esc(num(p.serve))} g</td></tr>

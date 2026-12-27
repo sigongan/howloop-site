@@ -259,3 +259,10 @@ test('a renamed ingredient cannot keep the old numbers unnoticed', () => {
   assert.ok(problems({product: 'x', ingredients: [flour]}).stop.some(m => m.includes('still those of plain wheat flour')));
   assert.match(asksHtml(flour), /Clear them/);
 });
+
+test('no nutrition panel is drawn while an ingredient has no numbers', () => {
+  const p = {product: 'x', serve: 30, pack: 90, ingredients: [{name: 'sugar', grams: 100, per: [1700, 0, 0, 0, 100, 100, 0], listed: true}, {name: 'granola', grams: 100, per: ['', '', '', '', '', '', ''], none: true}]};
+  assert.match(labelHtml(p), /Nutrition panel not ready\. Still to fill in: granola\./);
+  assert.doesNotMatch(labelHtml(p), /<table>/);
+  assert.doesNotMatch(labelHtml({...p, panel: false}), /Nutrition panel not ready/);
+});
