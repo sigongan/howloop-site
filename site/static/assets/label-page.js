@@ -7,11 +7,13 @@ const TEXT = ['product', 'finalWeight', 'pack', 'serve', 'business', 'address', 
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
 const empty = () => ({product: '', panel: true, finalWeight: '', pack: '', serve: '', width: 80, ingredients: [blank()], business: '', address: '', dateType: 'best', date: '', lot: '', storage: '', origin: '', extra: ''});
-const blank = () => ({name: '', grams: '', per: ['', '', '', '', '', '', ''], allergens: [], no: [], none: false, single: false, listed: false, text: '', pack: '', percent: false});
+const blank = () => ({name: '', grams: '', per: ['', '', '', '', '', '', ''], allergens: [], no: [], none: false, single: false, listed: false, from: '', kept: false, text: '', pack: '', percent: false});
 
 const {foods} = await (await fetch('/assets/ingredients.json')).json();
 // On our list and not a mixed food, so its allergens are known. Everything else has to be answered for.
 const onList = name => foods.some(x => x.name === name && !x.pack);
+// The food on our list whose numbers this ingredient carries, if any. Worked out from the numbers, so older saved labels are covered too.
+const source = i => { const same = foods.filter(x => x.per.every((v, k) => String(v) === String(i.per[k]))); return (same.find(x => x.name === i.name.trim()) || same[0])?.name || ''; };
 
 // Saved data and backup files are treated as untrusted: only known fields come back, as text, numbers or known ids.
 function clean(p) {
@@ -24,7 +26,7 @@ function clean(p) {
     name: s(i?.name).slice(0, 120), grams: s(i?.grams).slice(0, 12), per: NUTRIENTS.map((_, k) => s(i?.per?.[k]).slice(0, 12)),
     allergens: (Array.isArray(i?.allergens) ? i.allergens : []).filter(a => ids.has(a)), text: s(i?.text), pack: ['y', '5'].includes(i?.pack) ? i.pack : '', percent: i?.percent === true,
     no: (Array.isArray(i?.no) ? i.no : []).filter(a => ids.has(a)), none: i?.none === true, single: i?.single === true, listed: onList(s(i?.name).slice(0, 120)),
-  }));
+  })).map((i, k) => { const from = source(i); return {...i, from, kept: p.ingredients[k]?.kept === true || SAMPLE(foods).ingredients.some(x => x.kept && x.name === i.name && x.from === from)}; });
   if (!out.ingredients.length) out.ingredients = [blank()];
   if (p.checked === true) out.checked = true; // saved after the allergen check was ticked
   return out;
@@ -62,7 +64,8 @@ function drawAsks() {
   for (const row of $('rows').children) {
     if (!p.ingredients[row.dataset.k]) continue; // rows from the built page, before the first fill
     const typing = document.activeElement?.dataset?.f === 'name' && row.contains(document.activeElement);
-    const html = asksHtml(p.ingredients[row.dataset.k], p, typing), box = row.querySelector('.asks');
+    const i = p.ingredients[row.dataset.k], filling = typing && foods.some(x => x.name === i.name.trim()); // filled as soon as they leave the box
+    const html = filling ? '' : asksHtml(i, p, typing), box = row.querySelector('.asks');
     if (box.dataset.html !== html) { box.innerHTML = html; box.dataset.html = html; }
   }
 }
@@ -98,6 +101,22 @@ if ('IntersectionObserver' in window) {
 $('peek').addEventListener('click', () => { $('big-label').innerHTML = label(); $('big').showModal(); });
 $('big').addEventListener('click', e => { if (e.target === $('big')) $('big').close(); });
 
+// Fills a row from our list when its name is on it. Changes the fields in place, so focus and clicks are kept.
+function put(row, i) {
+  row.querySelectorAll('[data-p]').forEach(x => { x.value = i.per[x.dataset.p]; });
+  row.querySelectorAll('[data-a]').forEach(x => { x.checked = i.allergens.includes(x.dataset.a); });
+  row.querySelector('[data-f="text"]').value = i.text;
+  row.querySelector('summary b').textContent = ALLERGENS.filter(a => i.allergens.includes(a.id)).map(a => a.list).join(', ');
+}
+function take(row) {
+  const i = p.ingredients[row.dataset.k], food = foods.find(x => x.name === i.name.trim());
+  const changed = i.fresh; i.fresh = false;
+  if (!changed || !food || i.from === food.name) return false;
+  Object.assign(i, {per: food.per.map(String), allergens: [...food.allergens], text: food.text, pack: food.pack, no: [], none: false, single: false, listed: !food.pack, from: food.name, kept: false});
+  put(row, i);
+  return true;
+}
+
 $('form').addEventListener('submit', e => e.preventDefault());
 $('form').addEventListener('input', e => {
   const t = e.target, row = t.closest('.row');
@@ -107,25 +126,26 @@ $('form').addEventListener('input', e => {
       i.allergens = ALLERGENS.map(a => a.id).filter(a => a === t.dataset.a ? t.checked : i.allergens.includes(a));
       row.querySelector('summary b').textContent = ALLERGENS.filter(a => i.allergens.includes(a.id)).map(a => a.list).join(', ');
     }
-    else if (t.dataset.p) i.per[t.dataset.p] = t.value;
+    else if (t.dataset.p) { i.per[t.dataset.p] = t.value; i.from = source(i); }
     else if (t.dataset.f === 'percent') i.percent = t.checked;
     else if (t.dataset.f) {
       i[t.dataset.f] = t.value;
       // An answer was about the old wording, so new wording is asked about again.
-      if (t.dataset.f === 'name' || t.dataset.f === 'text') Object.assign(i, {no: [], none: false}, t.dataset.f === 'name' ? {single: false, listed: onList(t.value)} : {});
+      if (t.dataset.f === 'name' || t.dataset.f === 'text') Object.assign(i, {no: [], none: false}, t.dataset.f === 'name' ? {single: false, kept: false, fresh: true, listed: onList(t.value.trim())} : {});
     }
-    const food = t.dataset.f === 'name' && foods.find(x => x.name === t.value);
-    if (food) {
-      Object.assign(i, {per: food.per.map(String), allergens: [...food.allergens], text: food.text, pack: food.pack, no: [], none: false, single: false, open: row.querySelector('details').open});
-      row.outerHTML = rowHtml(i, row.dataset.k, p);
-      document.querySelector(`.row[data-k="${row.dataset.k}"] [data-f="grams"]`).focus();
-    }
+    // Picked from the list: fill the row now. Typed letter by letter: wait until they leave the box, because "milk" may become "milk loaf".
+    if (t.dataset.f === 'name' && !/^(insert(Text|Composition|FromComposition)|delete)/.test(e.inputType || '') && take(row)) row.querySelector('[data-f="grams"]').focus();
     return changed();
   }
   if (t.id === 'panel') p.panel = t.checked; else if (TEXT.includes(t.id)) p[t.id] = t.value; else return;
   changed();
 });
-$('form').addEventListener('focusout', e => { if (e.target.dataset.f === 'name') setTimeout(drawAsks); });
+$('form').addEventListener('focusout', e => {
+  if (e.target.dataset.f !== 'name') return;
+  const row = e.target.closest('.row');
+  if (p.ingredients[row.dataset.k] && take(row)) changed();
+  setTimeout(drawAsks);
+});
 $('form').addEventListener('click', e => {
   const b = e.target.closest('.ask button');
   if (!b) return;
@@ -134,9 +154,10 @@ $('form').addEventListener('click', e => {
     row.querySelector('details').open = true;
     return row.querySelector(what === 'tick' ? '[data-a]' : '[data-f="text"]').focus();
   }
+  if (what === 'wipe') Object.assign(i, {per: NUTRIENTS.map(() => ''), allergens: [], text: '', pack: '', from: ''});
   if (yes) i.allergens = ALLERGENS.map(a => a.id).filter(a => a === yes || i.allergens.includes(a));
   if (no) i.no = [...i.no, no];
-  if (what) i[what] = true;
+  if (what && what !== 'wipe') i[what] = true;
   i.open = row.querySelector('details').open;
   row.outerHTML = rowHtml(i, k, p); changed();
   const next = document.querySelector(`.row[data-k="${k}"]`);

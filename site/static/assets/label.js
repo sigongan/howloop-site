@@ -82,15 +82,17 @@ export function suspects(ing) {
 }
 // What still has to be answered about one ingredient: named allergens, which nuts, or simply "is there anything in it?"
 export function settle(ing) {
-  if (!(ing.name || '').trim()) return {ask: [], nuts: false, any: false};
+  if (!(ing.name || '').trim()) return {swap: false, ask: [], nuts: false, any: false};
+  // The name was changed, but the numbers and ticks are still those of the food it was picked as.
+  const swap = Boolean(ing.from && !ing.kept && ing.from !== ing.name.trim());
   const ask = suspects(ing), has = ing.allergens || [];
   const nuts = !ing.none && !has.some(id => NUTS.includes(id)) && !ask.some(id => NUTS.includes(id)) && edge('nuts?|tree ?nuts?|nutmeal|nut ?meal|trail mix').test(plain(`${ing.name} ; ${ing.text || ''}`).replace(/(?:brazil|pine|tiger) ?nuts?/gi, ' '));
-  return {ask, nuts, any: !ask.length && !nuts && !has.length && !ing.listed && !ing.none};
+  return {swap, ask, nuts, any: !swap && !ask.length && !nuts && !has.length && !ing.listed && !ing.none};
 }
 // Its own ingredients belong on the label when a mixed ingredient is 5% or more of the finished food.
 const base = p => Math.min(total(p.ingredients || []), num(p.finalWeight) || Infinity);
 export const needsCopy = (i, p) => Boolean(i.pack && !(i.text || '').trim() && !i.single && grams(i) && grams(i) / base(p) >= 0.05);
-export const open = p => (p.ingredients || []).filter(i => { const o = settle(i); return o.ask.length || o.nuts || o.any; });
+export const open = p => (p.ingredients || []).filter(i => { const o = settle(i); return o.swap || o.ask.length || o.nuts || o.any; });
 
 export const total = ings => ings.reduce((s, i) => s + grams(i), 0);
 
@@ -171,6 +173,7 @@ export function problems(p) {
     if (needsCopy(i, p)) stop.push(`${n}: copy the ingredients from its pack, including any additives.`);
     else if (i.pack === 'y' && !(i.text || '').trim() && !i.single) check.push(`${n}: copy the ingredients from its pack, including any additives.`);
     const o = settle(i);
+    if (o.swap) stop.push(`${n}: its numbers and allergens are still those of ${i.from}. Keep them or clear them.`);
     if (o.ask.length) stop.push(`${n}: this may contain ${o.ask.map(id => byId.get(id).list).join(', ')}. Check the pack, then answer yes or no.`);
     else if (o.nuts) stop.push(`${n}: tick each nut that is in it.`);
     else if (o.any) stop.push(`${n}: check the pack for allergens. Tick them, or choose “None of these”.`);
@@ -253,7 +256,8 @@ export const stepOf = m => /finished batch|one serving|size of one|net weight/i.
 
 // The questions under an ingredient. Nothing prints until each one has an answer.
 export function asksHtml(i, p, typing = false) {
-  const {ask, nuts, any} = settle(i), n = esc((i.name || '').trim()), out = [];
+  const {swap, ask, nuts, any} = settle(i), n = esc((i.name || '').trim()), out = [];
+  if (swap && !typing) out.push(`<p>Its numbers and allergens are still those of <b>${esc(i.from)}</b>.</p><button type="button" data-do="kept">Keep them</button><button type="button" data-do="wipe">Clear them</button>`);
   for (const id of ask) out.push(`<p>Is there <b>${byId.get(id).list}</b> in it?</p><button type="button" data-yes="${id}">Yes</button><button type="button" data-no="${id}">No</button>`);
   if (nuts) out.push(`<p>Which nuts are in it?</p><button type="button" data-do="tick">Tick them</button><button type="button" data-do="none">None of these</button>`);
   if (any && !typing) out.push(`<p>Check its pack. Does it contain any of the 23 allergens on our list?</p><button type="button" data-do="tick">Tick them</button><button type="button" data-do="none">None of these</button>`);
@@ -279,7 +283,7 @@ export function rowHtml(i, k, p) {
 }
 
 export const SAMPLE = foods => {
-  const pick = (name, g, more = {}) => { const f = foods.find(x => x.name === name); if (!f) throw new Error(`No starter food ${name}`); return {name: f.name, grams: g, per: [...f.per], allergens: [...f.allergens], text: f.text, pack: f.pack, percent: false, listed: !f.pack, ...more}; };
+  const pick = (name, g, more = {}) => { const f = foods.find(x => x.name === name); if (!f) throw new Error(`No starter food ${name}`); return {name: f.name, grams: g, per: [...f.per], allergens: [...f.allergens], text: f.text, pack: f.pack, percent: false, listed: !f.pack, from: f.name, kept: Boolean(more.name), ...more}; };
   return {
     product: 'Dark chocolate chip cookies', panel: true, finalWeight: 1000, serve: 30, pack: 240, width: 80,
     ingredients: [
