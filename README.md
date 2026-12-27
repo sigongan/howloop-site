@@ -1,6 +1,6 @@
-# Howloop — kitchen science, explained by a working chef
+# Howloop: food labels for small Australian food makers
 
-The public website is https://howloop.how: a text-first food-science site written by Jess Baek, a professional chef in Queensland, Australia. Each article answers one everyday cooking question (eggs, meat, fruit and veg, heat and browning, sauces and seasoning), explains the science in plain English and lists its sources.
+The public website is https://howloop.how. The home page is a free food label maker (ingredient list, allergen line, nutrition information panel, printable label). Three pages support it, and the older kitchen guides are still under `/articles/`.
 
 The site is a static build with **no npm dependencies**, deployed by the existing Cloudflare Pages project (build command `npm run build`, output directory `dist`).
 
@@ -21,12 +21,19 @@ npm run dev              # serves dist/ on http://127.0.0.1:4325
 |---|---|
 | `site/content/articles/*.md` | Articles. File name = URL slug (`/why-onions-make-you-cry/`). |
 | `site/content/pages/*.md` | About, Contact, Privacy, Terms, Editorial policy. |
-| `site/site.config.mjs` | Site name, author, AdSense publisher ID, topics and topic intros. |
+| `scripts/labels.mjs` | Label maker and its three supporting pages. |
+| `site/static/assets/label.js` | Label sums and wording, pure functions. `label-page.js` connects the form. |
+| `scripts/make-ingredients.mjs` | Writes the starter ingredient list from Australian Food Composition Database values. |
+| `site/site.config.mjs` | Site name, label pack settings, AdSense publisher ID, topics and topic intros. |
 | `site/static/` | Copied as-is: CSS, icons, share image, `_headers`, `_redirects`. |
 | `scripts/build.mjs` | Static site generator (home, topics, articles, sitemap, RSS, robots, ads.txt). |
 | `scripts/markdown.mjs` | Small Markdown renderer (headings, lists, tables, `:::callouts`, links). |
 | `scripts/check.mjs` | Readiness checker: publisher code on every page, required policy pages, no broken internal links, ≥900 words per article, sources on every article, sitemap coverage. |
 | `scripts/make-icons.py` | Regenerates favicon, logo PNG and default share image (needs Pillow). |
+
+## Label pack
+
+The paid label pack (A4 sheets, saved products, backup) stays off the site until `pack.checkoutUrl` and `pack.organizationId` are set in `site/site.config.mjs`. To see it locally, build with `PREVIEW_PACK=1`.
 
 ## Writing an article
 

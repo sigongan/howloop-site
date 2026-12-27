@@ -4,7 +4,8 @@ import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {categories, site} from '../site/site.config.mjs';
-import {calculatorPage, ownersStrip, CALC_PATH} from './owners.mjs';
+import {calculatorPage, CALC_PATH} from './owners.mjs';
+import {allergenPage, homePage, methodPage, needPage} from './labels.mjs';
 import {countWords, escapeHtml, parseFrontMatter, renderInline, renderMarkdown, smartQuotes} from './markdown.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -66,7 +67,6 @@ const formatDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-AU
 function layout({title, description, pagePath, body, ogType = 'website', jsonLd = [], noindex = false, version}) {
   const fullTitle = pagePath === '/' ? `${site.name} — ${site.tagline}` : `${title} | ${site.name}`;
   const ld = jsonLd.map(item => `<script type="application/ld+json">${JSON.stringify(item).replaceAll('<', '\\u003c')}</script>`).join('\n');
-  const nav = categories.map(c => `<a href="/topics/${c.id}/">${escapeHtml(c.name)}</a>`).join('');
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -99,7 +99,7 @@ ${ld}
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${site.name} home"><img src="/assets/icon.svg" alt="" width="34" height="34"><span>howloop</span></a>
-    <nav class="primary-nav" aria-label="Topics">${nav}<a href="${CALC_PATH}">For owners</a><a href="/about/">About</a></nav>
+    <nav class="primary-nav" aria-label="Main"><a href="/">Label maker</a><a href="/do-i-need-a-label/">Do I need a label?</a><a href="/allergen-names/">Allergen names</a><a href="/nutrition-panel-method/">Nutrition panel</a><a href="/articles/">Kitchen guides</a><a href="/about/">About</a></nav>
   </div>
 </header>
 <main id="main">
@@ -109,10 +109,11 @@ ${body}
   <div class="wrap footer-inner">
     <div>
       <p class="footer-brand">howloop</p>
-      <p>${escapeHtml(site.tagline)}. Written by ${escapeHtml(site.author.name)}, a professional chef based in Queensland, Australia.</p>
+      <p>${escapeHtml(site.tagline)}.</p>
     </div>
     <nav aria-label="Site">
-      <a href="/articles/">All articles</a>
+      <a href="/">Label maker</a>
+      <a href="/articles/">Kitchen guides</a>
       <a href="${CALC_PATH}">Break-even calculator</a>
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
@@ -122,7 +123,7 @@ ${body}
       <a href="/feed.xml">RSS</a>
     </nav>
   </div>
-  <p class="wrap copyright">© ${new Date().getUTCFullYear()} ${site.name}. Information on this site is general in nature and is not medical, dietary or food-safety advice for your specific situation.</p>
+  <p class="wrap copyright">© ${new Date().getUTCFullYear()} ${site.name}. Information on this site is general in nature and is not legal, medical, dietary or food-safety advice for your specific situation.</p>
 </footer>
 </body>
 </html>
@@ -165,7 +166,7 @@ function articlePage(article, articles, version) {
   <header class="article-header">
     <h1>${escapeHtml(article.title)}</h1>
     <p class="dek">${escapeHtml(article.description)}</p>
-    <p class="byline">By <a href="/about/">${escapeHtml(site.author.name)}</a> · <time datetime="${article.published}">${formatDate(article.published)}</time>${updated} · ${article.minutes} min read</p>
+    <p class="byline">By <a href="/about/">${site.name}</a> · <time datetime="${article.published}">${formatDate(article.published)}</time>${updated} · ${article.minutes} min read</p>
   </header>
   ${summary}
   ${toc}
@@ -173,11 +174,10 @@ function articlePage(article, articles, version) {
 ${article.html}
   </div>
   ${article.sourcesHtml ? `<section class="sources" aria-labelledby="sources"><h2 id="sources">Sources and further reading</h2>${article.sourcesHtml}</section>` : ''}
-  <section class="author-box" aria-label="About the author">
+  <section class="author-box" aria-label="About this guide">
     <img src="/assets/icon.svg" alt="" width="48" height="48">
     <div>
-      <p><strong>${escapeHtml(site.author.name)}</strong> is a professional chef with more than a decade in hotel, Japanese and hatted Italian kitchens, and a background in mechanical engineering. <a href="/about/">More about Jess</a>.</p>
-      <p class="small">Howloop articles are researched with AI assistance and checked against the sources listed above. Read our <a href="/editorial-policy/">editorial policy</a>, or <a href="/contact/">tell us about a mistake</a>.</p>
+      <p class="small">Howloop guides are researched with AI assistance and checked against the sources listed above. Read our <a href="/editorial-policy/">editorial policy</a>, or <a href="/contact/">tell us about a mistake</a>.</p>
     </div>
   </section>
 </article>
@@ -195,7 +195,7 @@ ${article.html}
       articleSection: category.name,
       mainEntityOfPage: absolute(article.path),
       image: `${site.url}/assets/og-default.png`,
-      author: {'@type': 'Person', name: site.author.name, url: absolute(site.author.url), jobTitle: site.author.role},
+      author: {'@type': 'Organization', name: site.name, url: site.url},
       publisher: {'@type': 'Organization', name: site.name, url: site.url, logo: {'@type': 'ImageObject', url: `${site.url}/assets/logo-512.png`}},
     },
     breadcrumbLd([{name: 'Home', path: '/'}, {name: category.name, path: `/topics/${category.id}/`}, {name: article.title, path: article.path}]),
@@ -213,55 +213,9 @@ function categoryPage(category, articles, version) {
 </header>
 <div class="grid">${list.map(card).join('\n')}</div>
 </div>`;
-  const description = `${category.intro[0]} ${list.length} plain-English guides from a working chef.`;
+  const description = `${category.intro[0]} ${list.length} plain-English guides.`;
   return layout({title: category.title, description: description.slice(0, 300), pagePath: `/topics/${category.id}/`, body, version,
     jsonLd: [breadcrumbLd([{name: 'Home', path: '/'}, {name: category.name, path: `/topics/${category.id}/`}])]});
-}
-
-function homePage(articles, version) {
-  const featuredSlugs = ['what-temperature-do-eggs-cook', 'does-resting-steak-keep-it-juicy', 'maillard-reaction-vs-caramelisation'];
-  const featured = featuredSlugs.map(s => articles.find(a => a.slug === s)).filter(Boolean);
-  const sections = categories.map(c => `<section class="topic-section" aria-labelledby="topic-${c.id}">
-  <div class="section-head"><h2 id="topic-${c.id}">${escapeHtml(c.title)}</h2><a href="/topics/${c.id}/">Browse ${escapeHtml(c.name)} →</a></div>
-  <p class="section-intro">${escapeHtml(c.intro[0])}</p>
-  <ul class="link-list">${articles.filter(a => a.category === c.id).map(a => `<li><a href="${a.path}">${escapeHtml(a.title)}</a><span>${escapeHtml(a.description)}</span></li>`).join('')}</ul>
-</section>`).join('\n');
-  const body = `<section class="hero">
-  <div class="wrap hero-grid">
-  <div class="hero-inner">
-    <p class="eyebrow">Food science for people who cook</p>
-    <h1>Why does food do <em>that</em>?</h1>
-    <p class="lede">Howloop explains the science behind everyday cooking — what heat does to an egg, why a sauce splits, why onions sting — in plain English. Every guide is written from a working chef’s point of view and ends with the sources behind it, so you can check the evidence yourself.</p>
-    <p class="hero-links"><a class="button" href="/articles/">Browse all ${articles.length} guides</a><a class="text-link" href="/about/">Who writes Howloop?</a></p>
-  </div>
-  <aside class="numbers" aria-labelledby="numbers-title">
-    <p id="numbers-title" class="callout-title">Numbers every cook should know</p>
-    <ol>
-      <li><span>~62°C</span><a href="/what-temperature-do-eggs-cook/">Egg white starts to set</a></li>
-      <li><span>~70°C</span><a href="/what-temperature-do-eggs-cook/">Egg yolk sets firm</a></li>
-      <li><span>~82°C</span><a href="/why-custard-curdles/">Stirred custard is done</a></li>
-      <li><span>100°C</span><a href="/maillard-reaction-vs-caramelisation/">Why wet food can’t brown</a></li>
-      <li><span>~160°C</span><a href="/maillard-reaction-vs-caramelisation/">Table sugar caramelises</a></li>
-      <li><span>~180°C</span><a href="/why-popcorn-pops/">Popcorn pops</a></li>
-    </ol>
-  </aside>
-  </div>
-</section>
-<div class="wrap">
-<section aria-labelledby="start-here"><h2 id="start-here" class="kicker">Start here</h2><div class="grid">${featured.map(card).join('\n')}</div></section>
-${ownersStrip}
-${sections}
-<section class="about-strip" aria-labelledby="about-strip">
-  <h2 id="about-strip">Written in a real kitchen</h2>
-  <p>Howloop is written by ${escapeHtml(site.author.name)}, a professional chef in Queensland, Australia, who trained in a luxury hotel kitchen in Seoul, cooked Japanese food in Vancouver and has spent more than a decade in Australian kitchens, including five years as sous chef and then head chef of a hatted Italian restaurant. Jess also trained in mechanical engineering — which is why these guides care about temperatures, pressures and measurements as much as flavour.</p>
-  <p><a href="/about/">Read more about Jess and how Howloop is made →</a></p>
-</section>
-</div>`;
-  const jsonLd = [{
-    '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url + '/', description: site.description,
-    publisher: {'@type': 'Organization', name: site.name, url: site.url, logo: {'@type': 'ImageObject', url: `${site.url}/assets/logo-512.png`}},
-  }];
-  return layout({title: site.name, description: site.description, pagePath: '/', body, jsonLd, version});
 }
 
 function allArticlesPage(articles, version) {
@@ -286,15 +240,15 @@ ${page.html}
 </div>`;
   const jsonLd = page.slug === 'about' ? [{
     '@context': 'https://schema.org', '@type': 'AboutPage', url: absolute(page.path),
-    mainEntity: {'@type': 'Person', name: site.author.name, jobTitle: site.author.role, sameAs: [site.youtube]},
+    mainEntity: {'@type': 'Organization', name: site.name, url: site.url, email: site.email},
   }] : [];
   return layout({title: page.title, description: page.description, pagePath: page.path, body, jsonLd, version});
 }
 
 function notFoundPage(articles, version) {
   const body = `<div class="wrap article-wrap"><article class="article"><header class="article-header"><h1>Page not found</h1><p class="dek">That address doesn’t exist on Howloop — it may belong to an older version of this site.</p></header>
-<div class="prose"><p>Try one of these instead:</p><ul>${articles.slice(0, 6).map(a => `<li><a href="${a.path}">${escapeHtml(a.title)}</a></li>`).join('')}</ul><p>Or browse <a href="/articles/">all articles</a>.</p></div></article></div>`;
-  return layout({title: 'Page not found', description: 'This page could not be found on Howloop. Browse our food-science guides on eggs, meat, vegetables, browning and sauces instead.', pagePath: '/404.html', body, noindex: true, version});
+<div class="prose"><p>Try one of these instead:</p><ul><li><a href="/">Food label maker</a></li>${articles.slice(0, 6).map(a => `<li><a href="${a.path}">${escapeHtml(a.title)}</a></li>`).join('')}</ul><p>Or browse <a href="/articles/">all articles</a>.</p></div></article></div>`;
+  return layout({title: 'Page not found', description: 'This page could not be found on Howloop. Make a food label or browse our kitchen guides instead.', pagePath: '/404.html', body, noindex: true, version});
 }
 
 function rss(articles) {
@@ -324,21 +278,19 @@ export async function build() {
   const css = await readFile(path.join(staticDir, 'assets/styles.css'));
   const version = createHash('sha256').update(css).digest('hex').slice(0, 10);
 
-  await writePage('/', homePage(articles, version));
+  const tools = [homePage(), needPage(), allergenPage(), methodPage(), calculatorPage()];
+  for (const page of tools) await writePage(page.pagePath, layout({...page, version}));
   await writePage('/articles/', allArticlesPage(articles, version));
   for (const category of categories) await writePage(`/topics/${category.id}/`, categoryPage(category, articles, version));
   for (const article of articles) await writePage(article.path, articlePage(article, articles, version));
   for (const page of pages) await writePage(page.path, staticPage(page, version));
-  const owners = [calculatorPage()];
-  for (const page of owners) await writePage(page.pagePath, layout({...page, version}));
   await writePage('/404.html', notFoundPage(articles, version));
 
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
-    {loc: '/', lastmod: today},
+    ...tools.map(p => ({loc: p.pagePath, lastmod: today})),
     {loc: '/articles/', lastmod: today},
     ...categories.map(c => ({loc: `/topics/${c.id}/`, lastmod: today})),
-    ...owners.map(p => ({loc: p.pagePath, lastmod: today})),
     ...articles.map(a => ({loc: a.path, lastmod: a.updated})),
     ...pages.map(p => ({loc: p.path, lastmod: p.updated || today})),
   ];

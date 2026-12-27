@@ -4,13 +4,15 @@ description: How howloop.how handles information, including cookies used by Goog
 dek: What information this site handles, who else receives it and the choices you have.
 updated: 2026-12-28
 ---
-This policy explains how **howloop.how** ("Howloop", "we", "us") handles information when you visit the site or contact us. Howloop is run by Jess Baek in Queensland, Australia.
+This policy explains how **howloop.how** ("Howloop", "we", "us") handles information when you visit the site or contact us. Howloop is run from Queensland, Australia.
 
 ## Information we collect
 
 **When you browse.** Howloop has no user accounts, comments, sign-up forms or analytics scripts of its own. We do not ask for your name, email address or any other personal details to read the site.
 
 **When you email us.** If you write to [hello@howloop.how](mailto:hello@howloop.how), we receive your email address and the contents of your message. We use these only to reply, to fix errors you report and to improve the site, and we do not sell or share them.
+
+**When you use the label maker.** Your recipe, business name and address stay in your own browser so they are there when you come back. They are not sent to us. The Start empty button clears the recipe, and clearing this site's data in your browser removes everything.
 
 **When you use the break-even calculator.** The numbers you type are worked out and saved in your own browser so they are there when you come back. They are not sent to us. The Reset button puts the sample numbers back.
 
@@ -37,7 +39,7 @@ To learn more about how Google uses information from sites that use its services
 
 ## Children
 
-Howloop is written for a general adult audience of people who cook. It is not directed at children under 13, and we do not knowingly collect personal information from children.
+Howloop is written for a general adult audience of people who cook or sell food. It is not directed at children under 13, and we do not knowingly collect personal information from children.
 
 ## Links to other sites
 

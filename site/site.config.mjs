@@ -2,17 +2,13 @@
 export const site = {
   name: 'Howloop',
   url: 'https://howloop.how',
-  tagline: 'Kitchen science, explained by a working chef',
-  description: 'Howloop explains the science behind everyday cooking — eggs, meat, vegetables, browning, sauces and seasoning — in plain English, from a professional chef’s point of view.',
-  author: {
-    name: 'Jess Baek',
-    role: 'Chef',
-    url: '/about/',
-  },
+  tagline: 'Food labels for small Australian food makers',
+  description: 'Free food label maker for home bakers, market stalls and small food makers in Australia. Turns a recipe into an ingredient list, allergen line and nutrition panel.',
   email: 'hello@howloop.how',
-  youtube: 'https://www.youtube.com/@TheNerdBites',
   adsensePublisher: 'ca-pub-9777958537717885',
   locale: 'en-AU',
+  // The paid label pack stays off the site until both values are filled in.
+  pack: {price: 29, checkoutUrl: '', organizationId: ''},
 };
 
 // Each topic needs real introductory text and at least three articles (checked at build time).

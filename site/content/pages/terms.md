@@ -1,6 +1,6 @@
 ---
 title: Terms of use
-description: The terms for using howloop.how, including food-safety and general-information disclaimers and how you may use Howloop's content.
+description: The terms for using howloop.how, including who is responsible for a label, general-information disclaimers and how you may use our content.
 dek: The ground rules for using this site.
 updated: 2026-12-28
 ---
@@ -8,9 +8,15 @@ By using **howloop.how** you agree to these terms. If you do not agree, please d
 
 ## General information only
 
-Howloop explains food science and cooking techniques for a general audience. It is not medical, nutritional, allergy or professional food-safety advice for your particular circumstances. Food safety depends on details we cannot see — how food was stored, the equipment you use, who will eat it — so always follow the guidance of your local food-safety authority, and take extra care when cooking for young children, older people, pregnant people or anyone with a weakened immune system.
+Howloop offers tools and general information for people who cook and sell food. It is not legal, medical, nutritional, allergy or professional food-safety advice for your particular circumstances. Food safety depends on details we cannot see — how food was stored, the equipment you use, who will eat it — so always follow the guidance of your local food-safety authority, and take extra care when cooking for young children, older people, pregnant people or anyone with a weakened immune system.
 
 Where an article mentions temperatures, times or techniques used in restaurant kitchens, it says so. Those practices can differ from official consumer guidance, and the official guidance should take priority at home.
+
+## Label maker
+
+The label maker arranges the information you type in. It can't see your packs, your recipe or your kitchen. You are responsible for the label on food you sell, including every allergen, and for meeting the Food Standards Code and your state and council rules. Compare each label with your packs and recipe before you use it, and ask your council's food safety team when you are unsure.
+
+The labels you make are yours to use and sell with, with no fee and no credit to us.
 
 ## Break-even calculator
 

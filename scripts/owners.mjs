@@ -70,8 +70,3 @@ ${crumbs('Break-even calculator')}
     pagePath: CALC_PATH, body,
   };
 }
-
-export const ownersStrip = `<aside class="offer-strip" aria-labelledby="owners-strip">
-  <div><h2 id="owners-strip">Opening or buying a café or restaurant?</h2><p>See how many guests you need to break even and the most rent the place can carry, before you sign anything.</p></div>
-  <p class="strip-links"><a class="button" href="${CALC_PATH}">Free calculator</a></p>
-</aside>`;

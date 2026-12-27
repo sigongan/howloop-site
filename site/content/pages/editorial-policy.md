@@ -1,12 +1,16 @@
 ---
 title: Editorial policy
-description: How Howloop chooses topics, researches and checks articles, uses AI tools, handles food safety and corrects mistakes.
-dek: Who writes Howloop, how it is made and how we keep it accurate.
+description: How Howloop researches and checks its tools and guides, uses AI, handles food safety and corrects mistakes.
+dek: How Howloop is made and how we keep it accurate.
 updated: 2026-11-18
 ---
 ## Who is responsible
 
-Howloop is published by [Jess Baek](/about/), a professional chef in Queensland, Australia, who is responsible for everything published on the site.
+Howloop is an independent website run from Queensland, Australia, and is responsible for everything published on it. You can reach us at [hello@howloop.how](mailto:hello@howloop.how).
+
+## The label maker
+
+The label maker follows the Food Standards Code and guides from Australian food authorities. Each rule page lists its sources and the date we checked them. The sums and the label wording are tested automatically before every change goes live.
 
 ## How topics are chosen
 

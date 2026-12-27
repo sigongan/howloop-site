@@ -1,0 +1,256 @@
+// The food label maker (home page) and its three supporting pages.
+import {readFileSync} from 'node:fs';
+import path from 'node:path';
+import {ALLERGENS, SAMPLE, labelHtml, per100, total} from '../site/static/assets/label.js';
+import {site} from '../site/site.config.mjs';
+
+const data = JSON.parse(readFileSync(path.resolve(import.meta.dirname, '../site/static/assets/ingredients.json'), 'utf8'));
+export const sample = SAMPLE(data.foods);
+export const packLive = Boolean(site.pack.checkoutUrl && site.pack.organizationId);
+const packShown = packLive || process.env.PREVIEW_PACK === '1';
+const crumbs = name => `<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>${name}</span></nav>`;
+const src = (url, name) => `<li><a href="${url}">${name}</a></li>`;
+
+const SOURCES = {
+  nsw: src('https://www.foodauthority.nsw.gov.au/node/5126', 'NSW Food Authority: general labelling requirements and exemptions'),
+  qldBuster: src('https://www.health.qld.gov.au/__data/assets/pdf_file/0016/441610/label-buster-guide-bus.pdf', 'Queensland Health: Label Buster, a guide for food businesses (PDF)'),
+  qldAllergen: src('https://www.health.qld.gov.au/__data/assets/pdf_file/0030/1126947/allergen-labelling.pdf', 'Queensland Health: allergen labelling (PDF)'),
+  geelong: src('https://www.geelongcity.vic.gov.au/sites/default/files/2026-08/food_labelling_for_food_businesses.pdf', 'City of Greater Geelong: food labelling for food businesses, August 2026 (PDF)'),
+  fund: src('https://www.foodstandards.gov.au/business/charities/labelling', 'Food Standards Australia New Zealand: labelling for charities and fundraising'),
+  std128: src('https://www.legislation.gov.au/F2015L00395/2021-06-03/2021-06-03/text/original/pdf', 'Food Standards Code, Standard 1.2.8: nutrition information requirements (PDF)'),
+  origin: src('https://www.accc.gov.au/business/advertising-and-promotions/country-of-origin-food-labelling', 'ACCC: country of origin food labelling'),
+  npcCalc: src('https://www.foodstandards.gov.au/sites/default/files/2026-07/Calculations%20in%20the%20NPC.pdf', 'FSANZ: calculations in the Nutrition Panel Calculator (PDF)'),
+  npc: src('https://www.foodstandards.gov.au/business/labelling/nutrition-panel-calculator', 'FSANZ: Nutrition Panel Calculator, the free official calculator'),
+  afcd: src('https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd', 'FSANZ: Australian Food Composition Database'),
+};
+const sources = (...ids) => `<section class="sources" aria-labelledby="sources"><h2 id="sources">Sources</h2><ul>${ids.map(i => SOURCES[i]).join('')}</ul><p class="small">Checked 28 December 2026. Rules change, and your council has the final say on your label.</p></section>`;
+
+const packSection = () => packShown ? `<section class="pack" id="label-pack" aria-labelledby="pack-title" data-org="${site.pack.organizationId}">
+  <div>
+    <h2 id="pack-title">Label pack: A$${site.pack.price} once</h2>
+    <p>The label maker is free for one product at a time. The pack is for people who sell every week.</p>
+    <ul>
+      <li>Fill an A4 sheet with copies of your label.</li>
+      <li>Save every product and open it again next week.</li>
+      <li>Download a backup file and move it to another computer.</li>
+    </ul>
+    <p class="small">One payment, no subscription. If the pack doesn’t do what this page says, email <a href="mailto:${site.email}">${site.email}</a> within 30 days for a refund.</p>
+  </div>
+  <div class="pack-buy">
+    <a class="button" id="pack-link" href="${site.pack.checkoutUrl || '#label-pack'}">Buy the label pack</a>
+    <label for="pack-key">Already have a key?<input id="pack-key" autocomplete="off" spellcheck="false"></label>
+    <button type="button" id="pack-use">Use this key</button>
+    <p id="pack-say" role="status" class="small"></p>
+  </div>
+</section>` : '';
+
+const packTools = () => packShown ? `<div id="pack-tools" hidden>
+      <label for="copies">Copies on an A4 sheet<input id="copies" type="number" min="1" max="60" value="8" inputmode="numeric"></label>
+      <button type="button" id="print-sheet">Print the sheet</button>
+      <label for="saved">Saved products<select id="saved"></select></label>
+      <button type="button" id="save">Save this product</button>
+      <button type="button" id="delete">Delete it</button>
+      <button type="button" id="backup">Download backup</button>
+      <label for="restore">Restore a backup<input id="restore" type="file" accept="application/json,.json"></label>
+    </div>` : '';
+
+const f = (id, label, extra = '', hint = '') => `<label for="${id}">${label}<input id="${id}" name="${id}" ${extra}>${hint ? `<span class="hint">${hint}</span>` : ''}</label>`;
+
+export function homePage() {
+  const body = `<section class="hero lab-hero"><div class="wrap">
+  <h1>Make a food label for Australia</h1>
+  <p class="lede">For home bakers, market stalls and small food makers. Type in your recipe and get the ingredient list, the allergen line and the nutrition panel, laid out and ready to print. Free, with no sign-up.</p>
+  <p class="hero-links"><a class="button" href="#maker">Start a label</a><a class="text-link" href="/do-i-need-a-label/">Do I need a label?</a></p>
+</div></section>
+<div class="wrap" id="maker">
+<noscript><p class="callout callout-safety">The label maker needs JavaScript. The guides below work without it.</p></noscript>
+<div class="maker">
+  <form id="form" class="maker-in" autocomplete="off">
+    <div class="calc-head"><h2>Your recipe</h2><button type="button" id="clear">Start empty</button></div>
+    <p class="small" id="sample-note">This opens with a sample, not a real product. Change anything, or start empty.</p>
+    <div class="fields">${f('product', 'What is the food?', 'maxlength="80"')}</div>
+    <fieldset><legend>Ingredients in the batch</legend>
+      <p class="small">Weigh everything in grams. Pick a common ingredient from the list, or type your own and copy the numbers from its pack.</p>
+      <div id="rows"></div>
+      <button type="button" id="add">Add an ingredient</button>
+      <datalist id="foods">${data.foods.map(x => `<option value="${x.name}"></option>`).join('')}</datalist>
+    </fieldset>
+    <fieldset><legend>Finished food</legend>
+      <label class="tick" for="panel"><input type="checkbox" id="panel"> Show the nutrition panel</label>
+      <div class="fields">
+        ${f('finalWeight', 'Finished batch weight (g)', 'type="number" min="0" step="any" inputmode="decimal"', 'After baking or cooking.')}
+        ${f('pack', 'Net weight of one pack (g)', 'type="number" min="0" step="any" inputmode="decimal"')}
+        ${f('serve', 'One serving (g)', 'type="number" min="0" step="any" inputmode="decimal"')}
+      </div>
+    </fieldset>
+    <fieldset><legend>Rest of the label</legend>
+      <div class="fields">
+        ${f('business', 'Business name', 'maxlength="80"')}
+        ${f('address', 'Street address in Australia', 'maxlength="120"', 'A PO box isn’t enough.')}
+        <label for="dateType">Date mark<select id="dateType"><option value="best">Best before</option><option value="use">Use by</option></select><span class="hint">Use by is for food that becomes unsafe.</span></label>
+        ${f('date', 'Date', 'type="date"')}
+        ${f('lot', 'Batch', 'maxlength="30"')}
+        ${f('storage', 'Storage', 'maxlength="120"')}
+        ${f('origin', 'Where it was made', 'maxlength="140"')}
+        ${f('extra', 'Anything else', 'maxlength="160"')}
+      </div>
+    </fieldset>
+  </form>
+  <section class="maker-out" aria-label="Your label">
+    <div class="out-head"><h2>Your label</h2><label for="width">Width<select id="width"><option value="62">62 mm</option><option value="80">80 mm</option><option value="100">100 mm</option></select></label></div>
+    <div id="label">${labelHtml(sample)}</div>
+    <div id="left" role="status"></div>
+    <label class="tick" for="checked"><input type="checkbox" id="checked"> I have checked every pack for allergens and compared this label with my recipe.</label>
+    <button type="button" class="button" id="print" disabled>Print or save as PDF</button>
+    ${packTools()}
+    <p class="small">What you type stays in this browser. You are responsible for the label on your food. Ask your council’s food safety team to look at it before you sell.</p>
+  </section>
+</div>
+${packSection()}
+<section aria-labelledby="before"><h2 id="before" class="kicker">Before you print</h2>
+<div class="grid">
+  <article class="card"><h3><a href="/do-i-need-a-label/">Do I need a label?</a></h3><p>It depends on where the food is packed and where it is sold. Three questions give you the answer.</p></article>
+  <article class="card"><h3><a href="/allergen-names/">Allergen names you must use</a></h3><p>The exact word for each allergen in the ingredient list and after “Contains”.</p></article>
+  <article class="card"><h3><a href="/nutrition-panel-method/">How the nutrition panel is worked out</a></h3><p>The sums, a worked example and where the ingredient numbers come from.</p></article>
+</div></section>
+<section class="prose" aria-labelledby="has"><h2 id="has">What goes on the label</h2>
+<p>Packaged food sold in a shop, at a market or online in Australia generally needs all of these:</p>
+<ul>
+  <li>The name of the food, or a description that says what it is.</li>
+  <li>Ingredients, heaviest first, with allergens in bold.</li>
+  <li>A separate line that starts with “Contains” and lists the allergens.</li>
+  <li>A nutrition information panel, unless the food or the pack size is exempt.</li>
+  <li>A best before or use by date, and any storage directions that keep the food safe.</li>
+  <li>A batch number. The date can do this job.</li>
+  <li>The business name and a street address in Australia.</li>
+  <li>The net weight, and where the food was made.</li>
+</ul>
+<h2>What this tool does not do</h2>
+<p>It doesn’t draw the kangaroo country of origin label, which most foods other than biscuits, snacks and confectionery need. The government has a <a href="https://business.gov.au/foodlabels">free tool for that</a>. It doesn’t work out shelf life, check health claims or replace a lab test. It covers Australia only.</p>
+</section>
+${sources('qldBuster', 'nsw', 'geelong', 'origin')}
+</div>
+<script type="module" src="/assets/label-page.js"></script>`;
+  return {
+    title: site.name, description: site.description, pagePath: '/', body,
+    jsonLd: [{
+      '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Howloop food label maker', url: `${site.url}/`, description: site.description,
+      applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: {'@type': 'Offer', price: '0', priceCurrency: 'AUD'},
+      publisher: {'@type': 'Organization', name: site.name, url: site.url},
+    }],
+  };
+}
+
+export function needPage() {
+  const opt = (name, value, text) => `<label class="tick"><input type="radio" name="${name}" value="${value}"> ${text}</label>`;
+  const body = `<div class="wrap article-wrap">
+${crumbs('Do I need a label?')}
+<article class="article"><header class="article-header"><h1>Do I need a food label?</h1><p class="dek">For small food sellers in Australia. The answer turns on where you pack the food, not on how small you are.</p></header>
+<form id="need" class="need">
+  <fieldset><legend>1. How do you sell it?</legend>
+    ${opt('sell', 'away', 'I pack it at home or in a kitchen, then sell it somewhere else: a market, a shop, a café or online')}
+    ${opt('sell', 'same', 'I make it, pack it and sell it at the same address')}
+    ${opt('sell', 'front', 'It isn’t packed, or I pack it in front of the customer')}
+    ${opt('sell', 'fund', 'It is only for a fundraising event for a charity or community cause')}
+  </fieldset>
+  <fieldset><legend>2. Is the whole outside of the pack smaller than 100 cm²?</legend>
+    <p class="small">Add up every side. A box 4 × 4 × 4 cm comes to 96 cm².</p>
+    ${opt('small', 'no', 'No')}${opt('small', 'yes', 'Yes')}
+  </fieldset>
+  <fieldset><legend>3. Do you say anything like “gluten free”, “low sugar” or “high protein”?</legend>
+    ${opt('claim', 'no', 'No')}${opt('claim', 'yes', 'Yes')}
+  </fieldset>
+  <div id="answer" class="callout callout-tip" role="status"><p>Answer the three questions to see what you need.</p></div>
+</form>
+<div class="prose">
+<h2>The rule that catches people out</h2>
+<p>Food that is made and packed at the place where it is sold doesn’t need a full label. It is easy to read that as covering every home baker. It covers a sale at your own address. It doesn’t cover a stall across town, because the biscuits were packed at home and sold somewhere else.</p>
+<h2>No label still means allergen information</h2>
+<p>When food is exempt from a label, the customer must still be able to get the allergens. You can put a sign next to the food or tell people when they ask. Keep a written ingredient list with you, so the answer is the same every time.</p>
+<h2>When you can leave out the nutrition panel</h2>
+<p>These don’t need a panel, as long as you make no nutrition or health claim:</p>
+<ul>
+  <li>Packs with a total surface under 100 cm².</li>
+  <li>Herbs, spices, tea, coffee, salt and vinegar.</li>
+  <li>Fruit, vegetables, meat, poultry or fish with nothing added.</li>
+  <li>Filled rolls, sandwiches and bagels.</li>
+</ul>
+<p>Jam, biscuits, cakes, sauces, chocolate and granola are not on that list.</p>
+<h2>Other things to sort out first</h2>
+<p>A label is one part of selling food. Most sellers also need to tell the council or get a licence before the first sale, and the rules differ between states. Ask your council which one applies to you.</p>
+</div>
+${sources('nsw', 'qldBuster', 'geelong', 'fund')}
+<p><a class="button" href="/">Make a label</a></p>
+</article></div>
+<script type="module" src="/assets/need-page.js"></script>`;
+  return {title: 'Do I need a food label? Australian rules for small sellers', description: 'Three questions that tell home bakers, market stalls and small food makers in Australia whether they need a food label and a nutrition panel.', pagePath: '/do-i-need-a-label/', body};
+}
+
+const EXAMPLES = {
+  wheat: 'Flour, semolina, spelt, couscous', rye: 'Rye flour, rye bread', barley: 'Malt extract, pearl barley', oats: 'Rolled oats, muesli',
+  milk: 'Butter, cream, whey, cheese', egg: 'Egg white, mayonnaise, meringue', soy: 'Soy sauce, lecithin in chocolate', peanut: 'Peanut butter, satay',
+  sesame: 'Tahini, dukkah', almond: 'Almond meal, marzipan', brazil: 'Nut mixes', cashew: 'Vegan cream and cheese', hazelnut: 'Chocolate spread, praline',
+  macadamia: 'Biscuits, brittle', pecan: 'Pies, brittle', pinenut: 'Pesto', pistachio: 'Baklava, nougat', walnut: 'Brownies, carrot cake',
+  fish: 'Fish sauce, Worcestershire sauce', crustacean: 'Prawns, shrimp paste', mollusc: 'Oyster sauce, squid', lupin: 'Lupin flour',
+  sulphites: 'Dried apricots, wine, some coconut',
+};
+export function allergenPage() {
+  const body = `<div class="wrap article-wrap">
+${crumbs('Allergen names')}
+<article class="article"><header class="article-header"><h1>Allergen names for Australian food labels</h1><p class="dek">Australia sets the exact word for each allergen. “Dairy”, “tree nuts” and “seafood” don’t meet the rule.</p></header>
+<div class="prose">
+<p>Each allergen goes on the label twice. It is in bold in the ingredient list, next to the ingredient it comes from. It is there again in a separate bold line that starts with “Contains”.</p>
+</div>
+<div class="table-wrap"><table><thead><tr><th>In the ingredient list</th><th>After “Contains”</th><th>Where it hides</th></tr></thead><tbody>
+${ALLERGENS.map(a => `<tr><td><strong>${[a.list, ...(a.also || [])].join(' or ')}</strong></td><td>${a.id === 'wheat' ? 'wheat, and gluten if gluten is present' : a.sum.join(', ')}</td><td>${EXAMPLES[a.id]}</td></tr>`).join('\n')}
+</tbody></table></div>
+<div class="prose">
+<p>Oats, rye and barley are named in the ingredient list. After “Contains”, they become the word “gluten”. Sulphites count when 10 mg/kg or more has been added.</p>
+<h2>How it looks</h2>
+<div class="callout"><p>Ingredients: <strong>wheat</strong> flour, butter (cream (<strong>milk</strong>), salt), sugar, <strong>almond</strong> meal, whole <strong>egg</strong>.</p><p><strong>Contains wheat, gluten, milk, egg, almond.</strong></p></div>
+<h2>Small rules that matter</h2>
+<ul>
+  <li><strong>Separate word:</strong> the allergen has to stand as its own word. “Milk powder” works. “Buttermilk” needs “(milk)” after it.</li>
+  <li><strong>Each nut by name:</strong> write “almond, cashew”, not “nuts”.</li>
+  <li><strong>Every time:</strong> if two ingredients contain milk, both show it.</li>
+  <li><strong>Type:</strong> the allergen words can’t be smaller than the rest of the ingredient list, and they have to stand out clearly.</li>
+  <li><strong>Small packs:</strong> a pack that is allowed to skip the ingredient list still needs the “Contains” line.</li>
+</ul>
+<h2>What about “may contain”?</h2>
+<p>“May contain” is a voluntary warning about traces from shared equipment. It never replaces the “Contains” line for something that is in the recipe. The label maker leaves it out unless you type it yourself.</p>
+</div>
+${sources('qldAllergen', 'qldBuster', 'geelong')}
+<p><a class="button" href="/">Make a label</a></p>
+</article></div>`;
+  return {title: 'Allergen names for Australian food labels', description: 'The exact allergen words Australian food labels must use, in the ingredient list and after “Contains”, with common ingredients that hide them.', pagePath: '/allergen-names/', body};
+}
+
+export function methodPage() {
+  const t = total(sample.ingredients), v = per100(sample.ingredients, sample.finalWeight);
+  const flour = sample.ingredients[0];
+  const protein = sample.ingredients.reduce((s, i) => s + i.grams * i.per[1] / 100, 0);
+  const body = `<div class="wrap article-wrap">
+${crumbs('How the nutrition panel is worked out')}
+<article class="article"><header class="article-header"><h1>How the nutrition panel is worked out</h1><p class="dek">The same steps you could do on paper, with the sample cookies as the example.</p></header>
+<div class="prose">
+<h2>The four steps</h2>
+<ol>
+  <li><strong>Add up the batch.</strong> For each ingredient, multiply its weight by its number per 100 g. ${flour.grams} g of flour with ${flour.per[1]} g of protein per 100 g brings ${(flour.grams * flour.per[1] / 100).toFixed(0)} g of protein. All the ingredients together bring ${protein.toFixed(1)} g.</li>
+  <li><strong>Divide by the finished weight.</strong> The sample goes in at ${t} g and comes out of the oven at ${sample.finalWeight} g, because water leaves. ${protein.toFixed(1)} g in ${sample.finalWeight} g is ${v[1].toFixed(1)} g per 100 g.</li>
+  <li><strong>Work out one serving.</strong> A ${sample.serve} g serving has ${sample.serve}% of the number per 100 g, which is ${(v[1] * sample.serve / 100).toFixed(1)} g.</li>
+  <li><strong>Round.</strong> The Food Standards Code allows no more than three significant figures.</li>
+</ol>
+<p>Weigh the finished batch. If you use the weight that went in, every number per 100 g comes out too low.</p>
+<h2>Pack numbers beat average numbers</h2>
+<p>If an ingredient came in a packet, use the numbers on that packet. They are for the brand you used. The starter list is for basics such as flour, sugar and eggs, or for when the packet is gone.</p>
+<h2>Where the starter numbers come from</h2>
+<p>The ${data.foods.length} ingredients in the list come from the ${data.source}, published by Food Standards Australia New Zealand. ${data.attribution} We read most of the values from a public copy of the database and checked samples against the official site. You can <a href="/assets/ingredients.json">download our list</a> and reuse it under the <a href="${data.licence}">Creative Commons Attribution licence</a>.</p>
+<p>${data.limitation}</p>
+<h2>When you need more than this</h2>
+<p>The government’s free <a href="https://www.foodstandards.gov.au/business/labelling/nutrition-panel-calculator">Nutrition Panel Calculator</a> has many more ingredients, and you can type its results in here. Deep-fried, fermented, brined and strained foods are hard to work out from a recipe, because fat, salt or sugar moves in or out. A lab test is safer for those.</p>
+</div>
+${sources('std128', 'npcCalc', 'npc', 'afcd')}
+<p><a class="button" href="/">Make a label</a></p>
+</article></div>`;
+  return {title: 'How the nutrition panel is worked out', description: 'How to turn a recipe into an Australian nutrition information panel: the four steps, a worked example and where the ingredient numbers come from.', pagePath: '/nutrition-panel-method/', body};
+}

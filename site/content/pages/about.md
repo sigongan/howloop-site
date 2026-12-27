@@ -1,33 +1,31 @@
 ---
 title: About Howloop
-description: Howloop is a food-science site written by Jess Baek, a professional chef in Queensland, Australia, explaining what really happens when we cook.
-dek: Plain-English kitchen science from someone who cooks for a living.
-updated: 2026-11-18
+description: Howloop is a free food label maker for small food sellers in Australia. Who runs it, how it is checked, how it makes money and what it is not.
+dek: A label maker for people who sell food, not for people who have a compliance team.
+updated: 2026-12-28
 ---
-## Why Howloop exists
+## What Howloop is for
 
-Every professional kitchen runs on rules. Rest the steak. Salt the pasta water like the sea. Don't put potatoes in the fridge. Some of those rules are brilliant, some are half-right, and a few are simply wrong — but they are usually passed on without the *why*.
+A home baker who sells biscuits at a market needs almost the same label as a factory. Label software built for food companies often costs around a hundred dollars a month or more. Howloop does the part a small seller needs: the ingredient list, the allergen line, the nutrition panel and a label that prints at the right size.
 
-Howloop is where I chase the why. Each guide takes one everyday cooking question, explains what is happening at the level of proteins, starches, enzymes and heat, and then turns it back into something you can use at the stove. The name is the idea: you ask how, you loop back through the science, and you come out cooking better.
+## Who runs it
 
-## Who writes it
+Howloop is an independent website run from Queensland, Australia. It isn't part of Food Standards Australia New Zealand, a council or any other government body, and it isn't a food safety consultancy.
 
-I'm **Jess Baek**, a professional chef based in Far North Queensland, Australia.
+AI tools do much of the building, research and checking. No food scientist or lawyer has signed off the site, so we show the official source for every rule and tell you to have your council look at your label.
 
-I started as an apprentice in a luxury hotel kitchen in Seoul, worked as a demi chef in a Japanese izakaya in Vancouver, and have spent more than a decade in Australian kitchens since — as a sous chef, a senior chef de partie in a resort kitchen, and for five years as sous chef and then head chef of a one-hat Italian restaurant. My training spans Italian and Japanese cooking, and I still cook for a living every week.
+## How the tool is checked
 
-Alongside cooking, I trained in mechanical engineering and worked as an assistant engineer on power-plant projects in Korea. That background is why Howloop cares about temperatures, pressures and measurements: a kitchen is a small factory full of heat transfer and chemistry, and understanding the system makes the results repeatable.
+The sums and the label wording are tested automatically every time the site changes. The nutrition numbers in the starter list come from the government's food composition database. The [method page](/nutrition-panel-method/) shows each step, so you can check a label by hand.
 
-## How the guides are made
+## How it makes money
 
-Every article starts from a real cooking question — a kitchen rule worth checking, a common mistake, or a topic from my food-science video series. Howloop uses AI tools to help with research and drafting. Every factual claim is then checked against the sources listed at the end of the article, with a strong preference for government food-safety agencies, peer-reviewed research, university extension services and standard references such as Harold McGee's *On Food and Cooking*.
+The label maker is free. The site may show ads, and it may sell extra tools to people who print labels every week. Nobody pays to be mentioned here.
 
-Where professional kitchen habit and official food-safety guidance disagree, I say so plainly and give you the official guidance. You can read the full details in our [editorial policy](/editorial-policy/).
+## The kitchen guides
 
-## NerdBites
+Howloop started as a food science site. Those [guides](/articles/) are still here, with their sources.
 
-Some Howloop topics also become short videos on my YouTube channel, [NerdBites](https://www.youtube.com/@TheNerdBites), which looks at the science behind food in under a minute. The articles here are the long version: more detail, more context and the sources behind each claim.
+## Tell us when something is wrong
 
-## Get in touch
-
-Spotted a mistake, have a question you'd like explained, or want to work together? Email [hello@howloop.how](mailto:hello@howloop.how) or see the [contact page](/contact/). Corrections are always welcome — they make the site better for everyone.
+A wrong label can hurt someone. If you find a mistake, email [hello@howloop.how](mailto:hello@howloop.how) and name the page.
