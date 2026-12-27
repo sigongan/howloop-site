@@ -261,13 +261,16 @@ dialog.big .scroll { overflow: auto; padding-bottom: 1.1rem; }
   .steps li:first-child button { border-radius: 0; }
   .maker-in { padding-bottom: 5rem; }
   .peek.on { display: flex; position: fixed; inset: auto 0 0 0; z-index: 20; padding: .6rem 1.25rem calc(.6rem + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -8px 20px -14px rgba(8, 40, 28, .5); }
-  .peek .button { width: 100%; }
+  .peek .button { width: 100%; background: #fff; color: var(--accent-ink); border: 1.5px solid var(--accent-ink); }
+  .peek .button:hover { background: var(--soft); }
 }
 @media (max-width: 560px) {
   .wrap { width: calc(100% - 2rem); }
   #maker { width: 100%; }
-  #maker > :not(.maker) { margin-left: 1rem; margin-right: 1rem; }
-  .maker { border-radius: 0; border-left: 0; border-right: 0; }
+  #maker > :not(.maker, .peek) { margin-left: 1rem; margin-right: 1rem; }
+  .primary-nav a { font-size: .88rem; padding: .7rem .45rem; }
+  .primary-nav { margin: 0 -.45rem; width: calc(100% + .9rem); }
+  .maker { border-radius: 0; border-left: 0; border-right: 0; box-shadow: none; }
   .maker-out { border-radius: 0; padding-left: 1rem; padding-right: 1rem; }
   #label { margin: 0 -1rem; }
   .maker-in { padding-left: 1rem; padding-right: 1rem; }
