@@ -152,6 +152,9 @@
   .row-main { @apply grid grid-cols-[minmax(0,1fr)_5rem_auto] items-end gap-2 sm:grid-cols-[minmax(0,1fr)_6.5rem_auto] sm:gap-3; }
   .row:not(:first-child) .row-main .cap { @apply sr-only; }
   .maker .row-main button { @apply border-0 bg-transparent px-1 min-h-12 font-medium text-muted underline hover:text-heading sm:px-2; }
+  .ask { @apply mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 py-2 pr-2 pl-3; }
+  .ask p { @apply mr-auto text-sm text-default; }
+  .maker .ask button { @apply min-h-11 bg-white px-4 py-1.5; }
   .row summary { @apply cursor-pointer py-2 text-sm text-muted hover:text-heading; }
   .row summary b { @apply font-semibold text-primary; }
   .row details[open] { @apply pb-4; }
@@ -247,6 +250,8 @@
 .lab td:not([colspan]), .lab .h th:not(:first-child) { text-align: right; white-space: nowrap; }
 .lab .h th { border-top: .2mm solid #000; border-bottom: .2mm solid #000; } .lab .in { padding-left: 3mm; }
 .lab, .lab * { letter-spacing: normal; }
+.lab .lab-open { border: .3mm dashed #92400e; background: #fffbeb; color: #7c2d12; font-weight: 700; padding: 1mm; }
+.lab .lab-ing + p { margin-top: 1.5mm; }
 .lab .lab-made { margin-top: 1mm; font-size: 6pt; }
 /* Label pack: A4 label paper and the allergen sheet */
 .a4 { position: relative; width: 210mm; height: 296.8mm; overflow: hidden; background: #fff; }

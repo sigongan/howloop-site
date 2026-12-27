@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {ALLERGENS, SAMPLE, SHEETS, allergenSheetHtml, cellsHtml, contains, ingredientHtml, labelHtml, per100, problems, servings, show, suspects} from '../site/static/assets/label.js';
+import {ALLERGENS, SAMPLE, SHEETS, allergenSheetHtml, cellsHtml, contains, ingredientHtml, labelHtml, needsCopy, open, per100, problems, servings, settle, show, suspects} from '../site/static/assets/label.js';
 import {examplePage, methodPage} from '../scripts/labels.mjs';
 import {need} from '../site/static/assets/need.js';
 
@@ -137,7 +137,65 @@ test('missing or wrong input stops the print', () => {
   assert.match(stop({finalWeight: ''}), /finished batch/);
   assert.match(stop({ingredients: [ing('x', 5, [], {per: [1, '', 1, 0, 1, 0, 1]})]}), /nutrition numbers/);
   assert.equal(stop({panel: false, finalWeight: '', serve: ''}), '');
-  assert.match(problems({...s, ingredients: [ing('milk chocolate', 5, [], {pack: 'y'})]}).check.join(' '), /copy the ingredients.*may contain milk/);
+  assert.match(stop({ingredients: [ing('milk chocolate', 5, [], {pack: 'y'})]}), /copy the ingredients.*may contain milk/);
+});
+
+const ready = {...SAMPLE(foods), panel: false};
+test('a label with an unanswered allergen never prints and never shows a finished Contains line', () => {
+  // The case found on 28 December 2026: almond typed by hand beside milk chocolate from the list.
+  const choc = {...ing('milk chocolate', 200, ['milk', 'soy'], {pack: 'y', text: 'sugar, milk solids, cocoa butter, cocoa mass, emulsifier (soy lecithin)'})};
+  const p = {...ready, product: 'Almond shortbread', ingredients: [ing('almond', 100), choc]};
+  assert.deepEqual(problems(p).stop, ['almond: this may contain almond. Check the pack, then answer yes or no.']);
+  assert.doesNotMatch(text(labelHtml(p)), /Contains milk/);
+  assert.match(text(labelHtml(p)), /Allergen line not ready\. Still to answer: almond\./);
+  const yes = {...p, ingredients: [ing('almond', 100, ['almond']), choc]};
+  assert.deepEqual(problems(yes).stop, []);
+  assert.match(text(labelHtml(yes)), /Contains milk, soy, almond\./);
+  const no = {...p, ingredients: [ing('almond', 100, [], {no: ['almond']}), choc]};
+  assert.match(problems(no).stop.join(), /None of these/); // still has to say what it is, because nothing is ticked
+  assert.deepEqual(problems({...p, ingredients: [ing('almond', 100, [], {no: ['almond'], none: true}), choc]}).stop, []);
+});
+
+test('plurals, spellings, other languages and pack text all ask', () => {
+  const cases = {
+    'Almonds': 'almond', 'ALMOND-MEAL': 'almond', 'marzipan': 'almond', 'badam': 'almond', '아몬드 가루': 'almond', '杏仁粉': 'almond', 'cashewnuts': 'cashew', 'kaju': 'cashew', 'filberts': 'hazelnut', 'Nutella': 'hazelnut',
+    'walnuts': 'walnut', 'pinenuts': 'pinenut', 'pine kernels': 'pinenut', 'macadamias': 'macadamia', 'pistache': 'pistachio', 'pecans': 'pecan', 'brazils': 'brazil', 'groundnuts': 'peanut', 'satay sauce': 'peanut', '땅콩버터': 'peanut',
+    'tahina': 'sesame', 'hummus': 'sesame', 'free range eggs': 'egg', 'aioli': 'egg', 'yoghurt': 'milk', 'yogurt': 'milk', 'crème fraîche': 'milk', 'parmesan': 'milk', '버터': 'milk', 'dairy blend': 'milk',
+    'panko': 'wheat', 'soy sauce': 'wheat', 'atta': 'wheat', 'malt extract': 'barley', 'oatmeal': 'oats', 'rye bread': 'rye', 'edamame': 'soy', 'E322': 'soy', 'dashi': 'fish', 'Worcestershire sauce': 'fish', 'shrimp paste': 'crustacean', 'calamari': 'mollusc', 'lupini': 'lupin',
+    'preservative (220)': 'sulphites', 'E223': 'sulphites', 'sodium metabisulfite': 'sulphites', 'dried apricots': 'sulphites', 'egg free mayonnaise with milk': 'milk',
+  };
+  for (const [n, id] of Object.entries(cases)) {
+    if (n !== 'E322') assert.ok(suspects({name: n}).includes(id), `${n} should ask about ${id}: ${suspects({name: n})}`);
+    assert.ok(suspects({name: 'thing', text: `sugar, ${n.replace('E322', '322')}, salt`}).includes(id), `pack text ${n}`);
+  }
+  // An allergen that is ticked doesn't hide another one that isn't.
+  assert.deepEqual(suspects({name: 'coconut milk chocolate', allergens: ['soy']}), ['milk']);
+  for (const n of ['rice flour', 'coconut milk', 'cocoa butter', 'cream of tartar', 'nutmeg', 'doughnut icing', 'gluten free plain flour', 'sunflower lecithin']) assert.deepEqual(suspects({name: n}), [], n);
+});
+
+test('a food we have no word for still has to be answered for, unless it is on our list', () => {
+  for (const n of ['almnd', 'Mandelmehl', 'caramel sauce', 'secret mix']) assert.equal(open({ingredients: [ing(n, 10)]}).length, 1, n);
+  assert.deepEqual(open({ingredients: [ing('secret mix', 10, [], {none: true})]}), []);
+  assert.deepEqual(open({ingredients: [ing('sugar', 10, [], {listed: true})]}), []);
+  assert.equal(settle(ing('mixed nuts', 10, ['milk'])).nuts, true);
+  assert.equal(settle(ing('mixed nuts', 10, ['cashew'])).nuts, false);
+  // Saying "none of these" doesn't cancel a named allergen.
+  assert.equal(open({ingredients: [ing('almonds', 10, [], {none: true})]}).length, 1);
+});
+
+test('a mixed ingredient needs its own ingredients when it is 5% or more', () => {
+  const mix = more => ({...ing('milk chocolate', 200, ['milk', 'soy']), pack: 'y', ...more}), p = i => ({...ready, ingredients: [i, ing('sugar', 100, [], {listed: true})]});
+  assert.match(problems(p(mix())).stop.join(), /copy the ingredients/);
+  assert.equal(needsCopy(mix({single: true}), p(mix())), false);
+  assert.deepEqual(problems(p(mix({text: 'sugar, milk solids, soy lecithin'}))).stop, []);
+  // 4.8% of what went in, 5.6% of what came out of the oven.
+  const small = mix({grams: 5}); assert.equal(needsCopy(small, {ingredients: [small, ing('sugar', 100)], finalWeight: 90}), true);
+});
+
+test('an empty label shows no half sentences, and the name is compared with the ticks', () => {
+  assert.doesNotMatch(text(labelHtml({ingredients: []})), /Ingredients/);
+  assert.match(problems({...ready, product: 'Walnut cookies'}).check.join(), /points to walnut/);
+  assert.doesNotMatch(problems({...ready, product: 'Nut free cookies'}).check.join(), /points to/);
 });
 
 test('the label question gives the right answer', () => {

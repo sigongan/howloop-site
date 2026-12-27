@@ -119,7 +119,7 @@ export function homePage() {
       <div class="step-one fields">${f('product', 'What is the food?', 'maxlength="80"').replace('<label ', '<label style="grid-column:1/-1" ')}</div>
       <h3 id="ing-name">Ingredients in the batch</h3>
       <p class="small" style="margin:0">Weigh everything in grams. Pick a common ingredient from the list, or type your own and copy the numbers from its pack.</p>
-      <div id="rows" role="group" aria-labelledby="ing-name">${sample.ingredients.map(rowHtml).join('')}</div>
+      <div id="rows" role="group" aria-labelledby="ing-name">${sample.ingredients.map((i, k) => rowHtml(i, k, sample)).join('')}</div>
       <button type="button" id="add">Add an ingredient</button>
       <datalist id="foods">${data.foods.map(x => `<option value="${x.name}"></option>`).join('')}</datalist>`)}
     ${step(2, `${name(2)}

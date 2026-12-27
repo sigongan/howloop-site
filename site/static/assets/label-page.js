@@ -1,5 +1,5 @@
 // Connects the form on the home page to label.js. Everything stays in this browser.
-import {ALLERGENS, FITS, NUTRIENTS, SAMPLE, allergenSheetHtml, cellsHtml, esc, labelHtml, problems, rowHtml, stepOf} from './label.js';
+import {ALLERGENS, FITS, NUTRIENTS, SAMPLE, allergenSheetHtml, asksHtml, cellsHtml, esc, labelHtml, open as unsettled, problems, rowHtml, stepOf} from './label.js';
 
 const $ = id => document.getElementById(id);
 const KEY = 'howloop-label-v1', SAVED = 'howloop-label-saved-v1', LICENCE = 'howloop-label-key-v1';
@@ -7,7 +7,11 @@ const TEXT = ['product', 'finalWeight', 'pack', 'serve', 'business', 'address', 
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
 const empty = () => ({product: '', panel: true, finalWeight: '', pack: '', serve: '', width: 80, ingredients: [blank()], business: '', address: '', dateType: 'best', date: '', lot: '', storage: '', origin: '', extra: ''});
-const blank = () => ({name: '', grams: '', per: ['', '', '', '', '', '', ''], allergens: [], text: '', pack: '', percent: false});
+const blank = () => ({name: '', grams: '', per: ['', '', '', '', '', '', ''], allergens: [], no: [], none: false, single: false, listed: false, text: '', pack: '', percent: false});
+
+const {foods} = await (await fetch('/assets/ingredients.json')).json();
+// On our list and not a mixed food, so its allergens are known. Everything else has to be answered for.
+const onList = name => foods.some(x => x.name === name && !x.pack);
 
 // Saved data and backup files are treated as untrusted: only known fields come back, as text, numbers or known ids.
 function clean(p) {
@@ -19,13 +23,13 @@ function clean(p) {
   if (Array.isArray(p.ingredients)) out.ingredients = p.ingredients.slice(0, 80).map(i => ({
     name: s(i?.name).slice(0, 120), grams: s(i?.grams).slice(0, 12), per: NUTRIENTS.map((_, k) => s(i?.per?.[k]).slice(0, 12)),
     allergens: (Array.isArray(i?.allergens) ? i.allergens : []).filter(a => ids.has(a)), text: s(i?.text), pack: ['y', '5'].includes(i?.pack) ? i.pack : '', percent: i?.percent === true,
+    no: (Array.isArray(i?.no) ? i.no : []).filter(a => ids.has(a)), none: i?.none === true, single: i?.single === true, listed: onList(s(i?.name).slice(0, 120)),
   }));
   if (!out.ingredients.length) out.ingredients = [blank()];
   if (p.checked === true) out.checked = true; // saved after the allergen check was ticked
   return out;
 }
 
-const {foods} = await (await fetch('/assets/ingredients.json')).json();
 let p = clean(read(KEY, null) || SAMPLE(foods));
 let isSample = !read(KEY, null);
 // The pack is on the page only when it can be bought. Free labels carry the small line only then.
@@ -33,7 +37,7 @@ const pack = $('pack-tools');
 const credit = () => Boolean(pack) && !read(LICENCE, null)?.ok;
 const label = () => labelHtml(p, {credit: credit()});
 
-function drawRows() { $('rows').innerHTML = p.ingredients.map(rowHtml).join(''); }
+function drawRows() { $('rows').innerHTML = p.ingredients.map((i, k) => rowHtml(i, k, p)).join(''); }
 function fill() {
   for (const k of TEXT) $(k).value = p[k];
   $('panel').checked = p.panel;
@@ -51,13 +55,25 @@ function go(n, focus = true) {
 }
 $('form').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) go(Number(b.dataset.step)); });
 
+// The one test for every print button.
+const canPrint = () => !isSample && $('checked').checked && !problems(p).stop.length;
+// Redraws the questions without touching the fields, so typing is never interrupted.
+function drawAsks() {
+  for (const row of $('rows').children) {
+    if (!p.ingredients[row.dataset.k]) continue; // rows from the built page, before the first fill
+    const typing = document.activeElement?.dataset?.f === 'name' && row.contains(document.activeElement);
+    const html = asksHtml(p.ingredients[row.dataset.k], p, typing), box = row.querySelector('.asks');
+    if (box.dataset.html !== html) { box.innerHTML = html; box.dataset.html = html; }
+  }
+}
 function draw() {
   $('label').firstElementChild.innerHTML = label();
   const {stop, check} = problems(p);
   const list = (t, xs) => xs.length ? `<p class="callout-title">${t}</p><ul>${xs.map(x => `<li><button type="button" data-step="${stepOf(x)}">${esc(x)}</button></li>`).join('')}</ul>` : '';
   $('left').innerHTML = list('Still needed', stop) + list('Check these', check);
   $('left').className = stop.length || check.length ? 'callout callout-safety' : '';
-  const ready = !stop.length && $('checked').checked && !isSample;
+  drawAsks();
+  const ready = canPrint();
   $('print').disabled = !ready;
   if ($('print-sheet')) $('print-sheet').disabled = !ready;
   document.querySelectorAll('.sample-note').forEach(n => { n.hidden = !isSample; });
@@ -93,17 +109,38 @@ $('form').addEventListener('input', e => {
     }
     else if (t.dataset.p) i.per[t.dataset.p] = t.value;
     else if (t.dataset.f === 'percent') i.percent = t.checked;
-    else if (t.dataset.f) i[t.dataset.f] = t.value;
+    else if (t.dataset.f) {
+      i[t.dataset.f] = t.value;
+      // An answer was about the old wording, so new wording is asked about again.
+      if (t.dataset.f === 'name' || t.dataset.f === 'text') Object.assign(i, {no: [], none: false}, t.dataset.f === 'name' ? {single: false, listed: onList(t.value)} : {});
+    }
     const food = t.dataset.f === 'name' && foods.find(x => x.name === t.value);
     if (food) {
-      Object.assign(i, {per: food.per.map(String), allergens: [...food.allergens], text: food.text, pack: food.pack, open: row.querySelector('details').open});
-      row.outerHTML = rowHtml(i, row.dataset.k);
+      Object.assign(i, {per: food.per.map(String), allergens: [...food.allergens], text: food.text, pack: food.pack, no: [], none: false, single: false, open: row.querySelector('details').open});
+      row.outerHTML = rowHtml(i, row.dataset.k, p);
       document.querySelector(`.row[data-k="${row.dataset.k}"] [data-f="grams"]`).focus();
     }
     return changed();
   }
   if (t.id === 'panel') p.panel = t.checked; else if (TEXT.includes(t.id)) p[t.id] = t.value; else return;
   changed();
+});
+$('form').addEventListener('focusout', e => { if (e.target.dataset.f === 'name') setTimeout(drawAsks); });
+$('form').addEventListener('click', e => {
+  const b = e.target.closest('.ask button');
+  if (!b) return;
+  const row = b.closest('.row'), k = row.dataset.k, i = p.ingredients[k], {yes, no, do: what} = b.dataset;
+  if (what === 'tick' || what === 'copy') {
+    row.querySelector('details').open = true;
+    return row.querySelector(what === 'tick' ? '[data-a]' : '[data-f="text"]').focus();
+  }
+  if (yes) i.allergens = ALLERGENS.map(a => a.id).filter(a => a === yes || i.allergens.includes(a));
+  if (no) i.no = [...i.no, no];
+  if (what) i[what] = true;
+  i.open = row.querySelector('details').open;
+  row.outerHTML = rowHtml(i, k, p); changed();
+  const next = document.querySelector(`.row[data-k="${k}"]`);
+  (next.querySelector('.ask button') || next.querySelector('[data-f="grams"]')).focus();
 });
 $('form').addEventListener('click', e => {
   const b = e.target.closest('[data-do="remove"]');
@@ -129,10 +166,10 @@ function print(html, page = '') {
   document.body.classList.add('printing');
   window.print();
 }
-const printOne = () => print(label());
+const printOne = () => canPrint() ? print(label()) : go(4);
 $('print').addEventListener('click', printOne);
 // The button under the label prints when the label is ready, and otherwise shows what is left.
-$('to-print').addEventListener('click', () => $('print').disabled ? go(4) : printOne());
+$('to-print').addEventListener('click', printOne);
 
 // ---------- label pack: only on the page once the checkout is live ----------
 if (pack) {
@@ -156,6 +193,7 @@ if (pack) {
   });
   // Tries the biggest type first and measures one label on the page, out of sight.
   $('print-sheet').addEventListener('click', () => {
+    if (!canPrint()) return go(4);
     const n = Number($('per-sheet').value), html = labelHtml(p);
     const box = document.body.appendChild(Object.assign(document.createElement('div'), {className: 'measure'}));
     const fit = FITS.find(f => { box.innerHTML = cellsHtml(n, html, f); const c = box.querySelector('.cell'); return c.scrollHeight <= c.clientHeight && c.scrollWidth <= c.clientWidth; });
@@ -166,14 +204,14 @@ if (pack) {
   $('print-allergens').addEventListener('click', () => {
     const all = read(SAVED, []).map(clean);
     if (!all.length) return say('Save your products first.');
-    const open = all.filter(x => !x.checked || !x.ingredients.some(i => i.name.trim()));
+    const open = all.filter(x => !x.checked || unsettled(x).length || !x.ingredients.some(i => i.name.trim()));
     if (open.length) return say(`Open ${open.map(x => x.product).join(', ')}, tick the allergen check and save again. Then the sheet can print.`);
     const d = new Date(); say('');
     print(allergenSheetHtml(all, `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`), '@page { size: A4; margin: 12mm; }');
   });
   $('save').addEventListener('click', () => {
     if (!p.product.trim()) return say('Name the food first.');
-    const all = read(SAVED, []).filter(x => x.product !== p.product); all.push({...clean(p), checked: $('checked').checked}); all.sort((a, b) => a.product.localeCompare(b.product));
+    const all = read(SAVED, []).filter(x => x.product !== p.product); all.push({...clean(p), checked: $('checked').checked && !unsettled(p).length}); all.sort((a, b) => a.product.localeCompare(b.product));
     write(SAVED, all); list(); say(`Saved ${p.product}.`);
   });
   $('saved').addEventListener('change', e => { const x = read(SAVED, [])[e.target.value]; if (!x) return; p = clean(x); fill(); changed(); $('saved').value = e.target.value; });

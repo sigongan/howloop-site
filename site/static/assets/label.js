@@ -37,30 +37,60 @@ const num = v => { const n = typeof v === 'number' ? v : parseFloat(v); return N
 const grams = i => num(i.grams) || 0;
 const word = w => new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, 'iu');
 
-// Words on a pack that usually mean an allergen is there. A prompt for the person, never a decision.
+// Words on a pack that usually mean an allergen is there. They make the page ask; the person decides.
+// The list can never be complete, so an ingredient that isn't on our own list also has to be answered for (see settle).
 const HINTS = {
-  wheat: 'wheat|flour|semolina|spelt|durum|couscous|breadcrumbs?|kamut|triticale', rye: 'rye', barley: 'barley|malt', oats: 'oats?',
-  milk: 'milk|butter|buttermilk|cream|cheese|whey|casein|caseinate|yoghurt|yogurt|ghee|lactose|custard',
-  egg: 'eggs?|albumen|mayonnaise|meringue', soy: 'soy|soya|soybeans?|tofu|tamari|miso', peanut: 'peanuts?', sesame: 'sesame|tahini',
-  almond: 'almonds?|marzipan|frangipane', brazil: 'brazil nuts?', cashew: 'cashews?', hazelnut: 'hazelnuts?|praline|gianduja', macadamia: 'macadamias?',
-  pecan: 'pecans?', pinenut: 'pine nuts?', pistachio: 'pistachios?', walnut: 'walnuts?', fish: 'fish|anchov(?:y|ies)|tuna|salmon',
-  crustacean: 'prawns?|shrimps?|crabs?|lobsters?|crustaceans?', mollusc: 'oysters?|mussels?|squid|scallops?|clams?|molluscs?', lupin: 'lupins?',
-  sulphites: 'sulph?fites?|sul(?:ph|f)ites?|sulph?ur dioxide|metabisulph?ite|22[0-5]|228',
+  wheat: 'wheat|flours?|semolina|sooji|suji|spelt|durum|farro|emmer|einkorn|freekeh|bulgh?ur|burghul|seitan|couscous|breadcrumbs?|panko|kamut|triticale|atta|maida|gluten|pasta|spaghetti|noodles?|breads?|biscuits?|cookies?|crackers?|cakes?|wafers?|pastry|filo|phyllo|soy sauce|shoyu|weizen|bl[ée]|farina|trigo|밀|밀가루|小麦|面粉',
+  rye: 'rye|roggen|seigle', barley: 'barley|malt(?:ed)?|vegemite|marmite|beer|ale|stout|보리|大麦', oats: 'oats?|oatmeal|muesli|granola|귀리|燕麦',
+  milk: 'milks?|milkfat|butters?|buttermilk|buttercream|butterfat|creams?|cr[eè]me|cheeses?|cheddar|parmesan|mozzarella|ricotta|mascarpone|feta|fetta|brie|haloumi|halloumi|paneer|curds?|quark|kefir|labneh|whey|casein|caseinates?|yogh?urts?|ghee|lactose|dairy|custard|ganache|fudge|dulce de leche|gelato|nutella|milch|lait|latte|leche|우유|버터|牛奶|黄油',
+  egg: 'eggs?|albumen|albumin|mayo|mayonnaise|aioli|meringues?|custard|lysozyme|hollandaise|eier?|oeufs?|œufs?|uov[ao]|huevos?|계란|달걀|鸡蛋',
+  soy: 'soy|soya|soybeans?|soja|edamame|tofu|tempeh|tamari|shoyu|miso|natto|teriyaki|hoisin|lecithin|322|콩|두부|대두|大豆|豆腐',
+  peanut: 'peanuts?|ground ?nuts?|arachis|satay|erdnuss|erdnüsse|cacahu[eè]tes?|cacahuates?|arachidi|땅콩|花生', sesame: 'sesame|tahini|tahina|halva|halwa|hummus|houmous|hommus|dukkah|za.?atar|gomasio|sesam|참깨|芝麻',
+  almond: 'almonds?|marzipan|frangipane|amaretti|amaretto|orgeat|badam|macarons?|nougat|praline|mandeln?|mandorl[ae]|amandes?|almendras?|아몬드|杏仁', brazil: 'brazil ?nuts?|brazils',
+  cashew: 'cashews?|cashewnuts?|kaju|pesto|cajou|anacardi|캐슈넛|腰果', hazelnut: 'hazelnuts?|filberts?|cobnuts?|praline|gianduj?i?a|nutella|noisettes?|nocciol[ae]|haselnuss|avellanas?|헤이즐넛|榛子', macadamia: 'macadamias?|마카다미아',
+  pecan: 'pecans?|피칸', pinenut: 'pine ?nuts?|pine ?kernels?|pignoli|pinoli|pesto|잣|松子', pistachio: 'pistachios?|pistaches?|pistacchio?i?|피스타치오|开心果', walnut: 'walnuts?|noix|walnuss|nueces|호두|核桃',
+  fish: 'fish|seafood|anchov(?:y|ies)|tuna|salmon|sardines?|mackerel|barramundi|cod|snapper|trout|herring|bonito|dashi|surimi|worcestershire|roe|caviar|isinglass|생선|멸치|鱼',
+  crustacean: 'prawns?|shrimps?|crabs?|lobsters?|crayfish|scampi|krill|yabb(?:y|ies)|crustaceans?|shellfish|seafood|belacan|새우|게|虾|蟹',
+  mollusc: 'oysters?|mussels?|squid|calamari|octopus|cuttlefish|scallops?|clams?|abalone|snails?|escargots?|mollus[ck]s?|shellfish|seafood|굴|오징어|조개|蚝',
+  lupin: 'lupins?|lupines?|lupini?',
+  sulphites: 'sul(?:ph|f)ites?|bisul(?:ph|f)ites?|metabisul(?:ph|f)ites?|sul(?:ph|f)ur dioxide|e?22[0-5]|e?228|dried (?:apricots?|fruits?|mango(?:es)?|pears?|peach(?:es)?)|wine',
 };
 const NOT_HINT = {
-  wheat: /gluten free flour|rice flour|cornflour|maize|almond flour|coconut flour|buckwheat flour|chickpea flour/i,
-  milk: /cocoa butter|peanut butter|almond butter|nut butter|coconut (milk|cream|butter)|almond milk|soy milk|oat milk|cream of tartar|shea butter/i,
+  wheat: /glutenfree (?:(?:plain|self raising|all purpose|bread) )?(?!wheat)\p{L}+|(?:rice|corn|maize|almond|hazelnut|coconut|buckwheat|chickpea|besan|tapioca|potato|soy|lupin|oat|rye|barley|quinoa|millet|sorghum|teff|cassava|banana|arrowroot) (?:flours?|noodles?|crackers?)|cornflour/giu,
+  milk: /cocoa butter|(?:peanut|almond|nut|cashew|hazelnut|shea|apple) butter|(?:coconut|almond|soya?|oat|rice|cashew|macadamia) (?:milk|cream|yogh?urt|butter)(?! chocolate)|coconut (?:milk|cream|butter)(?! chocolate)|cream of tartar/gi,
+  soy: /sunflower lecithin|lecithin \(?sunflower\)?/gi,
+  fish: /fish free/gi,
+};
+const NUTS = ['almond', 'brazil', 'cashew', 'hazelnut', 'macadamia', 'pecan', 'pinenut', 'pistachio', 'walnut'];
+const edge = w => new RegExp(`(?<![\\p{L}\\p{N}])(?:${w})(?![\\p{L}\\p{N}])`, 'iu');
+// Korean, Chinese and Japanese words run together, so those are found anywhere in the text.
+const hintRe = Object.fromEntries(Object.entries(HINTS).map(([id, words]) => {
+  const all = words.split('|'), cjk = all.filter(w => /[぀-ヿ一-鿿가-힯]/.test(w) && w.length > 1), latin = [];
+  let depth = 0, part = '';
+  for (const c of words + '|') { if (c === '(') depth++; if (c === ')') depth--; if (c === '|' && !depth) { latin.push(part); part = ''; } else part += c; }
+  return [id, new RegExp(`${edge(latin.join('|')).source}${cjk.length ? `|${cjk.join('|')}` : ''}`, 'iu')];
+}));
+// "Egg free" is about what isn't there, so the word in front of "free" doesn't count.
+const plain = t => String(t || '').normalize('NFC').replace(/gluten[ -]free(?![\p{L}])/giu, 'glutenfree').replace(/[\p{L}]+[ -]free(?![\p{L}])/giu, ' ').replace(/[-_/]+/g, ' ').replace(/\s+/g, ' ');
+const hinted = text => {
+  const t = plain(text);
+  return ALLERGENS.filter(a => hintRe[a.id].test(NOT_HINT[a.id] ? t.replace(NOT_HINT[a.id], ' ') : t)).map(a => a.id);
 };
 export function suspects(ing) {
-  const text = `${ing.name || ''} ${ing.text || ''}`;
-  const have = new Set(ing.allergens || []);
-  return ALLERGENS.filter(a => {
-    if (have.has(a.id)) return false;
-    let t = text;
-    if (NOT_HINT[a.id]) t = t.replace(new RegExp(NOT_HINT[a.id].source, 'gi'), ' ');
-    return new RegExp(`(?<![\\p{L}\\p{N}])(?:${HINTS[a.id]})(?![\\p{L}\\p{N}])`, 'iu').test(t);
-  }).map(a => a.id);
+  const text = `${ing.name || ''} ; ${ing.text || ''}`, have = new Set([...(ing.allergens || []), ...(ing.no || [])]);
+  return hinted(text).filter(id => !have.has(id));
 }
+// What still has to be answered about one ingredient: named allergens, which nuts, or simply "is there anything in it?"
+export function settle(ing) {
+  if (!(ing.name || '').trim()) return {ask: [], nuts: false, any: false};
+  const ask = suspects(ing), has = ing.allergens || [];
+  const nuts = !ing.none && !has.some(id => NUTS.includes(id)) && !ask.some(id => NUTS.includes(id)) && edge('nuts?|tree ?nuts?|nutmeal|nut ?meal|trail mix').test(plain(`${ing.name} ; ${ing.text || ''}`).replace(/(?:brazil|pine|tiger) ?nuts?/gi, ' '));
+  return {ask, nuts, any: !ask.length && !nuts && !has.length && !ing.listed && !ing.none};
+}
+// Its own ingredients belong on the label when a mixed ingredient is 5% or more of the finished food.
+const base = p => Math.min(total(p.ingredients || []), num(p.finalWeight) || Infinity);
+export const needsCopy = (i, p) => Boolean(i.pack && !(i.text || '').trim() && !i.single && grams(i) && grams(i) / base(p) >= 0.05);
+export const open = p => (p.ingredients || []).filter(i => { const o = settle(i); return o.ask.length || o.nuts || o.any; });
 
 export const total = ings => ings.reduce((s, i) => s + grams(i), 0);
 
@@ -138,10 +168,15 @@ export function problems(p) {
       if (num(i.per[5]) > num(i.per[4])) stop.push(`${n}: sugars can’t be more than carbohydrate.`);
       if (num(i.per[1]) + num(i.per[2]) + num(i.per[4]) > 103) stop.push(`${n}: protein, fat and carbohydrate add up to more than 100 g.`);
     }
-    if (!(i.text || '').trim() && (i.pack === 'y' || (i.pack === '5' && t && grams(i) / t >= 0.05))) check.push(`${n}: copy the ingredients from its pack, including any additives.`);
-    const s = suspects(i);
-    if (s.length) check.push(`${n}: this may contain ${s.map(id => byId.get(id).list).join(', ')}. Check the pack and tick it if so.`);
+    if (needsCopy(i, p)) stop.push(`${n}: copy the ingredients from its pack, including any additives.`);
+    else if (i.pack === 'y' && !(i.text || '').trim() && !i.single) check.push(`${n}: copy the ingredients from its pack, including any additives.`);
+    const o = settle(i);
+    if (o.ask.length) stop.push(`${n}: this may contain ${o.ask.map(id => byId.get(id).list).join(', ')}. Check the pack, then answer yes or no.`);
+    else if (o.nuts) stop.push(`${n}: tick each nut that is in it.`);
+    else if (o.any) stop.push(`${n}: check the pack for allergens. Tick them, or choose “None of these”.`);
   }
+  const ticked = new Set(ings.flatMap(i => i.allergens || [])), named = hinted(p.product).filter(id => id !== 'wheat' && !ticked.has(id));
+  if (named.length) check.push(`The name of the food points to ${named.map(id => byId.get(id).list).join(', ')}, but no ingredient has it ticked.`);
   const fw = num(p.finalWeight);
   if (p.panel !== false) {
     if (!fw) stop.push('Weigh the finished batch and add the weight.');
@@ -178,12 +213,12 @@ export function labelHtml(p, {credit = false} = {}) {
 ${NUTRIENTS.map(([n, u], k) => `<tr><th scope="row"${n[0] === '-' ? ' class="in"' : ''}>${n}</th><td>${show(v[k] * num(p.serve) / 100, u)}</td><td>${show(v[k], u)}</td></tr>`).join('\n')}
 </tbody></table>`;
   }
-  const al = contains(ings);
+  const al = contains(ings), left = open(p);
   return `<div class="lab" style="--w:${[62, 80, 100].includes(Number(p.width)) ? Number(p.width) : 80}mm">
 <p class="lab-name">${esc(p.product)}</p>
 <p class="lab-net">${num(p.pack) ? `${esc(num(p.pack))} g net` : ''}</p>
-<div class="lab-ing"><p>Ingredients: ${ings.map(i => ingredientHtml(i, ings)).join(', ')}.</p>
-${al.length ? `<p class="lab-has"><b>Contains ${esc(al.join(', '))}.</b></p>` : ''}</div>
+<div class="lab-ing">${ings.length ? `<p>Ingredients: ${ings.map(i => ingredientHtml(i, ings)).join(', ')}.</p>` : ''}
+${left.length ? `<p class="lab-open">Allergen line not ready. Still to answer: ${esc(left.map(i => i.name.trim()).join(', '))}.</p>` : al.length ? `<p class="lab-has"><b>Contains ${esc(al.join(', '))}.</b></p>` : ''}</div>
 ${panel}
 ${row(p.dateType === 'use' ? 'Use by' : 'Best before', esc(dateText(p.date)))}${row('Batch', esc(p.lot))}${row('', esc(p.storage))}${row('', esc(p.origin))}${row('', esc(p.extra))}
 <p>${esc(p.business)}${p.business && p.address ? ', ' : ''}${esc(p.address)}</p>${credit ? '\n<p class="lab-made">Made with howloop.how</p>' : ''}
@@ -216,8 +251,17 @@ export function allergenSheetHtml(products, today = '') {
 // Which step of the form a message belongs to.
 export const stepOf = m => /finished batch|one serving|size of one|net weight/i.test(m) ? 2 : /business name|street address|date mark|where the food was made|are claims/i.test(m) ? 3 : 1;
 
+// The questions under an ingredient. Nothing prints until each one has an answer.
+export function asksHtml(i, p, typing = false) {
+  const {ask, nuts, any} = settle(i), n = esc((i.name || '').trim()), out = [];
+  for (const id of ask) out.push(`<p>Is there <b>${byId.get(id).list}</b> in it?</p><button type="button" data-yes="${id}">Yes</button><button type="button" data-no="${id}">No</button>`);
+  if (nuts) out.push(`<p>Which nuts are in it?</p><button type="button" data-do="tick">Tick them</button><button type="button" data-do="none">None of these</button>`);
+  if (any && !typing) out.push(`<p>Check its pack. Does it contain any of the 23 allergens on our list?</p><button type="button" data-do="tick">Tick them</button><button type="button" data-do="none">None of these</button>`);
+  if (p && needsCopy(i, p)) out.push(`<p>Copy the ingredients from its pack.</p><button type="button" data-do="copy">Type them in</button><button type="button" data-do="single">It has only one</button>`);
+  return out.map(x => `<div class="ask" role="group" aria-label="${n}">${x}</div>`).join('');
+}
 // One ingredient row of the form. Used by the build for the sample and by the page.
-export function rowHtml(i, k) {
+export function rowHtml(i, k, p) {
   const names = (i.allergens || []).map(id => byId.get(id)?.list).filter(Boolean);
   return `<div class="row" data-k="${k}">
   <div class="row-main">
@@ -225,6 +269,7 @@ export function rowHtml(i, k) {
     <label><span class="cap">Grams</span><input data-f="grams" type="number" min="0" step="any" inputmode="decimal" value="${esc(i.grams)}"></label>
     <button type="button" data-do="remove" aria-label="Remove ${esc(i.name || 'this ingredient')}">Remove</button>
   </div>
+  <div class="asks">${asksHtml(i, p)}</div>
   <details${i.open ? ' open' : ''}><summary><b>${names.join(', ')}</b> Allergens, pack text and numbers per 100 g</summary>
     <fieldset class="ticks"><legend>Allergens in it</legend>${ALLERGENS.map(a => `<label class="tick"><input type="checkbox" data-a="${a.id}"${(i.allergens || []).includes(a.id) ? ' checked' : ''}> ${a.list}</label>`).join('')}</fieldset>
     <label>Ingredients on its pack, if it has any<input data-f="text" maxlength="2000" value="${esc(i.text)}"></label>
@@ -234,7 +279,7 @@ export function rowHtml(i, k) {
 }
 
 export const SAMPLE = foods => {
-  const pick = (name, g, more = {}) => { const f = foods.find(x => x.name === name); if (!f) throw new Error(`No starter food ${name}`); return {name: f.name, grams: g, per: [...f.per], allergens: [...f.allergens], text: f.text, pack: f.pack, percent: false, ...more}; };
+  const pick = (name, g, more = {}) => { const f = foods.find(x => x.name === name); if (!f) throw new Error(`No starter food ${name}`); return {name: f.name, grams: g, per: [...f.per], allergens: [...f.allergens], text: f.text, pack: f.pack, percent: false, listed: !f.pack, ...more}; };
   return {
     product: 'Dark chocolate chip cookies', panel: true, finalWeight: 1000, serve: 30, pack: 240, width: 80,
     ingredients: [
