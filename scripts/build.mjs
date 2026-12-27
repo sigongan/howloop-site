@@ -196,7 +196,7 @@ ${article.html}
     </div>
   </section>
 </article>
-<section class="related" aria-labelledby="related"><h2 id="related">Keep reading</h2><div class="grid">${related.map(card).join('\n')}</div></section>
+<section class="related" aria-labelledby="related"><h2 id="related">Keep reading</h2><div class="grid-cards">${related.map(card).join('\n')}</div></section>
 </div>`;
   const jsonLd = [
     {
@@ -226,7 +226,7 @@ function categoryPage(category, articles, version) {
   <h1>${escapeHtml(category.title)}</h1>
   ${category.intro.map(p => `<p class="lede">${escapeHtml(p)}</p>`).join('\n')}
 </header>
-<div class="grid">${list.map(card).join('\n')}</div>
+<div class="grid-cards">${list.map(card).join('\n')}</div>
 </div>`;
   const description = `${category.intro[0]} ${list.length} plain-English guides.`;
   return layout({title: category.title, description: description.slice(0, 300), pagePath: `/topics/${category.id}/`, body, version,

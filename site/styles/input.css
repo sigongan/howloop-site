@@ -102,8 +102,8 @@
   .related > h2 { @apply mb-6 text-2xl font-bold tracking-tight; }
 
   /* Cards (Features2.astro) and lists (ListItem.astro) */
-  .grid-cards, .grid { @apply grid gap-4 md:gap-6 sm:grid-cols-2; }
-  .wrap:not(.article-wrap) > .grid { @apply lg:grid-cols-3; }
+  .grid-cards { @apply grid gap-4 md:gap-6 sm:grid-cols-2; }
+  .wrap:not(.article-wrap) > .grid-cards { @apply lg:grid-cols-3; }
   .card { @apply relative flex flex-col rounded-lg border border-line bg-white p-6 shadow-[0_4px_30px_rgba(0,0,0,0.06)] transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)]; }
   .card h3 { @apply text-lg font-bold leading-snug; }
   .card h3 a::after { content: ""; position: absolute; inset: 0; }
@@ -181,7 +181,7 @@
   .maker #to-print { @apply mt-4 w-full max-lg:hidden; }
 
   /* The picture beside the headline: a kraft pouch carrying the live sample label */
-  .pouch { position: relative; width: 25.5rem; margin: 2.5rem auto -3.5rem; padding: 4.6rem 0 6rem; border-radius: 10px 10px 0 0; background: linear-gradient(90deg, rgba(70,40,5,.28), rgba(70,40,5,0) 9%, rgba(255,255,255,.22) 26%, rgba(255,255,255,0) 48%, rgba(70,40,5,.05) 80%, rgba(70,40,5,.3)), #c99f68; box-shadow: 0 30px 50px -20px rgba(50,30,5,.45); }
+  .pouch { position: relative; width: 25.5rem; margin: 2.6rem auto -7.5rem; padding: 4.6rem 0 6rem; border-radius: 10px 10px 0 0; transform: rotate(4deg) scale(.86); transform-origin: 50% 0; background: linear-gradient(90deg, rgba(70,40,5,.28), rgba(70,40,5,0) 9%, rgba(255,255,255,.22) 26%, rgba(255,255,255,0) 48%, rgba(70,40,5,.05) 80%, rgba(70,40,5,.3)), #c99f68; box-shadow: 0 30px 50px -20px rgba(50,30,5,.45); }
   .pouch::before { content: ""; position: absolute; inset: 0 0 auto; height: 2rem; border-radius: 10px 10px 0 0; background: repeating-linear-gradient(0deg, rgba(70,40,5,.16) 0 1px, transparent 1px 4px); border-bottom: 1px solid rgba(70,40,5,.25); }
   .pouch::after { content: ""; position: absolute; inset: 2.9rem .6rem auto; height: 5px; border-radius: 3px; background: linear-gradient(rgba(70,40,5,.3), rgba(255,255,255,.35)); }
   .pouch-label .lab { border-color: transparent; border-radius: 3px; box-shadow: 0 1px 3px rgba(50,30,5,.4); }
@@ -230,7 +230,7 @@
 .lab .lab-name { font-size: 12pt; font-weight: 700; line-height: 1.15; } .lab .lab-net { font-size: 10pt; }
 .lab table { font: 7.5pt/1.25 Arial, Helvetica, sans-serif; border: .3mm solid #000; margin: 1.5mm 0; }
 .lab caption { font-weight: 700; text-align: left; font-size: 8.5pt; padding: 0 0 .5mm; }
-.lab th, .lab td { background: none; border: 0; padding: .3mm 1mm; font-weight: 400; vertical-align: bottom; }
+.lab th, .lab td { text-align: left; background: none; border: 0; padding: .3mm 1mm; font-weight: 400; vertical-align: bottom; }
 .lab td:not([colspan]), .lab .h th:not(:first-child) { text-align: right; white-space: nowrap; }
 .lab .h th { border-top: .2mm solid #000; border-bottom: .2mm solid #000; } .lab .in { padding-left: 3mm; }
 .lab, .lab * { letter-spacing: normal; }
