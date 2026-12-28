@@ -2,7 +2,7 @@
 export function need({sell, small, claim}) {
   if (!sell || !small || !claim) return null;
   if (sell === 'away') {
-    const lines = ['Name of the food, ingredients, the “Contains” line, date, batch, business name and street address, storage, net weight and where it was made.'];
+    const lines = ['Name of the food, ingredients, the “Contains” line, date, batch, business name and street address, storage, net weight or volume and where it was made.'];
     if (claim === 'yes') lines.push('A nutrition panel, because you make a claim. The claim has its own rules too, so check it with your council.');
     else if (small === 'yes') lines.push('No nutrition panel, because the pack is under 100 cm². Some foods can also leave out the ingredient list on a pack this small, but never the “Contains” line.');
     else lines.push('A nutrition panel, unless your food is on the exempt list below.');

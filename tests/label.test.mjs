@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {ALLERGENS, SAMPLE, SHEETS, allergenSheetHtml, asksHtml, cellsHtml, contains, ingredientHtml, labelHtml, needsCopy, open, per100, problems, servings, settle, show, suspects} from '../site/static/assets/label.js';
+import {ALLERGENS, SAMPLE, SHEETS, allergenSheetHtml, asksHtml, cellsHtml, contains, ingredientHtml, labelHtml, needsCopy, netPt, netText, open, per100, perUnit, problems, servings, settle, show, stepOf, suspects} from '../site/static/assets/label.js';
 import {examplePage, methodPage} from '../scripts/labels.mjs';
 import {need} from '../site/static/assets/need.js';
 
@@ -204,7 +204,7 @@ test('the grey hints for empty parts show in the preview only', () => {
   assert.doesNotMatch(labelHtml(none), /lab-ghost/);
   assert.equal(labelHtml(SAMPLE(foods), {ghost: true}), labelHtml(SAMPLE(foods)));
   // Every hinted part also stops the print.
-  assert.equal(problems(none).stop.length, 8);
+  assert.equal(problems(none).stop.length, 9);
 });
 
 test('the label question gives the right answer', () => {
@@ -265,4 +265,47 @@ test('no nutrition panel is drawn while an ingredient has no numbers', () => {
   assert.match(labelHtml(p), /Nutrition panel not ready\. Still to fill in: granola\./);
   assert.doesNotMatch(labelHtml(p), /<table>/);
   assert.doesNotMatch(labelHtml({...p, panel: false}), /Nutrition panel not ready/);
+});
+
+// Net volume for liquids, and the size of the net weight (National Trade Measurement Regulations 4.10 to 4.14, Code 1.2.8).
+const liquid = (more = {}) => ({...SAMPLE(foods), product: 'Tomato relish', unit: 'mL', density: 110, pack: 250, serve: 20, side: '230', ...more});
+
+test('a liquid gets a net volume and a panel per 100 mL', () => {
+  // 1000 g finished batch with 200 g of a food at 50 g of sugars per 100 g: 10 g per 100 g. 100 mL weighs 110 g, so 11 g per 100 mL and 2.2 g per 20 mL.
+  const p = liquid({finalWeight: 1000, ingredients: [ing('sugar mix', 200, [], {per: [1000, 0, 0, 0, 50, 50, 0], none: true})]});
+  assert.ok(Math.abs(perUnit(p)[5] - 11) < 1e-9);
+  assert.ok(Math.abs(perUnit({...p, unit: 'g'})[5] - 10) < 1e-9);
+  const html = labelHtml(p);
+  assert.match(html, /250 mL net/); assert.match(html, /Serving size: 20 mL/); assert.match(html, /per 100 mL/);
+  assert.match(html, /<td>2\.2 g<\/td><td>11(\.0)? g<\/td>/);
+  assert.match(html, /Servings per package: (about )?12/i);
+  assert.doesNotMatch(html, /per 100 g|250 g/);
+});
+
+test('a liquid needs the weight of 100 mL before its panel is drawn', () => {
+  const p = liquid({density: ''});
+  assert.match(problems(p).stop.join(), /Weigh 100 mL/);
+  assert.doesNotMatch(labelHtml(p), /per 100 mL/);
+  assert.doesNotMatch(problems({...p, panel: false}).stop.join(), /Weigh 100 mL/);
+  assert.match(problems(liquid({density: 350})).check.join(), /without the jug/);
+});
+
+test('large packs read in kilograms and litres, with three figures at most', () => {
+  assert.equal(netText({pack: 999, unit: 'g'}), '999 g'); assert.equal(netText({pack: 1000, unit: 'g'}), '1 kg');
+  assert.equal(netText({pack: 1250, unit: 'g'}), '1.25 kg'); assert.equal(netText({pack: 1500, unit: 'mL'}), '1.5 L');
+  assert.match(problems({...SAMPLE(foods), pack: 1255}).stop.join(), /three figures/);
+  assert.deepEqual(problems({...SAMPLE(foods), pack: 1250}).stop, []);
+});
+
+test('the net weight is never printed smaller than the rule for the pack', () => {
+  // Height of a small letter in Arial is 0.519 of the type size.
+  for (const [side, mm] of [['120', 2], ['230', 2.5], ['360', 3.3], ['999', 4.8]]) assert.ok(netPt(side) * 0.35278 * 0.519 >= mm, side);
+  assert.match(problems({...SAMPLE(foods), side: ''}).stop.join(), /longest side/);
+});
+
+test('the wrong kind of measure is pointed out, and each message leads to step 2', () => {
+  const check = (product, unit) => problems({...liquid({product}), unit}).check.join(' ');
+  assert.match(check('Chilli sauce', 'g'), /By volume/); assert.match(check('Raw honey', 'mL'), /net weight/); assert.match(check('Mango sorbet', 'g'), /ices/);
+  for (const fine of ['Dark chocolate chip cookies', 'Golden syrup', 'Raw honey', 'Olive oil crackers', 'Sour cream']) assert.equal(check(fine, 'g'), '', fine);
+  for (const m of [...problems(liquid({density: '', pack: '', serve: '', side: ''})).stop]) assert.equal(stepOf(m), 2, m);
 });

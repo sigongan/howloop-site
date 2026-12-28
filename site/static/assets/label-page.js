@@ -1,12 +1,12 @@
 // Connects the form on the home page to label.js. Everything stays in this browser.
-import {ALLERGENS, FITS, NUTRIENTS, SAMPLE, allergenSheetHtml, asksHtml, cellsHtml, esc, labelHtml, open as unsettled, problems, rowHtml, stepOf} from './label.js';
+import {ALLERGENS, FITS, NUTRIENTS, SAMPLE, SIDES, allergenSheetHtml, asksHtml, cellsHtml, esc, labelHtml, open as unsettled, problems, rowHtml, stepOf} from './label.js';
 
 const $ = id => document.getElementById(id);
 const KEY = 'howloop-label-v1', SAVED = 'howloop-label-saved-v1', LICENCE = 'howloop-label-key-v1';
-const TEXT = ['product', 'finalWeight', 'pack', 'serve', 'business', 'address', 'dateType', 'date', 'lot', 'storage', 'origin', 'extra', 'width'];
+const TEXT = ['product', 'finalWeight', 'unit', 'density', 'pack', 'serve', 'side', 'business', 'address', 'dateType', 'date', 'lot', 'storage', 'origin', 'extra', 'width'];
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
-const empty = () => ({product: '', panel: true, finalWeight: '', pack: '', serve: '', width: 80, ingredients: [blank()], business: '', address: '', dateType: 'best', date: '', lot: '', storage: '', origin: '', extra: ''});
+const empty = () => ({product: '', panel: true, finalWeight: '', unit: 'g', density: '', pack: '', serve: '', side: '', width: 80, ingredients: [blank()], business: '', address: '', dateType: 'best', date: '', lot: '', storage: '', origin: '', extra: ''});
 const blank = () => ({name: '', grams: '', per: ['', '', '', '', '', '', ''], allergens: [], no: [], none: false, single: false, listed: false, from: '', kept: false, text: '', pack: '', percent: false});
 
 const {foods} = await (await fetch('/assets/ingredients.json')).json();
@@ -21,6 +21,8 @@ function clean(p) {
   if (!p || typeof p !== 'object') return out;
   for (const k of TEXT) if (k in p) out[k] = s(p[k]).slice(0, 200);
   out.panel = p.panel !== false;
+  if (out.unit !== 'mL') out.unit = 'g';
+  if (!SIDES.some(x => String(x[0]) === out.side)) out.side = '';
   const ids = new Set(ALLERGENS.map(a => a.id));
   if (Array.isArray(p.ingredients)) out.ingredients = p.ingredients.slice(0, 80).map(i => ({
     name: s(i?.name).slice(0, 120), grams: s(i?.grams).slice(0, 12), per: NUTRIENTS.map((_, k) => s(i?.per?.[k]).slice(0, 12)),
@@ -76,6 +78,10 @@ function draw() {
   $('left').innerHTML = list('Still needed', stop) + list('Check these', check);
   $('left').className = stop.length || check.length ? 'callout callout-safety' : '';
   drawAsks();
+  const mL = p.unit === 'mL';
+  $('density').closest('label').hidden = !mL || !p.panel;
+  $('pack').previousElementSibling.textContent = mL ? 'Net volume of one pack (mL)' : 'Net weight of one pack (g)';
+  $('serve').previousElementSibling.textContent = mL ? 'One serving (mL)' : 'One serving (g)';
   const ready = canPrint();
   $('print').disabled = !ready;
   if ($('print-sheet')) $('print-sheet').disabled = !ready;
@@ -138,6 +144,8 @@ $('form').addEventListener('input', e => {
     return changed();
   }
   if (t.id === 'panel') p.panel = t.checked; else if (TEXT.includes(t.id)) p[t.id] = t.value; else return;
+  // 240 g is not 240 mL, so these two are asked for again.
+  if (t.id === 'unit') { p.pack = p.serve = ''; $('pack').value = $('serve').value = ''; }
   changed();
 });
 $('form').addEventListener('focusout', e => {

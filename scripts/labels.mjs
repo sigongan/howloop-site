@@ -1,7 +1,7 @@
 // The food label maker (home page) and its three supporting pages.
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
-import {ALLERGENS, SAMPLE, esc, labelHtml, per100, rowHtml, show, total} from '../site/static/assets/label.js';
+import {ALLERGENS, SAMPLE, SIDES, esc, labelHtml, per100, rowHtml, show, total} from '../site/static/assets/label.js';
 import {icon} from './icons.mjs';
 import {site} from '../site/site.config.mjs';
 
@@ -18,6 +18,9 @@ const SOURCES = {
   qldAllergen: src('https://www.health.qld.gov.au/__data/assets/pdf_file/0030/1126947/allergen-labelling.pdf', 'Queensland Health: allergen labelling (PDF)'),
   geelong: src('https://www.geelongcity.vic.gov.au/sites/default/files/2026-08/food_labelling_for_food_businesses.pdf', 'City of Greater Geelong: food labelling for food businesses, August 2026 (PDF)'),
   fund: src('https://www.foodstandards.gov.au/business/charities/labelling', 'Food Standards Australia New Zealand: labelling for charities and fundraising'),
+  nmi: src('https://industry.gov.au/publications/guide-sale-pre-packaged-goods', 'National Measurement Institute: guide to the sale of pre-packaged goods'),
+  tradeRegs: src('https://www.legislation.gov.au/F2009L03479/2024-03-20/2024-03-20/text/original/pdf', 'National Trade Measurement Regulations 2009, 4.10 to 4.14 and Schedule 5 (PDF)'),
+  nip: src('https://www.foodstandards.gov.au/sites/default/files/2026-07/How%20to%20create%20a%20NIP.pdf', 'FSANZ: how to create a nutrition information panel (PDF)'),
   std128: src('https://www.legislation.gov.au/F2015L00395/2021-06-03/2021-06-03/text/original/pdf', 'Food Standards Code, Standard 1.2.8: nutrition information requirements (PDF)'),
   origin: src('https://www.accc.gov.au/business/advertising-and-promotions/country-of-origin-food-labelling', 'ACCC: country of origin food labelling'),
   nswMarkets: src('https://foodauthority.nsw.gov.au/retail/markets-and-temporary-events', 'NSW Food Authority: markets and temporary events'),
@@ -79,7 +82,7 @@ const NEEDS = [
   ['calendar', 'A best before or use by date, and any storage directions that keep the food safe.'],
   ['barcode', 'A batch number. The date can do this job.'],
   ['building-store', 'The business name and a street address in Australia.'],
-  ['scale', 'The net weight, and where the food was made.'],
+  ['scale', 'The net weight, or the volume of a liquid, and where the food was made.'],
 ];
 const GUIDES = [
   ['tag', '/food-label-example/', 'Food label example', 'A complete Australian food label for a pack of cookies, explained line by line: ingredients, allergens, nutrition panel, dates and address.'],
@@ -144,8 +147,11 @@ export function homePage() {
       <label class="tick" for="panel"><input type="checkbox" id="panel" checked> Show the nutrition panel</label>
       <div class="fields">
         ${f('finalWeight', 'Finished batch weight (g)', number, 'After baking or cooking.')}
-        ${f('pack', 'Net weight of one pack (g)', number)}
-        ${f('serve', 'One serving (g)', number)}
+        <label for="unit">How is it sold?<select id="unit"><option value="g" selected>By weight (g, kg)</option><option value="mL">By volume (mL, L)</option></select><span class="hint">Volume is for anything that pours, such as drinks, sauces, oil and cream. Honey and yoghurt go by weight.</span></label>
+        <label for="density" hidden>Weight of 100 mL (g)<input id="density" ${number}><span class="hint">Measure out 100 mL and weigh it, without the jug.</span></label>
+        <label for="pack"><span>Net weight of one pack (g)</span><input id="pack" value="${esc(sample.pack)}" ${number}><span class="hint">What is inside, without the packaging. It must also be on the front of the pack.</span></label>
+        <label for="serve"><span>One serving (g)</span><input id="serve" value="${esc(sample.serve)}" ${number}></label>
+        <label for="side">Longest side of the pack<select id="side"><option value="">Choose</option>${SIDES.map(([v, , t]) => `<option value="${v}"${String(v) === sample.side ? ' selected' : ''}>${t}</option>`).join('')}</select><span class="hint">Bigger packs need a bigger net weight.</span></label>
       </div>`)}
     ${step(3, `${name(3)}
       <div class="fields">
@@ -193,7 +199,7 @@ ${packShown ? `<div class="wrap">${packSection()}</div>` : ''}
     <div class="rounded-lg border border-line bg-white p-6 md:p-8"><h2 class="text-xl font-bold">Who makes this</h2>
     <p class="mt-2 text-muted">Howloop is an independent website run from Queensland. It isn’t a government service. AI tools do much of the building and checking, and no food scientist has signed it off. So every rule shows its official source, and you can read <a class="font-medium text-primary underline" href="/how-we-check/">what we test and what we have had to fix</a>.</p></div>
     <div class="rounded-lg border border-line bg-white p-6 md:p-8"><h2 class="text-xl font-bold">What this tool does not do</h2>
-    <p class="mt-2 text-muted">It doesn’t draw the kangaroo country of origin label, which most foods other than biscuits, snacks and confectionery need. The government has a <a class="font-medium text-primary underline" href="https://business.gov.au/foodlabels">free tool for that</a>. It doesn’t work out shelf life, check health claims or replace a lab test. It covers Australia only.</p></div>
+    <p class="mt-2 text-muted">It doesn’t draw the kangaroo country of origin label, which most foods other than biscuits, snacks and confectionery need. The government has a <a class="font-medium text-primary underline" href="https://business.gov.au/foodlabels">free tool for that</a>. It can’t make ice cream labels, because ices are sold by volume but aren’t liquid. It doesn’t work out shelf life, check health claims or replace a lab test. It covers Australia only.</p></div>
   </div>
 </div></section>
 <section class="wrap pt-14 md:pt-20"><div class="rounded-2xl bg-secondary px-6 py-12 text-center md:py-16">
@@ -240,10 +246,11 @@ ${crumbs('How we check the label maker')}
 <div class="table-wrap"><table><thead><tr><th>Date</th><th>What was wrong</th><th>What to do</th></tr></thead><tbody>
 <tr><td>28 December 2026</td><td>When someone typed an ingredient instead of picking it from the list, the tool warned about a possible allergen but still let them print. Now it won’t print until each question has an answer.</td><td>If you printed a label before 9:30 am on 28 December 2026, Brisbane time, check its “Contains” line against your recipe.</td></tr>
 <tr><td>28 December 2026</td><td>When someone picked an ingredient from the list and then typed a different name over it, the numbers and allergens of the first one stayed, with no warning. Now the tool asks whether to keep or clear them.</td><td>If you renamed an ingredient before 10 am on 28 December 2026, Brisbane time, check its numbers and allergens.</td></tr>
+<tr><td>28 December 2026</td><td>The tool could only make labels in grams, with a panel per 100 g. A liquid needs its volume and a panel per 100 mL. The net weight was also printed slightly too small. Now you can choose volume, and the size follows the size of your pack.</td><td>If you have labels for a drink, a sauce that pours, or an oil, make them again and choose “By volume”. For other foods, print new labels when you can.</td></tr>
 </tbody></table></div>
 <div class="prose"><h2>Found a mistake?</h2>
 <p>Email <a href="mailto:${site.email}">${site.email}</a>. Tell us what you typed and what you saw.</p></div>
-${sources('npcCalc', 'std128', 'qldAllergen', 'afcd')}
+${sources('npcCalc', 'std128', 'nmi', 'tradeRegs', 'qldAllergen', 'afcd')}
 <p class="mt-8"><a class="button" href="/">Make a label</a></p>
 </article></div>`;
   return {title: 'How we check the label maker', description: 'What Howloop tests in its Australian food label maker, what nobody has checked, and every correction we have made.', pagePath: '/how-we-check/', body};
@@ -350,6 +357,8 @@ ${crumbs('How the nutrition panel is worked out')}
   <li><strong>Round once, at the end.</strong> The label shows ${show(v[1], 'g')} per 100 g and ${show(v[1] * sample.serve / 100, 'g')} per serving. The Food Standards Code allows no more than three significant figures.</li>
 </ol>
 <p>Weigh the finished batch. If you use the weight that went in, every number per 100 g comes out too low.</p>
+<h2>Drinks, sauces and other liquids</h2>
+<p>A liquid’s panel is per 100 mL, and its serving is in millilitres. So there is one more step: measure out 100 mL of the finished food and weigh it. If 100 mL weighs 113 g and there are 20 g of sugars in 100 g, then 100 mL has 20 × 113 ÷ 100 = 22.6 g.</p>
 <h2>Pack numbers beat average numbers</h2>
 <p>If an ingredient came in a packet, use the numbers on that packet. They are for the brand you used. The starter list is for basics such as flour, sugar and eggs, or for when the packet is gone.</p>
 <h2>Where the starter numbers come from</h2>
@@ -358,7 +367,7 @@ ${crumbs('How the nutrition panel is worked out')}
 <h2>When you need more than this</h2>
 <p>The government’s free <a href="https://www.foodstandards.gov.au/business/labelling/nutrition-panel-calculator">Nutrition Panel Calculator</a> has many more ingredients, and you can type its results in here. Deep-fried, fermented, brined and strained foods are hard to work out from a recipe, because fat, salt or sugar moves in or out. A lab test is safer for those.</p>
 </div>
-${sources('std128', 'npcCalc', 'npc', 'afcd')}
+${sources('std128', 'npcCalc', 'nip', 'npc', 'afcd')}
 <p class="mt-8"><a class="button" href="/">Make a label</a></p>
 </article></div>`;
   return {title: 'How the nutrition panel is worked out', description: 'How to turn a recipe into an Australian nutrition information panel: the four steps, a worked example and where the ingredient numbers come from.', pagePath: '/nutrition-panel-method/', body};
@@ -367,7 +376,7 @@ ${sources('std128', 'npcCalc', 'npc', 'afcd')}
 // Page: a finished label with a number on every part. The numbers match the list beside it.
 const PARTS = [
   ['Name', 'it has to say what the food is. A brand name on its own doesn’t.'],
-  ['Net weight', 'in grams or kilograms, without the packaging.'],
+  ['Net weight', 'in grams or kilograms, without the packaging. Liquids use millilitres or litres. It also has to be on the front of the pack.'],
   ['Ingredients', 'heaviest first, by the weight that went into the bowl.'],
   ['The 23%', 'chocolate is in the name of the food, so the label says how much of it there is.'],
   ['Brackets', 'chocolate and butter are made of other ingredients. When a mixed ingredient is 5% or more of the food, its own ingredients are listed too.'],
@@ -429,7 +438,7 @@ ${crumbs('Food labels for market stalls')}
 <p>Food made and packed at the place where it is sold doesn’t need a full label. Biscuits baked at home and sold at a stall were packed somewhere else, so the exemption doesn’t cover them.</p>
 <h2>What goes on a full label</h2>
 <ul>
-  <li>The name of the food and the net weight.</li>
+  <li>The name of the food and the net weight. Liquids use volume.</li>
   <li>Ingredients, heaviest first, with allergens in bold.</li>
   <li>A separate line that starts with “Contains”.</li>
   <li>A nutrition panel. Jam, honey, cakes, biscuits and sauces all need one.</li>

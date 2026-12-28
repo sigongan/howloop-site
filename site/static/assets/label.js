@@ -1,5 +1,6 @@
 // Label maths and wording for Australian food labels. Pure functions, used by the page and by the tests.
 // Rules followed: Food Standards Code 1.2.3 and Schedule 9 (allergens), 1.2.4 (ingredients), 1.2.8 and Schedule 12 (nutrition panel).
+// National Trade Measurement Regulations 2009, 4.10 to 4.14 and Schedule 5 (net weight or volume).
 
 export const ALLERGENS = [
   // id, name in the ingredient list, name after "Contains"
@@ -117,6 +118,18 @@ export function show(v, unit) {
   return `${round(step)} ${unit}`;
 }
 
+// Liquids are sold by volume, and their panel is per 100 mL (1.2.8—4 and 1.2.8—6). Everything else goes by weight.
+export const isLiquid = p => p.unit === 'mL';
+// The panel's figures per 100 g, or per 100 mL for a liquid: 100 mL of it weighs `density` grams.
+export const perUnit = p => per100(ordered(p.ingredients || []), p.finalWeight).map(v => isLiquid(p) ? v * num(p.density) / 100 : v);
+// 1250 g reads 1.25 kg and 1500 mL reads 1.5 L.
+export const netText = p => { const n = num(p.pack); return !n ? '' : n < 1000 ? `${n} ${isLiquid(p) ? 'mL' : 'g'}` : `${Number((n / 1000).toFixed(6))} ${isLiquid(p) ? 'L' : 'kg'}`; };
+const threeFigures = n => Number(n.toPrecision(3)) === n;
+// Smallest type for the net weight, by the longest side of the pack in millimetres (4.12). The rule counts every letter,
+// so the size is set by the height of a small letter: 0.519 of the type size in Arial, and 1 pt is 0.3528 mm.
+export const SIDES = [[120, 2, 'Up to 12 cm'], [230, 2.5, '12 to 23 cm'], [360, 3.3, '23 to 36 cm'], [999, 4.8, 'Over 36 cm']];
+export const netPt = side => { const s = SIDES.find(x => String(x[0]) === String(side)) || SIDES[0]; return Math.ceil(s[1] / 0.519 / 0.35278 * 10) / 10; };
+
 export function servings(pack, serve) {
   const n = num(pack) / num(serve);
   if (!Number.isFinite(n) || n <= 0) return '';
@@ -185,10 +198,19 @@ export function problems(p) {
     if (!fw) stop.push('Weigh the finished batch and add the weight.');
     else if (t && fw > t * 1.02) check.push('The finished batch weighs more than what went in. That is right only if it soaked up water you didn’t list.');
     else if (t && fw < t * 0.4) check.push('The finished batch lost more than 60% of its weight. Check both weights.');
+    if (isLiquid(p) && !num(p.density)) stop.push('Weigh 100 mL of the finished food and add the weight.');
+    else if (isLiquid(p) && (num(p.density) < 80 || num(p.density) > 150)) check.push('100 mL of most liquids weighs between 90 g and 145 g. Weigh it again, without the jug.');
     if (!num(p.serve)) stop.push('Add the size of one serving.');
   }
-  if (!num(p.pack)) stop.push('Add the net weight of the pack.');
-  else if (num(p.serve) > num(p.pack) && p.panel !== false) check.push('One serving is bigger than the pack.');
+  const net = isLiquid(p) ? 'net volume' : 'net weight';
+  if (!num(p.pack)) stop.push(`Add the ${net} of the pack.`);
+  else if (!threeFigures(num(p.pack))) stop.push(`Use at most three figures for the ${net}, like 255 or 1250. Round down.`);
+  if (!SIDES.some(x => String(x[0]) === String(p.side))) stop.push(`Choose the longest side of the pack. It sets how big the ${net} is printed.`);
+  const food = p.product || '';
+  if (/\b(ice ?creams?|gelato|gelati|sorbets?|icy ?poles?|ice blocks?|popsicles?)\b/i.test(food)) check.push('Ice cream and other ices are sold by volume, even though they are frozen. This tool can’t make that net volume label yet.');
+  else if (isLiquid(p) && /\b(honey|golden syrup|treacle|malt extract|yogh?urts?|sour cream|clotted cream)\b/i.test(food)) check.push('Honey, golden syrup, treacle, malt extract, yoghurt and sour cream have a net weight, not a net volume.');
+  else if (!isLiquid(p) && !/golden syrup|(sour|clotted|cultured) cream/i.test(food) && /\b(sauces?|ketchup|juices?|drinks?|cordials?|lemonade|kombucha|smoothies?|cold brew|oils?|vinegars?|dressings?|vinaigrettes?|syrups?|soups?|broths?|stocks?|gravy|marinades?|milks?|creams?)$/i.test(food.trim())) check.push('Is it a liquid? If it pours, choose “By volume” in step 2.');
+  if (num(p.pack) && num(p.serve) > num(p.pack) && p.panel !== false) check.push('One serving is bigger than the pack.');
   if (!(p.business || '').trim()) stop.push('Add the business name.');
   if (!(p.address || '').trim()) stop.push('Add a street address in Australia.');
   else if (/\bp\.?\s*o\.?\s*box\b|\blocked bag\b/i.test(p.address)) stop.push('Use a street address. A PO box isn’t enough.');
@@ -212,18 +234,18 @@ export function labelHtml(p, {credit = false, ghost = false} = {}) {
   let panel = '';
   const blankNumbers = p.panel === false ? [] : ings.filter(i => NUTRIENTS.some((_, k) => Number.isNaN(num(i.per?.[k])))).map(i => (i.name || '').trim() || 'one ingredient');
   if (blankNumbers.length) panel = `<p class="lab-open">Nutrition panel not ready. Still to fill in: ${esc(blankNumbers.join(', '))}.</p>`;
-  else if (p.panel !== false && num(p.serve) && ings.length) {
-    const v = per100(ings, p.finalWeight);
+  else if (p.panel !== false && num(p.serve) && ings.length && (!isLiquid(p) || num(p.density))) {
+    const v = perUnit(p), u100 = isLiquid(p) ? 'mL' : 'g';
     panel = `<table><caption>Nutrition information</caption><tbody>
-<tr><td colspan="3">Servings per package: ${esc(servings(p.pack, p.serve))}<br>Serving size: ${esc(num(p.serve))} g</td></tr>
-<tr class="h"><th scope="col">Average quantity</th><th scope="col">per serving</th><th scope="col">per 100 g</th></tr>
+<tr><td colspan="3">Servings per package: ${esc(servings(p.pack, p.serve))}<br>Serving size: ${esc(num(p.serve))} ${u100}</td></tr>
+<tr class="h"><th scope="col">Average quantity</th><th scope="col">per serving</th><th scope="col">per 100 ${u100}</th></tr>
 ${NUTRIENTS.map(([n, u], k) => `<tr><th scope="row"${n[0] === '-' ? ' class="in"' : ''}>${n}</th><td>${show(v[k] * num(p.serve) / 100, u)}</td><td>${show(v[k], u)}</td></tr>`).join('\n')}
 </tbody></table>`;
   }
   const al = contains(ings), left = open(p);
-  return `<div class="lab" style="--w:${[62, 80, 100].includes(Number(p.width)) ? Number(p.width) : 80}mm">
+  return `<div class="lab" style="--w:${[62, 80, 100].includes(Number(p.width)) ? Number(p.width) : 80}mm;--net:${netPt(p.side)}pt">
 ${hint(!(p.product || '').trim(), 'Name of the food', ' lab-name') || `<p class="lab-name">${esc(p.product)}</p>`}
-${hint(!num(p.pack), 'Net weight') || `<p class="lab-net">${num(p.pack) ? `${esc(num(p.pack))} g net` : ''}</p>`}
+${hint(!num(p.pack), isLiquid(p) ? 'Net volume' : 'Net weight') || `<p class="lab-net">${num(p.pack) ? `${esc(netText(p))} net` : ''}</p>`}
 <div class="lab-ing">${ings.length ? `<p>Ingredients: ${ings.map(i => ingredientHtml(i, ings)).join(', ')}.</p>` : hint(true, 'Ingredients, heaviest first')}
 ${left.length ? `<p class="lab-open">Allergen line not ready. Still to answer: ${esc(left.map(i => i.name.trim()).join(', '))}.</p>` : al.length ? `<p class="lab-has"><b>Contains ${esc(al.join(', '))}.</b></p>` : hint(!ings.length, 'Contains, then each allergen')}</div>
 ${panel || hint(p.panel !== false, 'Nutrition panel, once steps 1 and 2 are filled in', ' lab-ghost-panel')}
@@ -256,7 +278,7 @@ export function allergenSheetHtml(products, today = '') {
 }
 
 // Which step of the form a message belongs to.
-export const stepOf = m => /finished batch|one serving|size of one|net weight/i.test(m) ? 2 : /business name|street address|date mark|where the food was made|are claims/i.test(m) ? 3 : 1;
+export const stepOf = m => /finished batch|one serving|size of one|net weight|net volume|100 mL|By volume/i.test(m) ? 2 : /business name|street address|date mark|where the food was made|are claims/i.test(m) ? 3 : 1;
 
 // The questions under an ingredient. Nothing prints until each one has an answer.
 export function asksHtml(i, p, typing = false) {
@@ -289,7 +311,7 @@ export function rowHtml(i, k, p) {
 export const SAMPLE = foods => {
   const pick = (name, g, more = {}) => { const f = foods.find(x => x.name === name); if (!f) throw new Error(`No starter food ${name}`); return {name: f.name, grams: g, per: [...f.per], allergens: [...f.allergens], text: f.text, pack: f.pack, percent: false, listed: !f.pack, from: f.name, kept: Boolean(more.name), ...more}; };
   return {
-    product: 'Dark chocolate chip cookies', panel: true, finalWeight: 1000, serve: 30, pack: 240, width: 80,
+    product: 'Dark chocolate chip cookies', panel: true, finalWeight: 1000, unit: 'g', density: '', serve: 30, pack: 240, side: '120', width: 80,
     ingredients: [
       pick('plain wheat flour', 300, {name: 'wheat flour'}), pick('dark chocolate', 250, {percent: true, text: 'sugar, cocoa mass, cocoa butter, emulsifier (soy lecithin)'}),
       pick('salted butter', 200, {name: 'butter'}), pick('brown sugar', 150), pick('sugar', 100), pick('whole egg', 100), pick('raising agent (500)', 5),
