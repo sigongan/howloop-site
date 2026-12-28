@@ -40,6 +40,9 @@ const word = w => new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, 'iu');
 
 // Words on a pack that usually mean an allergen is there. They make the page ask; the person decides.
 // The list can never be complete, so an ingredient that isn't on our own list also has to be answered for (see settle).
+// Fruit that is often sold with sulphites added. Real packs of dried apple, apricot, pineapple and papaya, glacé cherries, mixed peel
+// and desiccated coconut list 220 or 223. Dates, raisins and prunes usually don't, so they only get the general question.
+const FRUIT = '(?:apples?|apricots?|bananas?|figs?|fruits?|ginger|lemons?|mango(?:es)?|nectarines?|oranges?|papayas?|paw ?paws?|peach(?:es)?|pears?|peel|pineapples?|cherr(?:y|ies)|citrus|limes?)';
 const HINTS = {
   wheat: 'wheat|flours?|semolina|sooji|suji|spelt|durum|farro|emmer|einkorn|freekeh|bulgh?ur|burghul|seitan|couscous|breadcrumbs?|panko|kamut|triticale|atta|maida|gluten|pasta|spaghetti|noodles?|breads?|biscuits?|cookies?|crackers?|cakes?|wafers?|pastry|filo|phyllo|soy sauce|shoyu|weizen|bl[ée]|farina|trigo|밀|밀가루|小麦|面粉',
   rye: 'rye|roggen|seigle', barley: 'barley|malt(?:ed)?|vegemite|marmite|beer|ale|stout|보리|大麦', oats: 'oats?|oatmeal|muesli|granola|귀리|燕麦',
@@ -54,7 +57,7 @@ const HINTS = {
   crustacean: 'prawns?|shrimps?|crabs?|lobsters?|crayfish|scampi|krill|yabb(?:y|ies)|crustaceans?|shellfish|seafood|belacan|새우|게|虾|蟹',
   mollusc: 'oysters?|mussels?|squid|calamari|octopus|cuttlefish|scallops?|clams?|abalone|snails?|escargots?|mollus[ck]s?|shellfish|seafood|굴|오징어|조개|蚝',
   lupin: 'lupins?|lupines?|lupini?',
-  sulphites: 'sul(?:ph|f)ites?|bisul(?:ph|f)ites?|metabisul(?:ph|f)ites?|sul(?:ph|f)ur dioxide|e?22[0-5]|e?228|dried (?:apricots?|fruits?|mango(?:es)?|pears?|peach(?:es)?)|wine',
+  sulphites: 'sul(?:ph|f)ites?|bisul(?:ph|f)ites?|metabisul(?:ph|f)ites?|sul(?:ph|f)ur dioxide|e?22[0-8]|wine|cordials?|sausages?|sausage ?meat|maraschino|golden (?:sultanas?|raisins?)|mixed (?:peel|fruits?)|(?:candied|crystalli[sz]ed|glac[eé]|dried|dehydrated) (?:\\p{L}+ )?' + FRUIT + '|' + FRUIT + ',? \\x28?(?:candied|crystalli[sz]ed|glac[eé]|dried|dehydrated)|(?:desiccated|dessicated|shredded|flaked|dried) coconut|coconut,? \\x28?(?:desiccated|dessicated|shredded|flaked|flakes|chips)',
 };
 const NOT_HINT = {
   wheat: /glutenfree (?:(?:plain|self raising|all purpose|bread) )?(?!wheat)\p{L}+|(?:rice|corn|maize|almond|hazelnut|coconut|buckwheat|chickpea|besan|tapioca|potato|soy|lupin|oat|rye|barley|quinoa|millet|sorghum|teff|cassava|banana|arrowroot) (?:flours?|noodles?|crackers?)|cornflour/giu,
@@ -284,7 +287,7 @@ export const stepOf = m => /finished batch|one serving|size of one|net weight|ne
 export function asksHtml(i, p, typing = false) {
   const {swap, ask, nuts, any} = settle(i), n = esc((i.name || '').trim()), out = [];
   if (swap && !typing) out.push(`<p>Its numbers and allergens are still those of <b>${esc(i.from)}</b>.</p><button type="button" data-do="kept">Keep them</button><button type="button" data-do="wipe">Clear them</button>`);
-  for (const id of ask) out.push(`<p>Is there <b>${byId.get(id).list}</b> in it?</p><button type="button" data-yes="${id}">Yes</button><button type="button" data-no="${id}">No</button>`);
+  for (const id of ask) out.push(`<p>${id === 'sulphites' ? 'Does its pack list <b>sulphites</b>, or a number from 220 to 228?' : `Is there <b>${byId.get(id).list}</b> in it?`}</p><button type="button" data-yes="${id}">Yes</button><button type="button" data-no="${id}">No</button>`);
   if (nuts) out.push(`<p>Which nuts are in it?</p><button type="button" data-do="tick">Tick them</button><button type="button" data-do="none">None of these</button>`);
   if (any && !typing) out.push(`<p>Check its pack. Does it contain any of the 23 allergens on our list?</p><button type="button" data-do="tick">Tick them</button><button type="button" data-do="none">None of these</button>`);
   if (p && needsCopy(i, p)) out.push(`<p>Copy the ingredients from its pack.</p><button type="button" data-do="copy">Type them in</button><button type="button" data-do="single">It has only one</button>`);

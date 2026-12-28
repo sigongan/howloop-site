@@ -307,7 +307,7 @@ const EXAMPLES = {
   sesame: 'Tahini, dukkah', almond: 'Almond meal, marzipan', brazil: 'Nut mixes', cashew: 'Vegan cream and cheese', hazelnut: 'Chocolate spread, praline',
   macadamia: 'Biscuits, brittle', pecan: 'Pies, brittle', pinenut: 'Pesto', pistachio: 'Baklava, nougat', walnut: 'Brownies, carrot cake',
   fish: 'Fish sauce, Worcestershire sauce', crustacean: 'Prawns, shrimp paste', mollusc: 'Oyster sauce, squid', lupin: 'Lupin flour',
-  sulphites: 'Dried apricots, wine, some coconut',
+  sulphites: 'Dried apricots, glacé cherries, wine, some coconut',
 };
 export function allergenPage() {
   const body = `<div class="wrap article-wrap">

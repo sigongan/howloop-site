@@ -114,7 +114,7 @@ test('likely allergens are pointed out, and look-alikes are not', () => {
 test('starter foods have the allergens their names point to, and sane numbers', () => {
   assert.ok(foods.length > 50);
   for (const f of foods) {
-    assert.deepEqual(suspects(f), [], f.name);
+    assert.deepEqual(suspects(f), f.name === 'desiccated coconut' ? ['sulphites'] : [], f.name); // some coconut has 220 or 223 added
     assert.match(f.key, /^F\d{6}$/);
     assert.ok(f.per.length === 7 && f.per.every(n => Number.isFinite(n) && n >= 0), f.name);
     assert.ok(f.per[3] <= f.per[2] && f.per[5] <= f.per[4] && f.per[1] + f.per[2] + f.per[4] <= 103, f.name);
@@ -308,4 +308,18 @@ test('the wrong kind of measure is pointed out, and each message leads to step 2
   assert.match(check('Chilli sauce', 'g'), /By volume/); assert.match(check('Raw honey', 'mL'), /net weight/); assert.match(check('Mango sorbet', 'g'), /ices/);
   for (const fine of ['Dark chocolate chip cookies', 'Golden syrup', 'Raw honey', 'Olive oil crackers', 'Sour cream']) assert.equal(check(fine, 'g'), '', fine);
   for (const m of [...problems(liquid({density: '', pack: '', serve: '', side: ''})).stop]) assert.equal(stepOf(m), 2, m);
+});
+
+test('fruit and other foods that often have added sulphites get a question that names them', () => {
+  const asks = ['dried apricots', 'Dried apple', 'dried apple rings', 'dried diced apricots', 'dried pineapple', 'dried figs', 'dried pawpaw', 'dried papaya', 'mixed dried fruit', 'apricots, dried', 'apple (dried)', 'glacé cherries', 'glace cherry', 'Glacé red cherries', 'cherries, glacé', 'GLACÉ GINGER', 'glace\u0301 fruit', 'mixed peel', 'candied peel', 'candied orange peel', 'crystallised ginger', 'crystallized ginger', 'maraschino cherries', 'golden sultanas', 'desiccated coconut', 'shredded coconut', 'coconut flakes', 'red wine', 'raspberry cordial', 'pork sausages', 'preservative (227)'];
+  for (const n of asks) {
+    assert.deepEqual(suspects({name: n}).filter(id => id === 'sulphites'), ['sulphites'], n);
+    assert.match(asksHtml(ing(n, 100), null), /Does its pack list <b>sulphites<\/b>, or a number from 220 to 228\?/, n);
+    assert.equal(problems({...ready, ingredients: [ing(n, 100)]}).stop.length > 0, true, n);
+  }
+  for (const n of ['fresh figs', 'apple', 'apple juice', 'cherries', 'ground ginger', 'orange zest', 'pineapple', 'glacé icing', 'candied pecans', 'coconut milk', 'coconut oil', 'coconut sugar', 'dried yeast', 'dried basil', 'sultanas', 'raisins', 'dried dates', 'prunes', 'mixed berries', 'dried oregano and apple']) assert.ok(!suspects({name: n}).includes('sulphites'), n);
+  // Yes puts it in both places on the label.
+  const p = {...ready, product: 'Fruit cake', ingredients: [ing('glacé cherries', 100, ['sulphites'])]};
+  assert.deepEqual(problems(p).stop, []);
+  assert.match(labelHtml(p), /<b>Contains sulphites\.<\/b>/); assert.match(text(labelHtml(p)), /glacé cherries \(sulphites\)/);
 });
