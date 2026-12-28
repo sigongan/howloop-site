@@ -151,7 +151,7 @@ export function homePage() {
         <label for="density" hidden>Weight of 100 mL (g)<input id="density" ${number}><span class="hint">Measure out 100 mL and weigh it, without the jug.</span></label>
         <label for="pack"><span>Net weight of one pack (g)</span><input id="pack" value="${esc(sample.pack)}" ${number}><span class="hint">What is inside, without the packaging. It must also be on the front of the pack.</span></label>
         <label for="serve"><span>One serving (g)</span><input id="serve" value="${esc(sample.serve)}" ${number}></label>
-        <label for="side">Longest side of the pack<select id="side"><option value="">Choose</option>${SIDES.map(([v, , t]) => `<option value="${v}"${String(v) === sample.side ? ' selected' : ''}>${t}</option>`).join('')}</select><span class="hint">Bigger packs need a bigger net weight.</span></label>
+        <label for="side">Longest side of the pack<select id="side"><option value="">Choose</option>${SIDES.map(([v, , t]) => `<option value="${v}"${String(v) === sample.side ? ' selected' : ''}>${t}</option>`).join('')}</select><span class="hint">This sets how big the net weight or volume is printed.</span></label>
       </div>`)}
     ${step(3, `${name(3)}
       <div class="fields">
