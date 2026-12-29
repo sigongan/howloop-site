@@ -21,7 +21,7 @@ const SOURCES = {
   nmi: src('https://industry.gov.au/publications/guide-sale-pre-packaged-goods', 'National Measurement Institute: guide to the sale of pre-packaged goods'),
   tradeRegs: src('https://www.legislation.gov.au/F2009L03479/2024-03-20/2024-03-20/text/original/pdf', 'National Trade Measurement Regulations 2009, 4.10 to 4.14 and Schedule 5 (PDF)'),
   nip: src('https://www.foodstandards.gov.au/sites/default/files/2026-07/How%20to%20create%20a%20NIP.pdf', 'FSANZ: how to create a nutrition information panel (PDF)'),
-  std128: src('https://www.legislation.gov.au/F2015L00395/2021-06-03/2021-06-03/text/original/pdf', 'Food Standards Code, Standard 1.2.8: nutrition information requirements (PDF)'),
+  std128: src('https://www.legislation.gov.au/F2015L00395/2026-04-30/2026-04-30/text/original/epub/OEBPS/document_1/document_1.html', 'Food Standards Code, Standard 1.2.8: nutrition information requirements'),
   origin: src('https://www.accc.gov.au/business/advertising-and-promotions/country-of-origin-food-labelling', 'ACCC: country of origin food labelling'),
   nswMarkets: src('https://foodauthority.nsw.gov.au/retail/markets-and-temporary-events', 'NSW Food Authority: markets and temporary events'),
   qldHome: src('https://www.qld.gov.au/health/staying-healthy/food-pantry/starting-a-food-business/specific-requirements/home-based-food-business', 'Queensland Government: home-based food business'),
@@ -246,7 +246,7 @@ ${crumbs('How we check the label maker')}
 <div class="table-wrap"><table><thead><tr><th>Date</th><th>What was wrong</th><th>What to do</th></tr></thead><tbody>
 <tr><td>28 December 2026</td><td>When someone typed an ingredient instead of picking it from the list, the tool warned about a possible allergen but still let them print. Now it won’t print until each question has an answer.</td><td>If you printed a label before 9:30 am on 28 December 2026, Brisbane time, check its “Contains” line against your recipe.</td></tr>
 <tr><td>28 December 2026</td><td>When someone picked an ingredient from the list and then typed a different name over it, the numbers and allergens of the first one stayed, with no warning. Now the tool asks whether to keep or clear them.</td><td>If you renamed an ingredient before 10 am on 28 December 2026, Brisbane time, check its numbers and allergens.</td></tr>
-<tr><td>28 December 2026</td><td>The tool could only make labels in grams, with a panel per 100 g. A liquid needs its volume and a panel per 100 mL. The net weight was also printed slightly too small. Now you can choose volume, and the size follows the size of your pack.</td><td>If you have labels for a drink, a sauce that pours, or an oil, make them again and choose “By volume”. For other foods, print new labels when you can.</td></tr>
+<tr><td>29 December 2026</td><td>The tool could only make labels in grams, with a panel per 100 g. A liquid needs its volume and a panel per 100 mL. The net weight was also printed slightly too small. Now you can choose volume, and the size follows the size of your pack.</td><td>If you have labels for a drink, a sauce that pours, or an oil, make them again and choose “By volume”. For other foods, print new labels when you can.</td></tr>
 </tbody></table></div>
 <div class="prose"><h2>Found a mistake?</h2>
 <p>Email <a href="mailto:${site.email}">${site.email}</a>. Tell us what you typed and what you saw.</p></div>
