@@ -2,19 +2,29 @@
 export const site = {
   name: 'Howloop',
   url: 'https://howloop.how',
-  tagline: 'Food labels for small Australian food makers',
-  description: 'Free food label maker for home bakers, market stalls and small food makers in Australia. Turns a recipe into an ingredient list, allergen line and nutrition panel.',
+  tagline: 'The long answers behind the NerdBites videos',
+  description: 'Why a ribeye wants ten more degrees, which pan to buy first, and other kitchen questions, answered with pictures, numbers and sources. The reading side of the NerdBites channel.',
   email: 'hello@howloop.how',
   adsensePublisher: 'ca-pub-9777958537717885',
   // No ads are shown, so no ad code is loaded. Turn this on, and change the privacy, terms and editorial pages, before asking Google for a review.
   ads: false,
-  locale: 'en-AU',
   // The paid label pack stays off the site until both values are filled in.
   pack: {price: 19, checkoutUrl: '', organizationId: ''},
 };
 
 // Each topic needs real introductory text and at least three articles (checked at build time).
+// `topic: false` keeps a category off the topic pages until it has enough articles for one.
 export const categories = [
+  {
+    id: 'meat',
+    name: 'Steak and meat',
+    title: 'Steak and meat',
+    intro: [
+      'Most of what makes meat juicy or dry, tender or tough comes down to two things: how muscle proteins squeeze out water as they heat, and how the connective tissue around them behaves over time.',
+      'Here we test the rules every cook has heard — rest your steak, sear to seal in juices, brine your chicken — against what the evidence actually shows, and explain what to do instead.',
+    ],
+  },
+  {id: 'kitchen-tools', name: 'Kitchen tools', title: 'Kitchen tools', topic: false},
   {
     id: 'eggs',
     name: 'Eggs',
@@ -22,15 +32,6 @@ export const categories = [
     intro: [
       'An egg is a small, self-contained lesson in protein chemistry. The white and the yolk are made of different proteins that set at different temperatures, which is why a few degrees separate a runny yolk from a chalky one.',
       'These guides explain what happens inside an egg as it heats, why some eggs peel cleanly and others tear, where the grey-green ring comes from, and how to keep a custard silky instead of scrambled.',
-    ],
-  },
-  {
-    id: 'meat',
-    name: 'Meat',
-    title: 'Meat science',
-    intro: [
-      'Most of what makes meat juicy or dry, tender or tough comes down to two things: how muscle proteins squeeze out water as they heat, and how the connective tissue around them behaves over time.',
-      'Here we test the rules every cook has heard — rest your steak, sear to seal in juices, brine your chicken — against what the evidence actually shows, and explain what to do instead.',
     ],
   },
   {

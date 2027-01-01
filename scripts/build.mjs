@@ -5,9 +5,20 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {categories, site} from '../site/site.config.mjs';
 import {calculatorPage, CALC_PATH} from './owners.mjs';
-import {allergenPage, checkPage, examplePage, homePage, marketPage, methodPage, needPage} from './labels.mjs';
-import {icon} from './icons.mjs';
+import {LABEL_PATH, allergenPage, checkPage, examplePage, labelPage, marketPage, methodPage, needPage} from './labels.mjs';
+import {figures} from './figures.mjs';
+import {frontPage, videosPage} from './front.mjs';
+import {CHANNEL, PHOTOS, VIDEOS, cover, credit, photo, photoUrl, player, videoUrl} from './media.mjs';
 import {countWords, escapeHtml, parseFrontMatter, renderInline, renderMarkdown, smartQuotes} from './markdown.mjs';
+
+// The ::: blocks an article can use besides callouts.
+const blocks = {
+  figure: (name, caption) => {
+    if (!figures[name]) throw new Error(`Unknown figure "${name}"`);
+    return `<figure class="figure">${figures[name]()}<figcaption>${caption}</figcaption></figure>`;
+  },
+  photo: (key, caption) => `<figure class="picture">${photo(key, {sizes: '(min-width: 1024px) 680px, 100vw'})}<figcaption>${caption} <span class="credit">${credit(key)}</span></figcaption></figure>`,
+};
 
 const root = path.resolve(import.meta.dirname, '..');
 const contentDir = path.join(root, 'site/content');
@@ -28,14 +39,22 @@ export async function loadArticles() {
     if (!categories.some(c => c.id === data.category)) throw new Error(`${file}: unknown category ${data.category}`);
     const slug = file.replace(/\.md$/, '');
     const [main, sources = ''] = body.split(/\n## Sources\s*\n/);
-    const rendered = renderMarkdown(main);
-    const words = countWords(rendered.html);
+    const rendered = renderMarkdown(main, blocks);
+    const words = countWords(rendered.html.replace(/<svg[\s\S]*?<\/svg>/g, ''));
+    const video = data.video && VIDEOS.find(v => v.id === data.video);
+    if (data.video && !video) throw new Error(`${file}: unknown video ${data.video}`);
+    if (video && video.title !== smartQuotes(data.title)) throw new Error(`${file}: the page and its video need the same title`);
+    const photoKey = data.photo || slug;
+    if (!PHOTOS[photoKey]) throw new Error(`${file}: no photo`);
     articles.push({
       ...data,
       title: smartQuotes(data.title),
       description: smartQuotes(data.description),
       slug,
       path: `/${slug}/`,
+      photo: photoKey,
+      video,
+      related: (data.related || '').split(',').map(x => x.trim()).filter(Boolean),
       updated: data.updated || data.published,
       summary: Array.isArray(data.summary) ? data.summary : [],
       html: rendered.html,
@@ -65,16 +84,19 @@ async function loadPages() {
 const absolute = p => site.url + p;
 const formatDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-AU', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
 
-const NAV = [['/', 'Label maker'], ['/do-i-need-a-label/', 'Do I need a label?'], ['/allergen-names/', 'Allergen names'], ['/nutrition-panel-method/', 'Nutrition panel']];
+const TOOLS_GUIDE = '/how-to-choose-kitchen-tools/';
+const NAV = [['/videos/', 'Videos'], ['/topics/meat/', 'Steak and meat'], [TOOLS_GUIDE, 'Kitchen tools'], ['/articles/', 'All guides'], ['/about/', 'About']];
 const FOOT = [
-  ['Label maker', [['/food-label-example/', 'Food label example'], ['/market-stall-food-labels/', 'Food labels for market stalls'], ['/do-i-need-a-label/', 'Do I need a label?'], ['/allergen-names/', 'Allergen names'], ['/nutrition-panel-method/', 'Nutrition panel']]],
-  ['Also here', [[CALC_PATH, 'Break-even calculator'], ['/articles/', 'Kitchen guides']]],
-  ['About', [['/about/', 'About'], ['/how-we-check/', 'How we check it'], ['/contact/', 'Contact'], ['/editorial-policy/', 'Editorial policy'], ['/privacy/', 'Privacy policy'], ['/terms/', 'Terms of use'], ['/feed.xml', 'RSS']]],
+  ['Read', [['/videos/', 'From the videos'], [TOOLS_GUIDE, 'Kitchen tools'], ...categories.filter(c => c.topic !== false).map(c => [`/topics/${c.id}/`, c.name]), ['/articles/', 'All guides']]],
+  ['Free tools', [[LABEL_PATH, 'Food label maker'], ['/food-label-example/', 'Food label example'], ['/market-stall-food-labels/', 'Labels for market stalls'], ['/do-i-need-a-label/', 'Do I need a label?'], ['/allergen-names/', 'Allergen names'], ['/nutrition-panel-method/', 'Nutrition panel'], [CALC_PATH, 'Break-even calculator']]],
+  ['About', [['/about/', 'About Howloop'], ['/editorial-policy/', 'How we write and check'], ['/how-we-check/', 'How we check the label maker'], ['/contact/', 'Contact'], ['/privacy/', 'Privacy policy'], ['/terms/', 'Terms of use'], ['/feed.xml', 'RSS']]],
 ];
 const MENU = `const b=document.getElementById('menu'),n=document.getElementById('nav');b.onclick=()=>{const o=n.classList.toggle('max-lg:hidden');b.setAttribute('aria-expanded',String(!o))};n.onclick=e=>{if(e.target.closest('a')){n.classList.add('max-lg:hidden');b.setAttribute('aria-expanded','false')}}`;
+// A video cover becomes the player on the first press. Without JavaScript it is a plain link to YouTube.
+const PLAYER = `document.addEventListener('click',e=>{const a=e.target.closest('a.player');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.video+'?autoplay=1&playsinline=1&rel=0';f.title=a.querySelector('.sr-only').textContent;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.className=a.className.replace('player','player on');a.replaceWith(f);f.focus()})`;
 
-function layout({title, description, pagePath, body, ogType = 'website', jsonLd = [], noindex = false, version}) {
-  const fullTitle = pagePath === '/' ? `${site.name} — ${site.tagline}` : `${title} | ${site.name}`;
+function layout({title, description, pagePath, body, ogType = 'website', ogImage = `${site.url}/assets/og-default.png`, jsonLd = [], noindex = false, head = '', version}) {
+  const fullTitle = pagePath === '/' ? `${site.name}: ${site.tagline}` : `${title} | ${site.name}`;
   const ld = jsonLd.map(item => `<script type="application/ld+json">${JSON.stringify(item).replaceAll('<', '\\u003c')}</script>`).join('\n');
   return `<!doctype html>
 <html lang="en">
@@ -92,66 +114,64 @@ ${site.ads ? `<script async src="https://pagead2.googlesyndication.com/pagead/js
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:url" content="${absolute(pagePath)}">
-<meta property="og:image" content="${site.url}/assets/og-default.png">
-<meta property="og:locale" content="en_AU">
+<meta property="og:image" content="${escapeHtml(ogImage)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#047857">
+<meta name="theme-color" content="#171412">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="${site.name}" href="/feed.xml">
-<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com">
+<link rel="preload" href="/assets/fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v=${version}">
-${ld}
+${head}${ld}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="relative mx-auto w-full max-w-7xl px-4 py-2.5 sm:px-6 lg:flex lg:items-center lg:justify-between">
-    <div class="flex items-center justify-between">
-      <a class="flex min-h-11 items-center gap-2.5" href="/" aria-label="${site.name} home"><img class="rounded-lg" src="/assets/icon.svg" alt="" width="34" height="34"><span class="text-2xl font-bold tracking-tight text-heading">howloop</span></a>
-      <button type="button" id="menu" class="group flex size-12 flex-col items-center justify-center rounded lg:hidden" aria-label="Menu" aria-expanded="false" aria-controls="nav">
-        <span aria-hidden="true" class="my-1 h-0.5 w-6 rounded-full bg-heading transition duration-200 group-aria-expanded:translate-y-2.5 group-aria-expanded:rotate-45"></span>
-        <span aria-hidden="true" class="my-1 h-0.5 w-6 rounded-full bg-heading transition duration-200 group-aria-expanded:opacity-0"></span>
-        <span aria-hidden="true" class="my-1 h-0.5 w-6 rounded-full bg-heading transition duration-200 group-aria-expanded:-translate-y-2.5 group-aria-expanded:-rotate-45"></span>
-      </button>
-    </div>
-    <div id="nav" class="max-lg:hidden items-center max-lg:pb-4 lg:flex">
-      <nav class="primary-nav" aria-label="Main"><ul class="flex flex-col text-xl font-medium lg:flex-row lg:text-[0.9375rem]">${NAV.map(([href, name]) => `<li><a class="max-lg:px-0" href="${href}"${href === pagePath ? ' aria-current="page"' : ''}>${name}</a></li>`).join('')}</ul></nav>
-      <a class="btn-primary px-5 py-2.5 text-sm shadow-none max-lg:mt-3 max-lg:w-full max-lg:py-3.5 max-lg:text-base lg:ml-4 lg:px-6" href="/#form">Start a label</a>
+  <div class="bar">
+    <a class="brand" href="/" aria-label="${site.name} home"><img src="/assets/icon.svg" alt="" width="36" height="36"><span>howloop</span></a>
+    <button type="button" id="menu" class="group menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <span aria-hidden="true" class="my-1 h-0.5 w-6 bg-white transition duration-200 group-aria-expanded:translate-y-2.5 group-aria-expanded:rotate-45"></span>
+      <span aria-hidden="true" class="my-1 h-0.5 w-6 bg-white transition duration-200 group-aria-expanded:opacity-0"></span>
+      <span aria-hidden="true" class="my-1 h-0.5 w-6 bg-white transition duration-200 group-aria-expanded:-translate-y-2.5 group-aria-expanded:-rotate-45"></span>
+    </button>
+    <div id="nav" class="max-lg:hidden">
+      <nav aria-label="Main"><ul>${NAV.map(([href, name]) => `<li><a href="${href}"${href === pagePath ? ' aria-current="page"' : ''}>${name}</a></li>`).join('')}</ul></nav>
+      <a class="channel-link" href="${CHANNEL.url}" rel="noopener">${CHANNEL.name} on YouTube</a>
     </div>
   </div>
 </header>
 <main id="main">
 ${body}
 </main>
-<footer class="site-footer relative mt-20 border-t border-line bg-tint">
-  <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
-    <div class="grid grid-cols-12 gap-4 gap-y-8 py-10 sm:gap-8 md:py-14">
-      <div class="col-span-12 lg:col-span-4">
-        <a class="mb-3 inline-flex items-center gap-2.5 text-xl font-bold tracking-tight text-heading" href="/"><img class="rounded-lg" src="/assets/icon.svg" alt="" width="30" height="30">howloop</a>
-        <p class="max-w-xs text-sm text-muted">${escapeHtml(site.tagline)}.</p>
-      </div>
-      <nav class="col-span-12 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8" aria-label="Site">
-        ${FOOT.map(([name, links]) => `<div><p class="mb-2 font-semibold text-heading">${name}</p><ul class="text-sm">${links.map(([href, text]) => `<li><a class="inline-block py-1.5 text-muted transition hover:text-primary hover:underline" href="${href}">${escapeHtml(text)}</a></li>`).join('')}</ul></div>`).join('')}
-      </nav>
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="36" height="36"><span>howloop</span></a>
+      <p>${escapeHtml(site.tagline)}.</p>
+      <p><a href="${CHANNEL.url}" rel="noopener">${CHANNEL.name} on YouTube</a></p>
     </div>
-    <p class="border-t border-line py-6 text-sm text-muted">© ${new Date().getUTCFullYear()} ${site.name}. Information on this site is general in nature and is not legal, medical, dietary or food-safety advice for your specific situation.</p>
+    ${FOOT.map(([name, links]) => `<nav aria-label="${name}"><p class="foot-name">${name}</p><ul>${links.map(([href, text]) => `<li><a href="${href}">${escapeHtml(text)}</a></li>`).join('')}</ul></nav>`).join('')}
   </div>
+  <p class="foot-note">© ${new Date().getUTCFullYear()} ${site.name}. General information, not legal, medical, dietary or food-safety advice for your situation.</p>
 </footer>
 <script>${MENU}</script>
-</body>
+${body.includes('class="player') ? `<script>${PLAYER}</script>\n` : ''}</body>
 </html>
 `;
 }
 
-function card(article) {
-  const category = categories.find(c => c.id === article.category);
-  return `<article class="card">
-  <p class="eyebrow"><a href="/topics/${category.id}/">${escapeHtml(category.name)}</a></p>
-  <h3><a href="${article.path}">${escapeHtml(article.title)}</a></h3>
-  <p>${escapeHtml(article.description)}</p>
-  <p class="meta">${article.minutes} min read</p>
+const byCategory = a => categories.find(c => c.id === a.category);
+const topicLink = c => c.topic === false ? escapeHtml(c.name) : `<a href="/topics/${c.id}/">${escapeHtml(c.name)}</a>`;
+export function card(article, {size = '', heading = 'h3'} = {}) {
+  const sizes = size === 'big' ? '(min-width: 1024px) 760px, 100vw' : '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw';
+  return `<article class="card${size ? ` card-${size}` : ''}">
+  <div class="card-pic">${photo(article.photo, {sizes, alt: ''})}${article.video ? '<span class="tag">From the video</span>' : ''}</div>
+  <${heading}><a href="${article.path}">${escapeHtml(article.title)}</a></${heading}>
+  <p class="meta">${escapeHtml(byCategory(article).name)} · ${article.minutes} min read</p>
+  <p class="text">${escapeHtml(article.description)}</p>
 </article>`;
 }
 
@@ -164,40 +184,50 @@ function breadcrumbLd(items) {
 }
 
 function articlePage(article, articles, version) {
-  const category = categories.find(c => c.id === article.category);
-  const sameCategory = articles.filter(a => a.category === article.category && a.slug !== article.slug);
-  const others = articles.filter(a => a.category !== article.category && a.slug !== article.slug);
-  const related = [...sameCategory, ...others].slice(0, 3);
-  const updated = article.updated !== article.published ? ` · Updated <time datetime="${article.updated}">${formatDate(article.updated)}</time>` : '';
+  const category = byCategory(article);
+  const picked = article.related.map(slug => {
+    const found = articles.find(a => a.slug === slug);
+    if (!found) throw new Error(`${article.slug}: related article ${slug} does not exist`);
+    return found;
+  });
+  const rest = [...articles.filter(a => a.category === article.category), ...articles].filter(a => a.slug !== article.slug && !picked.includes(a));
+  const related = [...new Set([...picked, ...rest])].slice(0, 3);
+  const updated = article.updated !== article.published ? `<br>Updated <time datetime="${article.updated}">${formatDate(article.updated)}</time>` : '';
   const summary = article.summary.length
     ? `<aside class="in-short" aria-label="In short"><p class="callout-title">In short</p><ul>${article.summary.map(s => `<li>${renderInline(s)}</li>`).join('')}</ul></aside>`
     : '';
   const toc = article.headings.length >= 4
-    ? `<nav class="toc" aria-label="On this page"><p class="callout-title">On this page</p><ol>${article.headings.map(h => `<li><a href="#${h.id}">${renderInline(h.text)}</a></li>`).join('')}</ol></nav>`
+    ? `<nav class="toc" aria-label="On this page"><p class="side-name">On this page</p><ol>${article.headings.map(h => `<li><a href="#${h.id}">${renderInline(h.text.replace(/^\d+\.\s*/, ''))}</a></li>`).join('')}</ol></nav>`
     : '';
-  const body = `<div class="wrap article-wrap">
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/topics/${category.id}/">${escapeHtml(category.name)}</a></nav>
-<article class="article">
-  <header class="article-header">
+  const video = article.video ? `<aside class="watch${article.video.long ? ' watch-long' : ''}" aria-label="The video"><p class="side-name">The video</p>${player(article.video)}<p class="small">“${escapeHtml(article.video.title)}” on <a href="${CHANNEL.url}" rel="noopener">${CHANNEL.name}</a>. Plays here from YouTube.</p></aside>` : '';
+  const body = `<article class="story">
+<header class="story-head">
+  <div class="story-pic">${photo(article.photo, {ratio: 0.72, sizes: '(min-width: 1024px) 64vw, 100vw', eager: true})}</div>
+  <div class="story-title">
+    <p class="kicker">${topicLink(category)}</p>
     <h1>${escapeHtml(article.title)}</h1>
+    <p class="byline">By <a href="/about/">${site.name}</a> <span aria-hidden="true">·</span> <time datetime="${article.published}">${formatDate(article.published)}</time></p>
     <p class="dek">${escapeHtml(article.description)}</p>
-    <p class="byline">By <a href="/about/">${site.name}</a> · <time datetime="${article.published}">${formatDate(article.published)}</time>${updated} · ${article.minutes} min read</p>
-  </header>
-  ${summary}
-  ${toc}
-  <div class="prose">
-${article.html}
   </div>
-  ${article.sourcesHtml ? `<section class="sources" aria-labelledby="sources"><h2 id="sources">Sources and further reading</h2>${article.sourcesHtml}</section>` : ''}
-  <section class="author-box" aria-label="About this guide">
-    <img src="/assets/icon.svg" alt="" width="48" height="48">
-    <div>
-      <p class="small">Howloop guides are researched with AI assistance and checked against the sources listed above. Read our <a href="/editorial-policy/">editorial policy</a>, or <a href="/contact/">tell us about a mistake</a>.</p>
+</header>
+<p class="story-credit">${credit(article.photo)}</p>
+<div class="story-grid">
+  <div class="side side-left">
+    <div class="about-guide"><p class="side-name">About this guide</p><p>${article.minutes} minute read${updated}</p><p>Researched with AI tools and checked against <a href="#sources">the sources below</a>. <a href="/editorial-policy/">How we write and check</a>.</p></div>
+    ${toc}
+  </div>
+  <div class="story-main">
+    ${video}
+    ${summary}
+    <div class="prose">
+${article.html}
     </div>
-  </section>
+    ${article.sourcesHtml ? `<section class="sources" aria-labelledby="sources"><h2 id="sources">Sources and further reading</h2>${article.sourcesHtml}</section>` : ''}
+    <section class="author-box" aria-label="Corrections"><p>Found a mistake? <a href="/contact/">Tell us</a> and we’ll fix it and change the date above.</p></section>
+  </div>
+</div>
 </article>
-<section class="related" aria-labelledby="related"><h2 id="related">Keep reading</h2><div class="grid-cards">${related.map(card).join('\n')}</div></section>
-</div>`;
+<section class="wrap related" aria-labelledby="related"><h2 id="related">Read next</h2><div class="grid-cards">${related.map(a => card(a)).join('\n')}</div></section>`;
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -209,37 +239,38 @@ ${article.html}
       wordCount: article.words,
       articleSection: category.name,
       mainEntityOfPage: absolute(article.path),
-      image: `${site.url}/assets/og-default.png`,
+      image: photoUrl(article.photo, 1200, 675),
       author: {'@type': 'Organization', name: site.name, url: site.url},
       publisher: {'@type': 'Organization', name: site.name, url: site.url, logo: {'@type': 'ImageObject', url: `${site.url}/assets/logo-512.png`}},
     },
-    breadcrumbLd([{name: 'Home', path: '/'}, {name: category.name, path: `/topics/${category.id}/`}, {name: article.title, path: article.path}]),
+    breadcrumbLd([{name: 'Home', path: '/'}, category.topic === false ? {name: 'All guides', path: '/articles/'} : {name: category.name, path: `/topics/${category.id}/`}, {name: article.title, path: article.path}]),
   ];
-  return layout({title: article.title, description: article.description, pagePath: article.path, body, ogType: 'article', jsonLd, version});
+  return layout({title: article.title, description: article.description, pagePath: article.path, body, ogType: 'article', ogImage: photoUrl(article.photo, 1200, 630), jsonLd, version});
 }
 
 function categoryPage(category, articles, version) {
-  const list = articles.filter(a => a.category === category.id);
+  const [first, ...list] = articles.filter(a => a.category === category.id);
   const body = `<div class="wrap">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>${escapeHtml(category.name)}</span></nav>
 <header class="page-header">
   <h1>${escapeHtml(category.title)}</h1>
   ${category.intro.map(p => `<p class="lede">${escapeHtml(p)}</p>`).join('\n')}
 </header>
-<div class="grid-cards">${list.map(card).join('\n')}</div>
+<div class="lead-grid">${card(first, {size: 'big', heading: 'h2'})}<div class="stack">${list.slice(0, 2).map(a => card(a, {heading: 'h2'})).join('\n')}</div></div>
+${list.length > 2 ? `<div class="grid-cards">${list.slice(2).map(a => card(a, {heading: 'h2'})).join('\n')}</div>` : ''}
 </div>`;
-  const description = `${category.intro[0]} ${list.length} plain-English guides.`;
-  return layout({title: category.title, description: description.slice(0, 300), pagePath: `/topics/${category.id}/`, body, version,
+  return layout({title: category.title, description: `${category.intro[0]} ${list.length + 1} plain-English guides.`.slice(0, 300), pagePath: `/topics/${category.id}/`, body, version,
     jsonLd: [breadcrumbLd([{name: 'Home', path: '/'}, {name: category.name, path: `/topics/${category.id}/`}])]});
 }
 
 function allArticlesPage(articles, version) {
+  const groups = categories.map(c => [c, articles.filter(a => a.category === c.id)]).filter(([, list]) => list.length);
   const body = `<div class="wrap">
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>All articles</span></nav>
-<header class="page-header"><h1>All articles</h1><p class="lede">Every Howloop guide, grouped by topic. Each one explains what is happening, what it means for your cooking, and where the evidence comes from.</p></header>
-${categories.map(c => `<section class="topic-section" aria-labelledby="all-${c.id}"><div class="section-head"><h2 id="all-${c.id}">${escapeHtml(c.title)}</h2><a href="/topics/${c.id}/">Topic page →</a></div><ul class="link-list">${articles.filter(a => a.category === c.id).map(a => `<li><a href="${a.path}">${escapeHtml(a.title)}</a><span>${escapeHtml(a.description)}</span></li>`).join('')}</ul></section>`).join('\n')}
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>All guides</span></nav>
+<header class="page-header"><h1>All guides</h1><p class="lede">Every guide on Howloop, by topic. Each one says what happens in the pan, what it means for your dinner and where the evidence comes from.</p></header>
+${groups.map(([c, list]) => `<section class="topic-section" aria-labelledby="all-${c.id}"><div class="section-head"><h2 id="all-${c.id}">${escapeHtml(c.title)}</h2>${c.topic === false ? '' : `<a href="/topics/${c.id}/">See ${escapeHtml(c.name.toLowerCase())}</a>`}</div><ul class="link-list">${list.map(a => `<li><a href="${a.path}">${photo(a.photo, {ratio: 1, sizes: '96px', alt: ''})}<span>${escapeHtml(a.title)}</span></a></li>`).join('')}</ul></section>`).join('\n')}
 </div>`;
-  return layout({title: 'All articles', description: `All ${articles.length} Howloop food-science guides — eggs, meat, fruit and vegetables, heat and browning, sauces and seasoning.`, pagePath: '/articles/', body, version});
+  return layout({title: 'All guides', description: `All ${articles.length} Howloop guides: steak and meat, kitchen tools, eggs, fruit and vegetables, heat and browning, sauces and seasoning.`, pagePath: '/articles/', body, version});
 }
 
 function staticPage(page, version) {
@@ -261,14 +292,14 @@ ${page.html}
 }
 
 function notFoundPage(articles, version) {
-  const body = `<div class="wrap article-wrap"><article class="article"><header class="article-header"><h1>Page not found</h1><p class="dek">That address doesn’t exist on Howloop — it may belong to an older version of this site.</p></header>
-<div class="prose"><p>Try one of these instead:</p><ul><li><a href="/">Food label maker</a></li>${articles.slice(0, 6).map(a => `<li><a href="${a.path}">${escapeHtml(a.title)}</a></li>`).join('')}</ul><p>Or browse <a href="/articles/">all articles</a>.</p></div></article></div>`;
-  return layout({title: 'Page not found', description: 'This page could not be found on Howloop. Make a food label or browse our kitchen guides instead.', pagePath: '/404.html', body, noindex: true, version});
+  const body = `<div class="wrap article-wrap"><article class="article"><header class="article-header"><h1>Page not found</h1><p class="dek">That address doesn’t exist on Howloop. It may belong to an older version of this site.</p></header>
+<div class="prose"><p>Try one of these instead:</p><ul><li><a href="/videos/">From the videos</a></li><li><a href="${LABEL_PATH}">Food label maker</a></li>${articles.slice(0, 6).map(a => `<li><a href="${a.path}">${escapeHtml(a.title)}</a></li>`).join('')}</ul><p>Or browse <a href="/articles/">all articles</a>.</p></div></article></div>`;
+  return layout({title: 'Page not found', description: 'This page could not be found on Howloop. Browse our kitchen guides instead.', pagePath: '/404.html', body, noindex: true, version});
 }
 
 function rss(articles) {
   const items = [...articles].sort((a, b) => b.published.localeCompare(a.published)).map(a => `<item><title>${escapeHtml(a.title)}</title><link>${absolute(a.path)}</link><guid>${absolute(a.path)}</guid><pubDate>${new Date(a.published + 'T00:00:00Z').toUTCString()}</pubDate><description>${escapeHtml(a.description)}</description></item>`).join('');
-  return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${site.name}</title><link>${site.url}/</link><description>${escapeHtml(site.description)}</description><language>en-au</language>${items}</channel></rss>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${site.name}</title><link>${site.url}/</link><description>${escapeHtml(site.description)}</description><language>en</language>${items}</channel></rss>\n`;
 }
 
 // ---------- build ----------
@@ -282,7 +313,8 @@ async function writePage(pagePath, html) {
 export async function build() {
   const articles = await loadArticles();
   const pages = await loadPages();
-  for (const category of categories) {
+  const topics = categories.filter(c => c.topic !== false);
+  for (const category of topics) {
     const count = articles.filter(a => a.category === category.id).length;
     if (count < 3) throw new Error(`Topic ${category.id} has only ${count} articles; every topic page needs at least three.`);
   }
@@ -299,10 +331,11 @@ export async function build() {
     .replace(/(["'])(\/assets\/[\w-]+\.(?:js|json|svg))\1/g, `$1$2?v=${version}$1`)
     .replace(/from '(\.\/[\w-]+\.js)'/g, `from '$1?v=${version}'`);
 
-  const tools = [homePage(), examplePage(), marketPage(), needPage(), allergenPage(), methodPage(), checkPage(), calculatorPage()];
+  const fronts = [frontPage(articles, card), videosPage(articles)];
+  const tools = [...fronts, labelPage(), examplePage(), marketPage(), needPage(), allergenPage(), methodPage(), checkPage(), calculatorPage()];
   for (const page of tools) await writePage(page.pagePath, layout({...page, version}));
   await writePage('/articles/', allArticlesPage(articles, version));
-  for (const category of categories) await writePage(`/topics/${category.id}/`, categoryPage(category, articles, version));
+  for (const category of topics) await writePage(`/topics/${category.id}/`, categoryPage(category, articles, version));
   for (const article of articles) await writePage(article.path, articlePage(article, articles, version));
   for (const page of pages) await writePage(page.path, staticPage(page, version));
   await writePage('/404.html', notFoundPage(articles, version));
@@ -311,7 +344,7 @@ export async function build() {
   const urls = [
     ...tools.map(p => ({loc: p.pagePath, lastmod: today})),
     {loc: '/articles/', lastmod: today},
-    ...categories.map(c => ({loc: `/topics/${c.id}/`, lastmod: today})),
+    ...topics.map(c => ({loc: `/topics/${c.id}/`, lastmod: today})),
     ...articles.map(a => ({loc: a.path, lastmod: a.updated})),
     ...pages.map(p => ({loc: p.path, lastmod: p.updated || today})),
   ];
@@ -329,7 +362,7 @@ export async function build() {
   }
 
   const totalWords = articles.reduce((sum, a) => sum + a.words, 0);
-  console.log(`Built ${articles.length} articles (${totalWords.toLocaleString('en-AU')} words), ${categories.length} topic pages and ${pages.length} site pages into dist/.`);
+  console.log(`Built ${articles.length} articles (${totalWords.toLocaleString('en-AU')} words), ${topics.length} topic pages and ${pages.length} site pages into dist/.`);
   return {articles, pages};
 }
 

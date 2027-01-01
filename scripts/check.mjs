@@ -31,10 +31,10 @@ const problems = [];
 const pub = site.adsensePublisher;
 
 // Required pages for trust and policy.
-for (const page of ['/', '/about/', '/contact/', '/privacy/', '/terms/', '/editorial-policy/', '/how-we-check/', '/articles/']) {
+for (const page of ['/', '/about/', '/contact/', '/privacy/', '/terms/', '/editorial-policy/', '/how-we-check/', '/articles/', '/videos/', '/label-maker/', '/owners/break-even/']) {
   if (!(await exists(resolveLink(page)))) problems.push(`Missing required page ${page}`);
 }
-for (const c of categories) {
+for (const c of categories.filter(c => c.topic !== false)) {
   if (!(await exists(resolveLink(`/topics/${c.id}/`)))) problems.push(`Missing topic page ${c.id}`);
 }
 
@@ -81,7 +81,7 @@ for (const file of htmlFiles) {
   if (html.includes('"@type":"Article"')) {
     articleCount++;
     const prose = html.match(/<div class="prose">([\s\S]*?)<\/div>\s*(?:<section class="sources"|<section class="author-box")/);
-    const words = prose ? countWords(prose[1]) : 0;
+    const words = prose ? countWords(prose[1].replace(/<svg[\s\S]*?<\/svg>/g, '')) : 0;
     totalWords += words;
     if (words < MIN_ARTICLE_WORDS) problems.push(`${rel}: only ${words} words of body text (minimum ${MIN_ARTICLE_WORDS})`);
     if (!html.includes('class="sources"')) problems.push(`${rel}: article has no sources section`);

@@ -1,6 +1,7 @@
 // A small, dependency-free Markdown renderer for Howloop articles.
 // Supports: front matter, ## / ### headings, paragraphs, - and 1. lists,
 // > blockquotes, pipe tables, :::callout blocks, **bold**, *italic*, `code`, [links](url).
+// `blocks` adds page-specific ::: blocks (figure, photo, photos, quote, video): name -> (argument, inner html, inner text) => html.
 
 export function escapeHtml(text) {
   return String(text)
@@ -90,7 +91,7 @@ function splitRow(line) {
   return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(cell => cell.trim());
 }
 
-export function renderMarkdown(markdown) {
+export function renderMarkdown(markdown, blocks = {}) {
   const lines = markdown.replace(/\r\n/g, '\n').split('\n');
   const html = [];
   const headings = [];
@@ -122,6 +123,10 @@ export function renderMarkdown(markdown) {
       i++;
       while (i < lines.length && !/^:::\s*$/.test(lines[i])) inner.push(lines[i++]);
       i++;
+      if (blocks[kind]) {
+        html.push(blocks[kind](title.trim(), renderInline(inner.join(' ').trim()), inner));
+        continue;
+      }
       const titleHtml = title ? `<p class="callout-title">${renderInline(title)}</p>` : '';
       html.push(`<aside class="callout callout-${kind}">${titleHtml}${renderMarkdown(inner.join('\n')).html}</aside>`);
       continue;

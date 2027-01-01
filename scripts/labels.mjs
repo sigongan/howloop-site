@@ -1,4 +1,4 @@
-// The food label maker (home page) and its three supporting pages.
+// The food label maker and its supporting pages.
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {ALLERGENS, SAMPLE, SIDES, esc, labelHtml, per100, rowHtml, show, total} from '../site/static/assets/label.js';
@@ -7,6 +7,7 @@ import {site} from '../site/site.config.mjs';
 
 const data = JSON.parse(readFileSync(path.resolve(import.meta.dirname, '../site/static/assets/ingredients.json'), 'utf8'));
 export const sample = SAMPLE(data.foods);
+export const LABEL_PATH = '/label-maker/';
 export const packLive = Boolean(site.pack.checkoutUrl && site.pack.organizationId);
 const packShown = packLive || process.env.PREVIEW_PACK === '1';
 const crumbs = name => `<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>${name}</span></nav>`;
@@ -44,7 +45,7 @@ const packSection = () => packShown ? `<section class="pack" id="label-pack" ari
       <li>Download a backup and move it to another computer.</li>
     </ul>
     <p>One payment, no subscription. Your products are saved in your own browser, not on our server. The pack doesn’t approve your label or replace advice from your council.</p>
-    <p class="small">Your key appears as soon as you pay. Open howloop.how, paste it under “Already have a key?” and the tools switch on in that browser.</p>
+    <p class="small">Your key appears as soon as you pay. Open the label maker, paste it under “Already have a key?” and the tools switch on in that browser.</p>
     <p class="small">If the pack doesn’t do what this page says, email <a href="mailto:${site.email}">${site.email}</a> within 30 days and we’ll refund you in full. This is on top of your rights under Australian Consumer Law.</p>
   </div>
   <div class="pack-buy">
@@ -108,7 +109,7 @@ function heroLabel() {
   }, labelHtml(sample));
 }
 
-export function homePage() {
+export function labelPage() {
   const number = 'type="number" min="0" step="any" inputmode="decimal"';
   const STEPS = ['Your recipe', 'Finished food', 'Rest of the label', 'Before you print'];
   const step = (n, inner) => `<section class="step" id="step-${n}" aria-labelledby="step-${n}-name"${n > 1 ? ' hidden' : ''}>
@@ -188,12 +189,12 @@ ${packShown ? `<div class="wrap">${packSection()}</div>` : ''}
   <div class="headline"><h2 class="text-3xl font-bold leading-tighter tracking-tighter md:text-4xl" id="has">What goes on the label</h2>
   <p class="mt-4 text-xl text-muted text-pretty">Packaged food sold in a shop, at a market or online in Australia generally needs all of these:</p></div>
   <ul class="mx-auto grid max-w-5xl gap-x-12 gap-y-7 sm:grid-cols-2">
-    ${NEEDS.map(([i, t]) => `<li class="flex items-start gap-4"><span class="grid size-11 flex-none place-items-center rounded-full bg-emerald-50 text-primary ring-1 ring-emerald-200">${icon(i, 'size-5')}</span><span class="pt-2 text-lg leading-snug">${t}</span></li>`).join('\n    ')}
+    ${NEEDS.map(([i, t]) => `<li class="flex items-start gap-4"><span class="grid size-11 flex-none place-items-center rounded-full bg-tint text-primary ring-1 ring-line">${icon(i, 'size-5')}</span><span class="pt-2 text-lg leading-snug">${t}</span></li>`).join('\n    ')}
   </ul>
 </section>
 <section class="border-y border-line bg-tint"><div class="wrap py-14 md:py-20">
   <div class="grid gap-4 md:grid-cols-6 md:gap-6">
-    ${GUIDES.map(([i, href, name, text], k) => `<div class="card ${k < 2 ? 'md:col-span-3' : 'md:col-span-2'}"><span class="mb-5 text-primary">${icon(i, 'size-10')}</span><h3><a href="${href}">${name}</a></h3><p>${text}</p><span class="mt-auto pt-4 text-primary">${icon('arrow-right', 'size-5')}</span></div>`).join('\n    ')}
+    ${GUIDES.map(([i, href, name, text], k) => `<div class="box ${k < 2 ? 'md:col-span-3' : 'md:col-span-2'}"><span class="mb-5 text-primary">${icon(i, 'size-10')}</span><h3><a href="${href}">${name}</a></h3><p>${text}</p><span class="mt-auto pt-4 text-primary">${icon('arrow-right', 'size-5')}</span></div>`).join('\n    ')}
   </div>
   <div class="mt-12 grid gap-4 md:grid-cols-2 md:gap-6">
     <div class="rounded-lg border border-line bg-white p-6 md:p-8"><h2 class="text-xl font-bold">Who makes this</h2>
@@ -202,16 +203,16 @@ ${packShown ? `<div class="wrap">${packSection()}</div>` : ''}
     <p class="mt-2 text-muted">It doesn’t draw the kangaroo country of origin label, which most foods other than biscuits, snacks and confectionery need. The government has a <a class="font-medium text-primary underline" href="https://business.gov.au/foodlabels">free tool for that</a>. It can’t make ice cream labels, because ices are sold by volume but aren’t liquid. It doesn’t work out shelf life, check health claims or replace a lab test. It covers Australia only.</p></div>
   </div>
 </div></section>
-<section class="wrap pt-14 md:pt-20"><div class="rounded-2xl bg-secondary px-6 py-12 text-center md:py-16">
+<section class="wrap pt-14 md:pt-20"><div class="rounded-2xl bg-heading px-6 py-12 text-center md:py-16">
   <p class="mb-6 text-3xl font-bold leading-tighter tracking-tighter text-white text-balance md:text-4xl">Make a food label for Australia</p>
   <a class="btn border-white text-primary" href="#form">Start a label</a>
 </div></section>
 <div class="wrap"><div class="mx-auto max-w-5xl">${sources('qldBuster', 'nsw', 'geelong', 'origin')}</div></div>
 <script type="module" src="/assets/label-page.js"></script>`;
   return {
-    title: site.name, description: site.description, pagePath: '/', body,
+    title: 'Free food label maker for Australia', description: 'Free food label maker for home bakers, market stalls and small food makers in Australia. Turns a recipe into an ingredient list, allergen line and nutrition panel.', pagePath: LABEL_PATH, body,
     jsonLd: [{
-      '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Howloop food label maker', url: `${site.url}/`, description: site.description,
+      '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Howloop food label maker', url: `${site.url}${LABEL_PATH}`, description: 'Turns a recipe into an Australian food label.',
       applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: {'@type': 'Offer', price: '0', priceCurrency: 'AUD'},
       publisher: {'@type': 'Organization', name: site.name, url: site.url},
     }],
@@ -251,7 +252,7 @@ ${crumbs('How we check the label maker')}
 <div class="prose"><h2>Found a mistake?</h2>
 <p>Email <a href="mailto:${site.email}">${site.email}</a>. Tell us what you typed and what you saw.</p></div>
 ${sources('npcCalc', 'std128', 'nmi', 'tradeRegs', 'qldAllergen', 'afcd')}
-<p class="mt-8"><a class="button" href="/">Make a label</a></p>
+<p class="mt-8"><a class="button" href="${LABEL_PATH}">Make a label</a></p>
 </article></div>`;
   return {title: 'How we check the label maker', description: 'What Howloop tests in its Australian food label maker, what nobody has checked, and every correction we have made.', pagePath: '/how-we-check/', body};
 }
@@ -295,7 +296,7 @@ ${crumbs('Do I need a label?')}
 <p>A label is one part of selling food. Most sellers also need to tell the council or get a licence before the first sale, and the rules differ between states. Ask your council which one applies to you.</p>
 </div>
 ${sources('nsw', 'qldBuster', 'geelong', 'fund')}
-<p class="mt-8"><a class="button" href="/">Make a label</a></p>
+<p class="mt-8"><a class="button" href="${LABEL_PATH}">Make a label</a></p>
 </article></div>
 <script type="module" src="/assets/need-page.js"></script>`;
   return {title: 'Do I need a food label? Australian rules for small sellers', description: 'Three questions that tell home bakers, market stalls and small food makers in Australia whether they need a food label and a nutrition panel.', pagePath: '/do-i-need-a-label/', body};
@@ -335,7 +336,7 @@ ${ALLERGENS.map(a => `<tr><td><strong>${[a.list, ...(a.also || [])].join(' or ')
 <p>“May contain” is a voluntary warning about traces from shared equipment. It never replaces the “Contains” line for something that is in the recipe. The label maker leaves it out unless you type it yourself.</p>
 </div>
 ${sources('qldAllergen', 'qldBuster', 'geelong')}
-<p class="mt-8"><a class="button" href="/">Make a label</a></p>
+<p class="mt-8"><a class="button" href="${LABEL_PATH}">Make a label</a></p>
 </article></div>`;
   return {title: 'Allergen names for Australian food labels', description: 'The exact allergen words Australian food labels must use, in the ingredient list and after “Contains”, with common ingredients that hide them.', pagePath: '/allergen-names/', body};
 }
@@ -368,7 +369,7 @@ ${crumbs('How the nutrition panel is worked out')}
 <p>The government’s free <a href="https://www.foodstandards.gov.au/business/labelling/nutrition-panel-calculator">Nutrition Panel Calculator</a> has many more ingredients, and you can type its results in here. Deep-fried, fermented, brined and strained foods are hard to work out from a recipe, because fat, salt or sugar moves in or out. A lab test is safer for those.</p>
 </div>
 ${sources('std128', 'npcCalc', 'nip', 'npc', 'afcd')}
-<p class="mt-8"><a class="button" href="/">Make a label</a></p>
+<p class="mt-8"><a class="button" href="${LABEL_PATH}">Make a label</a></p>
 </article></div>`;
   return {title: 'How the nutrition panel is worked out', description: 'How to turn a recipe into an Australian nutrition information panel: the four steps, a worked example and where the ingredient numbers come from.', pagePath: '/nutrition-panel-method/', body};
 }
@@ -417,7 +418,7 @@ ${crumbs('Food label example')}
 <h2>When you don’t need all of this</h2>
 <p>Food packed in front of the customer doesn’t need a full label, and neither does food made, packed and sold at the same address. You still have to be able to tell people the allergens. A pack with a total surface under 100 cm² can leave out the nutrition panel, unless you make a claim such as “low fat”.</p>
 </div>
-<p class="mt-8"><a class="button" href="/#form">Make your own label</a></p>
+<p class="mt-8"><a class="button" href="${LABEL_PATH}#form">Make your own label</a></p>
 ${sources('qldBuster', 'nsw', 'geelong', 'origin')}
 </article></div>`;
   return {title: 'Food label example for Australia, with every part explained', description: 'A complete Australian food label for a pack of cookies, explained line by line: ingredients, allergens, nutrition panel, dates and address.', pagePath: '/food-label-example/', body};
@@ -464,7 +465,7 @@ ${crumbs('Food labels for market stalls')}
 <h2>Selling online as well?</h2>
 <p>The pack you send still needs its label. Put the ingredients and the “Contains” line on the product page too, so people see them before they order.</p>
 </div>
-<p class="mt-8"><a class="button" href="/#form">Make a label</a></p>
+<p class="mt-8"><a class="button" href="${LABEL_PATH}#form">Make a label</a></p>
 ${sources('geelong', 'nswMarkets', 'qldHome', 'vicStalls', 'origin')}
 </article></div>`;
   return {title: 'Food labels for market stalls in Australia: what you need', description: 'Whether your market food needs a label, what goes on it, and who to tell before your first stall in Queensland, NSW and Victoria.', pagePath: '/market-stall-food-labels/', body};

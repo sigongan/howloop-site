@@ -247,8 +247,8 @@ test('the small line is on a label only when asked for', () => {
 });
 
 test('nothing about the label pack is on the site while it can’t be bought', async () => {
-  const {homePage, packLive} = await import('../scripts/labels.mjs');
-  if (!packLive) assert.doesNotMatch(homePage().body, /label pack|pack-tools|Made with howloop/i);
+  const {labelPage, packLive} = await import('../scripts/labels.mjs');
+  if (!packLive) assert.doesNotMatch(labelPage().body, /label pack|pack-tools|Made with howloop/i);
 });
 
 test('a renamed ingredient cannot keep the old numbers unnoticed', () => {

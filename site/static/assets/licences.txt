@@ -79,10 +79,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Inter font, SIL Open Font License 1.1 https://rsms.me/inter/
+Source Serif 4, SIL Open Font License 1.1 https://github.com/adobe-fonts/source-serif
+Source Sans 3, SIL Open Font License 1.1 https://github.com/adobe-fonts/source-sans
 ======================================================================
 
-Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
+Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved.
+Source is a trademark of Adobe in the United States and/or other countries.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
