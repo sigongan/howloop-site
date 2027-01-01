@@ -86,6 +86,8 @@ Menu ranges from ThermoWorks’ steak chart. Study names from Drey and others (2
 
 At 140°F, a steakhouse chart says “medium” and the Kansas State study says “rare”. Kitchens differ too. So don’t lean on the word when you order. Describe the steak: **“Medium, pink all the way through, and some color on the fat edge, please.”**
 
+It gets stranger abroad. Here is [what “medium” gets you in Paris](/never-order-your-steak-medium-in-paris/).
+
 ## The number in the video that needs a footnote
 
 The video says to take the steak out at 135°F and let it rest up to 140. That works if the steak was cooked gently. It doesn’t work if it came straight from a very hot pan.

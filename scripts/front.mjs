@@ -16,7 +16,7 @@ const find = (articles, slug) => {
 export function frontPage(articles, card) {
   const get = slug => find(articles, slug);
   const lead = (big, ...small) => `<div class="lead-grid">${card(get(big), {size: 'big'})}<div class="stack">${small.map(s => card(get(s))).join('\n')}</div></div>`;
-  const shown = ['stop-ordering-your-ribeye-medium-rare', 'does-resting-steak-keep-it-juicy', 'does-searing-seal-in-juices', 'how-to-choose-kitchen-tools', 'maillard-reaction-vs-caramelisation', 'carryover-cooking'];
+  const shown = ['stop-ordering-your-ribeye-medium-rare', 'never-order-your-steak-medium-in-paris', 'does-resting-steak-keep-it-juicy', 'how-to-choose-kitchen-tools', 'maillard-reaction-vs-caramelisation', 'carryover-cooking'];
   const latest = ['what-temperature-do-eggs-cook', 'why-sauces-split', 'why-onions-make-you-cry', 'why-braised-meat-gets-tender', 'should-you-salt-pasta-water', 'what-is-msg', 'why-bread-goes-stale', 'how-brining-works'].map(get);
   const shorts = VIDEOS.filter(v => !v.long).sort((a, b) => Boolean(b.article) - Boolean(a.article));
   const long = VIDEOS.find(v => v.long);

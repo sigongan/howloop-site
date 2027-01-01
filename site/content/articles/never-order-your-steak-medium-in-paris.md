@@ -38,7 +38,7 @@ Here is the odd part. On paper, à point is 140°F. On a US steakhouse chart, 14
 They stop matching when you look at the other American chart.
 
 :::figure paris-ladder
-French words from a catering school worksheet. Steakhouse chart from ThermoWorks. Beef industry chart from Beef. It’s What’s For Dinner, which has no temperature for rare.
+The yellow bar is 140°F. French words from a catering school worksheet. Steakhouse chart from ThermoWorks. Beef industry chart from Beef. It’s What’s For Dinner, which has no temperature for rare.
 :::
 
 The US beef industry tells home cooks that medium rare is 145°F, medium is 160°F and well done is 170°F. By that chart, a perfect steak à point hasn’t even reached medium rare.
@@ -60,7 +60,7 @@ That last one is the best evidence we found, because the word is the same on bot
 
 We looked for a study that put a thermometer into steaks served in Paris restaurants. We didn’t find one. So the temperatures here are what cooks are taught, and the rest is what diners report. Every kitchen is a little different.
 
-One French study does show that the choice matters less than people think. Researchers served grilled beef to 540 French diners, some of it cooked rare and some medium. The two groups scored the beef so alike that one scoring system worked for both.
+One French study comes close, from another direction. Researchers served grilled beef to French diners, cooked rare for one group and medium for another. Both groups judged tenderness, juiciness and flavor in so similar a way that one scoring system worked for both. So diners agree on what good beef is. They only disagree on the word.
 
 ## What to say instead
 
@@ -126,5 +126,5 @@ Describe what you want to see. Say “pink all the way through, no red.” At ho
 - ThermoWorks, [steak temperature guide](https://www.thermoworks.com/blogs/thermoblog/steak-temperatures-ordering-and-buying-guides). Beef. It’s What’s For Dinner, [determining doneness](https://www.beefitswhatsfordinner.com/cooking/determining-doneness).
 - Rick Steves, [Eating in France](https://ricksteves.com/watch-read-listen/read/articles/eating-in-france). Gary Lee Kraut, [Carnivorous Confusion](https://francerevisited.com/2008/09/carnivorous-confusion), 2008. Peter Hertzmann, [Steak](https://www.hertzmann.com/articles/2006/steak/), 2006, also for the names of the cuts.
 - Behind the French Menu, [ordering a steak in France](https://behind-the-french-menu.blogspot.com/2014/11/ordering-steak-in-france-cooked-way-you.html). The in-between orders and “très bien cuit.”
-- Isabelle Legrand and others, [Prediction of beef eating quality in France using the Meat Standards Australia system](https://researchportal.murdoch.edu.au/esploro/outputs/journalArticle/Prediction-of-beef-eating-quality-in/991005543721107891), *Animal*. We read the summary, not the full paper.
+- I. Legrand and others, [Prediction of beef eating quality in France using the Meat Standards Australia system](https://researchportal.murdoch.edu.au/esploro/outputs/journalArticle/Prediction-of-beef-eating-quality-in/991005543721107891), *Animal* 7(3), 2013. We read the summary, not the full paper.
 - USDA Food Safety and Inspection Service, [the color of meat](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/color-meat-and-poultry). Anses, [advice on E. coli](https://www.anses.fr/fr/content/que-sont-ehec-et-comment-se-premunir) (in French).
