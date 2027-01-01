@@ -214,7 +214,7 @@ function articlePage(article, articles, version) {
 <div class="story-grid${video ? ' has-video' : ''}">
   ${video}
   <div class="side side-left">
-    <div class="about-guide"><p class="side-name">About this guide</p><p>${article.minutes} minute read${updated}</p><p>Researched with AI tools and checked against <a href="#sources">the sources below</a>. <a href="/editorial-policy/">How we write and check</a>.</p></div>
+    <div class="about-guide"><p class="side-name">About this guide</p><p>${article.minutes} minute read${updated}</p><p>Researched with AI tools and checked against <a href="#sources">the sources we list</a>. <a href="/editorial-policy/">How we write and check</a>.</p></div>
     ${toc}
   </div>
   <div class="story-main">

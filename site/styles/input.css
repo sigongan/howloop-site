@@ -183,6 +183,7 @@
   .page-header { @apply pt-6 md:pt-10 mb-10 max-w-3xl; }
   .figure { @apply my-9 border-y border-line py-6; }
   .figure svg { @apply mx-auto block h-auto w-full max-w-[36rem] overflow-visible; font-family: var(--font-sans); }
+  @media (max-width: 639px) { .figure svg { width: calc(100% + 1.5rem); max-width: none; margin-inline: -.75rem; } }
   .figure figcaption, .picture figcaption { @apply mt-4 text-center text-[0.95rem] leading-snug text-muted; }
   .picture { @apply my-9; }
   .picture img { @apply m-0 w-full; }
@@ -219,6 +220,16 @@
   .card:hover h2 a, .card:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   .card .meta { @apply mt-1.5 text-[0.95rem] text-muted; }
   .card .text { @apply mt-2 line-clamp-3; }
+  /* On a phone, the cards after the lead one sit as a row: small square picture, title, grey line */
+  @media (max-width: 639px) {
+    .grid-cards { @apply gap-y-6; }
+    .grid-cards .card { display: grid; grid-template-columns: 7rem 1fr; column-gap: 1rem; align-content: start; }
+    .grid-cards .card-pic { grid-row: 1 / span 2; margin: 0; align-self: start; }
+    .grid-cards .card-pic img { aspect-ratio: 1; }
+    .grid-cards .card h2, .grid-cards .card h3 { font-size: 1.15rem; align-self: end; }
+    .grid-cards .card .meta { font-size: .9rem; }
+    .grid-cards .card .text, .grid-cards .tag { display: none; }
+  }
   .card-big h2, .card-big h3 { @apply text-[1.75rem] leading-tight md:text-4xl; }
   .card-big .text { @apply line-clamp-none text-lg; }
   .stack .text { @apply lg:hidden; }
