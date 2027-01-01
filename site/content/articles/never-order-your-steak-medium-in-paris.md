@@ -9,7 +9,7 @@ photo: steak-frites
 related: stop-ordering-your-ribeye-medium-rare, does-resting-steak-keep-it-juicy, carryover-cooking
 summary:
   - “Medium” gets translated as à point. In French that means cooked just right, not cooked halfway.
-  - French cooking schools put à point at about 140°F (60°C). A US steakhouse chart calls that medium. The US beef industry’s own chart starts medium rare above it.
+  - A French cooking school worksheet puts à point at about 140°F (60°C). A US steakhouse chart calls that medium. The US beef industry’s own chart starts medium rare above it.
   - For pink with no red, ask for “entre à point et bien cuit.” For no pink at all, “très bien cuit.”
 ---
 You order your steak medium. It arrives red in the middle. You think the kitchen made a mistake, and the waiter thinks you got exactly what you asked for.
@@ -60,7 +60,7 @@ That last one is the best evidence we found, because the word is the same on bot
 
 We looked for a study that put a thermometer into steaks served in Paris restaurants. We didn’t find one. So the temperatures here are what cooks are taught, and the rest is what diners report. Every kitchen is a little different.
 
-One French study comes close, from another direction. Researchers served grilled beef to French diners, cooked rare for one group and medium for another. Both groups judged tenderness, juiciness and flavor in so similar a way that one scoring system worked for both. So diners agree on what good beef is. They only disagree on the word.
+One French study looked at a related question. Researchers served grilled beef to French diners, cooked rare for one group and medium for another. Both groups judged tenderness, juiciness and flavor in so similar a way that one scoring system worked for both. That tells us the judging was alike. It doesn’t tell us which one the French order more.
 
 ## What to say instead
 
@@ -74,7 +74,7 @@ Pick the steak you want on the left. Say the words on the right.
 | A trace of pink | Bien cuit |
 | No pink at all | Très bien cuit |
 
-“Entre à point et bien cuit” means between the two. “Très bien cuit” isn’t a standard kitchen term, but waiters understand it.
+“Entre à point et bien cuit” means between the two. “Très bien cuit” isn’t a standard kitchen term, but waiters usually understand it.
 
 Two more lines are worth learning.
 
@@ -102,12 +102,12 @@ If you like your beef cooked all the way, order a dish built for it. A boeuf bou
 
 “Bleeding” is a good word and a bad description. The color of meat comes mostly from myoglobin, a protein that holds oxygen inside the muscle. It stays in the meat’s cells. It doesn’t run in the blood.
 
-Heat breaks myoglobin down, and the color goes with it. A guide from the French meat trade puts the change from red to pink at about 140°F (60°C), and the end of pink at about 154°F (68°C). That is why à point sits right on the edge. A couple of degrees decide whether you call it red or pink.
+Heat breaks myoglobin down, and the color goes with it. A guide from the French meat trade puts the move from red to pink at about 140°F (60°C), and calls the meat well done from about 154°F (68°C). That is why à point sits right on the edge. A couple of degrees decide whether you call it red or pink.
 
 Color still can’t tell you whether meat is safe. Only a thermometer can.
 
 :::safety Don’t order these rare
-Steak haché is ground beef, and it often comes pink. France’s food safety agency says ground meat should reach 158°F (70°C) in the middle for children under 15 and older people. The US Department of Agriculture says 160°F (71°C) for everyone. Steak tartare is raw. For a whole steak, the US advice is 145°F (63°C) and a three minute rest.
+Steak haché is ground beef, so ask for it “bien cuit.” France’s food safety agency says ground meat should reach 158°F (70°C) in the middle for children under 15 and older people. The US Department of Agriculture says 160°F (71°C) for everyone. Steak tartare is raw. For a whole steak, the US advice is 145°F (63°C) and a three minute rest.
 :::
 
 ## The same trick works at home
@@ -120,7 +120,7 @@ Describe what you want to see. Say “pink all the way through, no red.” At ho
 
 - Académie de Versailles, hotel and catering section, [worksheet on cooking steak](https://www.hotellerie-restauration.ac-versailles.fr/IMG/pdf/seance_aet_reims._document_eleve.pdf) (PDF, in French), 2020. It lists the temperatures in order without naming them, and we matched them to the four words.
 - Bloc-Notes Culinaire, [steak temperatures](https://www.bloc-notes-culinaire.com/2019/11/appoint-de-cuisson-d-un-steak.html) (in French). The second set of numbers.
-- INTERBEV and Cuisson Expertise, [guide to slow cooking beef and veal](https://www.metiers-alimentation.ac-versailles.fr/IMG/pdf/1_etud_1.pdf) (PDF, in French), 2016. When red turns pink and pink turns gray.
+- INTERBEV and Cuisson Expertise, [guide to slow cooking beef and veal](https://www.metiers-alimentation.ac-versailles.fr/IMG/pdf/1_etud_1.pdf) (PDF, in French), 2016. How the color changes with heat.
 - Académie française, [*à point*](https://dictionnaire-academie.fr/article/A9P3089) and [*bleu*](https://dictionnaire-academie.fr/article/A9B1371) (in French).
 - Office québécois de la langue française, [*saignant*](https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8429580/saignant) (in French). Paris compared with Montreal.
 - ThermoWorks, [steak temperature guide](https://www.thermoworks.com/blogs/thermoblog/steak-temperatures-ordering-and-buying-guides). Beef. It’s What’s For Dinner, [determining doneness](https://www.beefitswhatsfordinner.com/cooking/determining-doneness).
