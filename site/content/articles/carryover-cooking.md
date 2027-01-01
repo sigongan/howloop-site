@@ -59,6 +59,16 @@ Our drawing starts ten degrees later, at 135°F, and shows the other way to cook
 
 Use it as a first guess. ThermoWorks says a proper chart is “practically impossible”, because so many things change the answer. Your own pan and your own cut will settle it after two or three tries, if you write the numbers down.
 
+### A worked example
+
+Say you are roasting a 2¾ pound pork loin and you want to finish at 145°F.
+
+1. **Look at the oven.** At 425°F, the loin in the test climbed 15.5 degrees. At 300°F, it climbed 6.5.
+2. **Subtract.** From the hot oven, take it out at about 132°F. From the gentle one, about 139°F.
+3. **Watch it arrive.** Leave the probe in the thickest part, away from any bone. The roast is done when the number reaches 145°F and has stayed there for three minutes.
+4. **If it stalls, put it back.** Five more minutes in the oven costs you very little. An undercooked roast costs you more.
+5. **Write down the result.** Cut, weight, oven, when it came out, where it peaked. Next time you start from your own number and not from ours.
+
 Thin steaks are harder. In our sum a ¾ inch steak reaches its peak in about three minutes, so there is little time to react. Cook it fast, and eat it when it’s ready.
 
 :::safety For chicken and ground meat, don’t guess
