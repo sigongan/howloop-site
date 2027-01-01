@@ -16,21 +16,16 @@ function wordsLadder() {
   const x = f => 20 + (f - 118) * (W - 40) / (172 - 118);
   const menu = [['Rare', 120, 130], ['Med. rare', 130, 135], ['Medium', 135, 145], ['Med. well', 145, 155]];
   const lab = [['Very rare', 130], ['Rare', 140], ['Med. rare', 145], ['Medium', 160], ['Well', 170]];
-  const tones = ['#9f2420', '#b9433c', '#cd7a70', '#d9ab9f'];
-  let s = t(20, 20, 'On a steakhouse thermometer chart', {w: 600});
-  menu.forEach(([n, a, b], k) => {
-    s += rect(x(a) + 1, 30, x(b) - x(a) - 2, 30, tones[k], 3);
-    s += n === 'Med. rare' ? t((x(a) + x(b)) / 2, 76, n, {a: 'middle', s: 12, c: SOFT}) : t((x(a) + x(b)) / 2, 50, n, {a: 'middle', s: 12, w: 600, c: k === 3 ? INK : '#fff'});
-  });
-  for (let f = 120; f <= 170; f += 10) s += line(x(f), 92, x(f), 98, SOFT) + t(x(f), 113, `${f}°F`, {a: 'middle', s: 12, c: SOFT});
-  s += line(x(118), 92, x(172), 92, SOFT);
-  s += t(20, 145, 'In the Kansas State steak study', {w: 600});
-  lab.forEach(([n, f], k) => {
-    const up = k === 2;
-    s += line(x(f), 92, x(f), 168, GRID) + dot(x(f), 168, RED, 6) + t(k === 0 ? x(f) - 8 : k === 4 ? x(f) + 12 : x(f), up ? 206 : 190, n, {a: k === 4 ? 'end' : 'middle', s: 12, c: SOFT});
-  });
-  s += line(x(140), 24, x(140), 176, INK, 1.5, '6 4') + t(x(140), 224, '140°F: “medium” on the menu, “rare” in the lab', {a: 'middle', s: 13, w: 600});
-  return svg(234, 'One temperature, two names', 'A steakhouse chart calls 130 to 134 degrees Fahrenheit medium rare and 135 to 144 medium. The Kansas State study calls 140 rare, 145 medium rare and 160 medium.', s);
+  const tones = ['#8f211d', '#b4372f', '#cf7468', '#dfb3a7'];
+  // The pale band marks 140°F through both rows.
+  let s = rect(x(140) - 7, 28, 14, 176, '#f0e5cd', 3) + t(20, 18, 'On a steakhouse thermometer chart', {w: 600});
+  menu.forEach(([n, a, b], k) => { s += rect(x(a) + 1, 34, x(b) - x(a) - 2, 22, tones[k], 3) + t((x(a) + x(b)) / 2, k === 1 ? 88 : 72, n, {a: 'middle', s: 12, c: SOFT}); });
+  s += line(x(132.5), 58, x(132.5), 76, SOFT);
+  s += t(20, 122, 'In the Kansas State steak study', {w: 600}) + line(x(118), 142, x(172), 142, GRID);
+  lab.forEach(([n, f], k) => { s += dot(x(f), 142, RED, 6) + t(k === 4 ? x(f) + 10 : x(f) - (k === 0 ? 6 : 0), k === 2 ? 180 : 164, n, {a: k === 4 ? 'end' : 'middle', s: 12, c: SOFT}); });
+  s += line(x(145), 149, x(145), 168, SOFT) + line(x(118), 200, x(172), 200, SOFT);
+  for (let f = 120; f <= 170; f += 10) s += line(x(f), 200, x(f), 206, SOFT) + t(x(f), 221, `${f}°F`, {a: 'middle', s: 12, c: f === 140 ? INK : SOFT, w: f === 140 ? 700 : 400});
+  return svg(228, 'One temperature, two names', 'A steakhouse chart calls 130 to 134 degrees Fahrenheit medium rare and 135 to 144 medium. The Kansas State study calls 140 rare, 145 medium rare and 160 medium.', s);
 }
 
 // 2. Cross-sections of a ribeye and a filet. Shapes are simplified from anatomy photographs.
@@ -77,7 +72,7 @@ function fatScale() {
   const x = f => 26 + (f - 90) * (W - 52) / (200 - 90);
   const stops = Array.from({length: 11}, (_, k) => `<stop offset="${k * 10}%" stop-color="${['#fbf3df', '#f9ecd0', '#f7e5bf', '#f4dba6', '#f1cf8b', '#eec677', '#ecbf6b', '#eab962', '#e8b45a', '#e6ae52', '#e4a94b'][k]}"/>`).join('');
   let s = `<defs><linearGradient id="fatscale">${stops}</linearGradient></defs>` + `<rect x="${x(90)}" y="96" width="${x(200) - x(90)}" height="26" rx="3" fill="url(#fatscale)" stroke="${FAT_EDGE}"/>`;
-  for (let f = 100; f <= 200; f += 20) s += t(x(f), 140, `${f}°F`, {a: 'middle', s: 12, c: SOFT});
+  for (const f of [100, 120, 160, 180]) s += t(x(f), 140, `${f}°F`, {a: 'middle', s: 12, c: SOFT});
   const up = (f, lx, a, rows, top) => { s += line(x(f), top + rows.length * 16 - 6, x(f), 96, INK, 1.2); rows.forEach((r, k) => { s += t(lx, top + k * 16, r, {a, s: 13, w: k ? 400 : 600, c: k ? SOFT : INK}); }); };
   const down = (f, lx, a, rows) => { s += line(x(f), 122, x(f), 156, INK, 1.2); rows.forEach((r, k) => { s += t(lx, 172 + k * 16, r, {a, s: 13, w: k ? 400 : 600, c: k ? SOFT : INK}); }); };
   up(95, x(95) - 4, 'start', ['95°F', 'starts to', 'go soft'], 18);

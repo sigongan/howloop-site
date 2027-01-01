@@ -82,7 +82,7 @@ async function loadPages() {
 // ---------- templates ----------
 
 const absolute = p => site.url + p;
-const formatDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-AU', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
+const formatDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
 
 const TOOLS_GUIDE = '/how-to-choose-kitchen-tools/';
 const NAV = [['/videos/', 'Videos'], ['/topics/meat/', 'Steak and meat'], [TOOLS_GUIDE, 'Kitchen tools'], ['/articles/', 'All guides'], ['/about/', 'About']];
@@ -211,13 +211,13 @@ function articlePage(article, articles, version) {
   </div>
 </header>
 <p class="story-credit">${credit(article.photo)}</p>
-<div class="story-grid">
+<div class="story-grid${video ? ' has-video' : ''}">
+  ${video}
   <div class="side side-left">
     <div class="about-guide"><p class="side-name">About this guide</p><p>${article.minutes} minute read${updated}</p><p>Researched with AI tools and checked against <a href="#sources">the sources below</a>. <a href="/editorial-policy/">How we write and check</a>.</p></div>
     ${toc}
   </div>
   <div class="story-main">
-    ${video}
     ${summary}
     <div class="prose">
 ${article.html}
