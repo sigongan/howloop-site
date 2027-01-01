@@ -242,13 +242,13 @@ test('the allergen sheet lists every product with its own allergens', () => {
 
 test('the small line is on a label only when asked for', () => {
   const s = SAMPLE(foods);
-  assert.ok(!labelHtml(s).includes('howloop'));
-  assert.ok(labelHtml(s, {credit: true}).includes('Made with howloop.how'));
+  assert.ok(!labelHtml(s).includes('thenerdbites'));
+  assert.ok(labelHtml(s, {credit: true}).includes('Made with thenerdbites.com'));
 });
 
 test('nothing about the label pack is on the site while it can’t be bought', async () => {
   const {labelPage, packLive} = await import('../scripts/labels.mjs');
-  if (!packLive) assert.doesNotMatch(labelPage().body, /label pack|pack-tools|Made with howloop/i);
+  if (!packLive) assert.doesNotMatch(labelPage().body, /label pack|pack-tools|Made with thenerdbites/i);
 });
 
 test('a renamed ingredient cannot keep the old numbers unnoticed', () => {

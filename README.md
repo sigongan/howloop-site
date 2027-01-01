@@ -1,6 +1,6 @@
-# Howloop: the long answers behind the NerdBites videos
+# NerdBites: the long answers behind the NerdBites videos
 
-The public website is https://howloop.how. Viewers of the NerdBites YouTube channel come here for the why: each guide in `site/content/articles/` answers one question with text, original diagrams and sources. A guide for a video carries the video's exact title. Two free tools from an earlier version, a food label maker (`/label-maker/`) and a break-even calculator (`/owners/break-even/`), are still served.
+The public website is https://thenerdbites.com (until January 2027: https://howloop.how, which now redirects here page by page). Viewers of the NerdBites YouTube channel come here for the why: each guide in `site/content/articles/` answers one question with text, original diagrams and sources. A guide for a video carries the video's exact title. Two free tools from an earlier version, a food label maker (`/label-maker/`) and a break-even calculator (`/owners/break-even/`), are still served.
 
 The site is a static build with **no npm dependencies**, deployed by the existing Cloudflare Pages project (build command `npm run build`, output directory `dist`).
 

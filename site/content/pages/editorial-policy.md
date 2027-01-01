@@ -1,6 +1,6 @@
 ---
 title: How we write and check
-description: How Howloop picks questions, reads sources, uses AI tools, draws its own charts, handles food safety and corrects mistakes.
+description: How NerdBites picks questions, reads sources, uses AI tools, draws its own charts, handles food safety and corrects mistakes.
 dek: What happens before a guide goes up, and what we do when we get one wrong.
 updated: 2027-01-02
 ---
@@ -40,4 +40,4 @@ The [label maker](/label-maker/) follows the Australian Food Standards Code. [Ho
 
 ## Money
 
-There are no ads on Howloop now. We plan to show Google ads. Advertisers will have no say in what we write, and an ad is not a recommendation. We don't publish sponsored guides and we don't use affiliate links.
+There are no ads on this site now. We plan to show Google ads. Advertisers will have no say in what we write, and an ad is not a recommendation. We don't publish sponsored guides and we don't use affiliate links.

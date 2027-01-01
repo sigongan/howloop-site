@@ -1,4 +1,4 @@
-"""Regenerates Howloop's raster icons and default share image from the NerdBites channel logo.
+"""Regenerates the site's raster icons and default share image from the NerdBites channel logo.
 
 Run from the repo root: python3 scripts/make-icons.py  (needs Pillow and fonttools with brotli)
 Outputs into site/static/: favicon.ico, apple-touch-icon.png, assets/logo-512.png, assets/og-default.png
@@ -87,11 +87,11 @@ def main():
     og = Image.new("RGB", (1200, 630), NIGHT)
     d = ImageDraw.Draw(og)
     og.paste(mark(104), (80, 72), mark(104))
-    d.text((208, 74), "howloop", font=font("source-serif.woff2", 84, 600), fill=BONE)
+    d.text((208, 74), "NerdBites", font=font("source-serif.woff2", 84, 600), fill=BONE)
     serif = font("source-serif.woff2", 96, 600)
     d.text((80, 262), "You saw the video.", font=serif, fill="white")
     d.text((80, 372), "Here\u2019s the why.", font=serif, fill="white")
-    d.text((82, 520), "The long answers behind the NerdBites videos", font=font("source-sans.woff2", 40, 400), fill=BONE)
+    d.text((82, 520), "The long answers behind the videos", font=font("source-sans.woff2", 40, 400), fill=BONE)
     d.rectangle([0, 618, 1200, 630], fill=RED)
     og.save(STATIC / "assets" / "og-default.png", optimize=True)
     print("Icons and share image written to site/static/")

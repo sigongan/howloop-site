@@ -1,4 +1,4 @@
-/* Howloop's look. Reading pages are our own; the label maker and calculator are built on AstroWind
+/* The site's look. Reading pages are our own; the label maker and calculator are built on AstroWind
    (MIT, (c) 2023 onWidget, https://github.com/arthelokyo/astrowind), with Tailwind CSS (MIT) and Tabler Icons (MIT). Licences: /assets/licences.txt
    Compile with: npm run css   (the result is site/static/assets/styles.css, which is committed) */
 @import "tailwindcss" source(none);

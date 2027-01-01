@@ -1,16 +1,16 @@
 ---
 title: Privacy policy
-description: How howloop.how handles information: no accounts, no ads now, photos and video covers from Pexels and YouTube, and recipes that stay in your browser.
+description: How thenerdbites.com handles information: no accounts, no ads now, photos and video covers from Pexels and YouTube, and recipes that stay in your browser.
 dek: What information this site handles, who else receives it and the choices you have.
 updated: 2027-01-02
 ---
-This policy explains how **howloop.how** ("Howloop", "we", "us") handles information when you visit the site or contact us. Howloop is run from Queensland, Australia.
+This policy explains how **thenerdbites.com** ("NerdBites", "we", "us") handles information when you visit the site or contact us. NerdBites is run from Queensland, Australia.
 
 ## Information we collect
 
-**When you browse.** Howloop has no user accounts, comments, sign-up forms or analytics scripts of its own. We do not ask for your name, email address or any other personal details to read the site.
+**When you browse.** NerdBites has no user accounts, comments, sign-up forms or analytics scripts of its own. We do not ask for your name, email address or any other personal details to read the site.
 
-**When you email us.** If you write to [hello@howloop.how](mailto:hello@howloop.how), we receive your email address and the contents of your message. We use these only to reply, to fix errors you report and to improve the site, and we do not sell or share them.
+**When you email us.** If you write to [hello@thenerdbites.com](mailto:hello@thenerdbites.com), we receive your email address and the contents of your message. We use these only to reply, to fix errors you report and to improve the site, and we do not sell or share them.
 
 **When you use the label maker.** Your recipe, business name and address stay in your own browser so they are there when you come back. They are not sent to us. The Start empty button clears the recipe, and clearing this site's data in your browser removes everything.
 
@@ -30,7 +30,7 @@ Some of what you see is loaded straight from two other companies, so your browse
 
 ## Advertising and cookies
 
-**There are no ads on Howloop now, and our pages load no advertising code.** We plan to add **Google AdSense** to help pay for the site. This is what will change, and we will update this page before it does. Google and its partners may use cookies, web beacons, device identifiers and similar technologies to serve and measure ads.
+**There are no ads on this site now, and our pages load no advertising code.** We plan to add **Google AdSense** to help pay for the site. This is what will change, and we will update this page before it does. Google and its partners may use cookies, web beacons, device identifiers and similar technologies to serve and measure ads.
 
 - Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.
 - Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the internet.
@@ -47,7 +47,7 @@ To learn more about how Google uses information from sites that use its services
 
 ## Children
 
-Howloop is written for a general adult audience of people who cook. It is not directed at children under 13, and we do not knowingly collect personal information from children.
+NerdBites is written for a general adult audience of people who cook. It is not directed at children under 13, and we do not knowingly collect personal information from children.
 
 ## Links to other sites
 
@@ -55,7 +55,7 @@ Guides link to sources such as government agencies, universities and scientific 
 
 ## Your choices and rights
 
-You can ask what personal information we hold about you (in practice, only emails you have sent us), ask us to correct it or ask us to delete it by emailing [hello@howloop.how](mailto:hello@howloop.how). We aim to handle personal information in line with the Australian Privacy Principles and other privacy laws that apply to us.
+You can ask what personal information we hold about you (in practice, only emails you have sent us), ask us to correct it or ask us to delete it by emailing [hello@thenerdbites.com](mailto:hello@thenerdbites.com). We aim to handle personal information in line with the Australian Privacy Principles and other privacy laws that apply to us.
 
 ## Changes to this policy
 
@@ -63,4 +63,4 @@ We will update this page if our practices change — for example, if we add anal
 
 ## Contact
 
-Questions about this policy: [hello@howloop.how](mailto:hello@howloop.how).
+Questions about this policy: [hello@thenerdbites.com](mailto:hello@thenerdbites.com).

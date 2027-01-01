@@ -66,7 +66,7 @@ F009350|vanilla extract|1203|0.1|0.1|0.02|12.6|12.6|9||y|
 });
 const out = {
   source: 'Australian Food Composition Database, Release 3 (December 2025)',
-  attribution: '© Food Standards Australia New Zealand. Based on Australian data. Howloop selected these foods, shortened their names, rounded some values, and added the allergen and pack fields. FSANZ does not endorse Howloop.',
+  attribution: '© Food Standards Australia New Zealand. Based on Australian data. NerdBites selected these foods, shortened their names, rounded some values, and added the allergen and pack fields. FSANZ does not endorse NerdBites.',
   licence: 'https://creativecommons.org/licenses/by/4.0/',
   limitation: 'There are limitations associated with food composition databases. Values may be an average of the nutrient content of a particular sample of foods and ingredients, determined at a particular time. The nutrient composition of foods and ingredients can vary substantially between batches and brands because of a number of factors, including changes in season, processing practices and ingredient source, and methods of calculation.',
   columns: ['energy kJ', 'protein g', 'fat g', 'saturated fat g', 'carbohydrate g', 'sugars g', 'sodium mg'],

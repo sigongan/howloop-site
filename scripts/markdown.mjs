@@ -1,4 +1,4 @@
-// A small, dependency-free Markdown renderer for Howloop articles.
+// A small, dependency-free Markdown renderer for the articles.
 // Supports: front matter, ## / ### headings, paragraphs, - and 1. lists,
 // > blockquotes, pipe tables, :::callout blocks, **bold**, *italic*, `code`, [links](url).
 // `blocks` adds page-specific ::: blocks (figure, photo, photos, quote, video): name -> (argument, inner html, inner text) => html.

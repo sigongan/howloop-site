@@ -38,7 +38,7 @@ const packSection = () => packShown ? `<section class="pack" id="label-pack" ari
     <h2 id="pack-title">Label pack: A$${site.pack.price} once</h2>
     <p>For people who sell food in Australia and print labels more than once.</p>
     <ul>
-      <li>Labels without the “Made with howloop.how” line.</li>
+      <li>Labels without the “Made with thenerdbites.com” line.</li>
       <li>Print full A4 sheets that line up with common label paper: 8, 6 or 4 labels to a sheet.</li>
       <li>Save every product and open it again next time.</li>
       <li>Print one allergen sheet that covers all your products, ready for your stall.</li>
@@ -70,7 +70,7 @@ const packTools = () => packShown ? `<div id="pack-tools" hidden>
     </div>` : '';
 
 // Shown to people without the pack, only while the pack can be bought.
-const packLine = () => packShown ? `<p class="small pack-line">Free labels carry a small “Made with howloop.how” line. The A$${site.pack.price} <a href="#label-pack">label pack</a> takes it off.</p>` : '';
+const packLine = () => packShown ? `<p class="small pack-line">Free labels carry a small “Made with thenerdbites.com” line. The A$${site.pack.price} <a href="#label-pack">label pack</a> takes it off.</p>` : '';
 const credit = packShown;
 
 const f = (id, label, extra = '', hint = '') => `<label for="${id}">${label}<input id="${id}" name="${id}" value="${esc(sample[id])}" ${extra}>${hint ? `<span class="hint">${hint}</span>` : ''}</label>`;
@@ -198,7 +198,7 @@ ${packShown ? `<div class="wrap">${packSection()}</div>` : ''}
   </div>
   <div class="mt-12 grid gap-4 md:grid-cols-2 md:gap-6">
     <div class="rounded-lg border border-line bg-white p-6 md:p-8"><h2 class="text-xl font-bold">Who makes this</h2>
-    <p class="mt-2 text-muted">Howloop is an independent website run from Queensland. It isn’t a government service. AI tools do much of the building and checking, and no food scientist has signed it off. So every rule shows its official source, and you can read <a class="font-medium text-primary underline" href="/how-we-check/">what we test and what we have had to fix</a>.</p></div>
+    <p class="mt-2 text-muted">NerdBites is an independent website run from Queensland. It isn’t a government service. AI tools do much of the building and checking, and no food scientist has signed it off. So every rule shows its official source, and you can read <a class="font-medium text-primary underline" href="/how-we-check/">what we test and what we have had to fix</a>.</p></div>
     <div class="rounded-lg border border-line bg-white p-6 md:p-8"><h2 class="text-xl font-bold">What this tool does not do</h2>
     <p class="mt-2 text-muted">It doesn’t draw the kangaroo country of origin label, which most foods other than biscuits, snacks and confectionery need. The government has a <a class="font-medium text-primary underline" href="https://business.gov.au/foodlabels">free tool for that</a>. It can’t make ice cream labels, because ices are sold by volume but aren’t liquid. It doesn’t work out shelf life, check health claims or replace a lab test. It covers Australia only.</p></div>
   </div>
@@ -212,7 +212,7 @@ ${packShown ? `<div class="wrap">${packSection()}</div>` : ''}
   return {
     title: 'Free food label maker for Australia', description: 'Free food label maker for home bakers, market stalls and small food makers in Australia. Turns a recipe into an ingredient list, allergen line and nutrition panel.', pagePath: LABEL_PATH, body,
     jsonLd: [{
-      '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Howloop food label maker', url: `${site.url}${LABEL_PATH}`, description: 'Turns a recipe into an Australian food label.',
+      '@context': 'https://schema.org', '@type': 'WebApplication', name: 'NerdBites food label maker', url: `${site.url}${LABEL_PATH}`, description: 'Turns a recipe into an Australian food label.',
       applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: {'@type': 'Offer', price: '0', priceCurrency: 'AUD'},
       publisher: {'@type': 'Organization', name: site.name, url: site.url},
     }],
@@ -235,7 +235,7 @@ ${crumbs('How we check the label maker')}
 </ul>
 <h2>What nobody has checked</h2>
 <ul>
-  <li>No food scientist, lawyer or government body has approved Howloop.</li>
+  <li>No food scientist, lawyer or government body has approved NerdBites.</li>
   <li>We haven’t compared whole recipes with the government’s own calculator or with a lab test.</li>
   <li>The tool can’t see your packs. If you leave out an ingredient, it can’t know.</li>
 </ul>
@@ -254,7 +254,7 @@ ${crumbs('How we check the label maker')}
 ${sources('npcCalc', 'std128', 'nmi', 'tradeRegs', 'qldAllergen', 'afcd')}
 <p class="mt-8"><a class="button" href="${LABEL_PATH}">Make a label</a></p>
 </article></div>`;
-  return {title: 'How we check the label maker', description: 'What Howloop tests in its Australian food label maker, what nobody has checked, and every correction we have made.', pagePath: '/how-we-check/', body};
+  return {title: 'How we check the label maker', description: 'What NerdBites tests in its Australian food label maker, what nobody has checked, and every correction we have made.', pagePath: '/how-we-check/', body};
 }
 
 export function needPage() {

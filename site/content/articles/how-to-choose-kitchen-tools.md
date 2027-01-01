@@ -80,7 +80,7 @@ People talk about pans as if one material were best. There are two separate jobs
 **Holding heat** decides whether the pan stays hot when cold food lands on it. **Spreading heat** decides whether the middle burns while the edge is still cool.
 
 :::figure pans
-Howloop’s own sums for one typical 12-inch pan of each kind: cast iron 8.1 lb, aluminum 3.0 lb, carbon steel 4.6 lb, clad stainless 3.1 lb. Carbon steel is set at 1× in the lower chart.
+Our own sums for one typical 12-inch pan of each kind: cast iron 8.1 lb, aluminum 3.0 lb, carbon steel 4.6 lb, clad stainless 3.1 lb. Carbon steel is set at 1× in the lower chart.
 :::
 
 - **Cast iron** holds the most, because there is so much of it. It spreads heat slowly, so warm it over a medium burner for several minutes. Best for steak, cornbread and anything you want brown.

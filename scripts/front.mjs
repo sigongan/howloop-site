@@ -24,7 +24,7 @@ export function frontPage(articles, card) {
   ${photo('hero', {ratio: 0.5, sizes: '100vw', eager: true, alt: ''})}
   <div class="hero-in"><div class="hero-text">
     <h1>You saw the video. Here’s the why.</h1>
-    <p>Howloop takes the questions from the ${CHANNEL.name} videos and answers them properly, with pictures, numbers and sources.</p>
+    <p>${CHANNEL.name} takes the questions from its videos and answers them properly, with pictures, numbers and sources.</p>
     <p class="hero-go"><a class="btn-light" href="/stop-ordering-your-ribeye-medium-rare/">Start with the ribeye</a><a class="btn-line" href="/videos/">See every video</a></p>
   </div></div>
 </section>
@@ -72,8 +72,8 @@ export function videosPage(articles) {
   list.splice(2, 0, ...VIDEOS.filter(v => v.long));
   const body = `<div class="wrap">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>Videos</span></nav>
-<header class="page-header"><h1>From the videos</h1><p class="lede">Every ${CHANNEL.name} video. Where there is a long answer on Howloop, it carries the same title as the video.</p></header>
+<header class="page-header"><h1>From the videos</h1><p class="lede">Every ${CHANNEL.name} video. Where we have written the long answer, it carries the same title as the video.</p></header>
 <ul class="video-list">${list.map(row).join('\n')}</ul>
 </div>`;
-  return {title: 'NerdBites videos and the long answers behind them', description: `Every ${CHANNEL.name} video in one place, from ribeye and dry-aged beef to beer prices, with links to the Howloop guides that explain the why.`, pagePath: '/videos/', body};
+  return {title: 'NerdBites videos and the long answers behind them', description: `Every ${CHANNEL.name} video in one place, from ribeye and dry-aged beef to beer prices, with links to the guides that explain the why.`, pagePath: '/videos/', body};
 }

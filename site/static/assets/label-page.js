@@ -256,7 +256,7 @@ if (pack) {
   $('delete').addEventListener('click', () => { const k = $('saved').value; if (k === '') return say('Choose a product to delete.'); const all = read(SAVED, []); const [gone] = all.splice(Number(k), 1); write(SAVED, all); list(); say(`Deleted ${gone.product}.`); });
   $('backup').addEventListener('click', () => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({howloop: 1, products: read(SAVED, [])})], {type: 'application/json'}));
-    a.download = 'howloop-labels-backup.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    a.download = 'label-maker-backup.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
   $('restore').addEventListener('change', async e => {
     try {
@@ -264,7 +264,7 @@ if (pack) {
       if (d.howloop !== 1 || !Array.isArray(d.products)) throw 0;
       const add = d.products.slice(0, 500).map(clean).filter(x => x.product); const names = new Set(add.map(x => x.product));
       write(SAVED, [...read(SAVED, []).filter(x => !names.has(x.product)), ...add]); list(); say(`Restored ${add.length} products.`);
-    } catch { say('That file isn’t a Howloop backup.'); }
+    } catch { say('That file isn’t a backup from this label maker.'); }
     e.target.value = '';
   });
 }

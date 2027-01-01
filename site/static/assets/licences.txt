@@ -1,4 +1,4 @@
-Howloop's design uses these open-source projects.
+The NerdBites site's design uses these open-source projects.
 
 ======================================================================
 AstroWind (page layouts and styles) https://github.com/arthelokyo/astrowind

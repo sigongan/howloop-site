@@ -1,4 +1,4 @@
-// Builds howloop.how into dist/ — a static, text-first article site. No npm dependencies.
+// Builds thenerdbites.com into dist/ — a static, text-first article site. No npm dependencies.
 import {cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
@@ -89,7 +89,7 @@ const NAV = [['/videos/', 'Videos'], ['/topics/meat/', 'Steak and meat'], [TOOLS
 const FOOT = [
   ['Read', [['/videos/', 'From the videos'], [TOOLS_GUIDE, 'Kitchen tools'], ...categories.filter(c => c.topic !== false).map(c => [`/topics/${c.id}/`, c.name]), ['/articles/', 'All guides']]],
   ['Free tools', [[LABEL_PATH, 'Food label maker'], ['/food-label-example/', 'Food label example'], ['/market-stall-food-labels/', 'Labels for market stalls'], ['/do-i-need-a-label/', 'Do I need a label?'], ['/allergen-names/', 'Allergen names'], ['/nutrition-panel-method/', 'Nutrition panel'], [CALC_PATH, 'Break-even calculator']]],
-  ['About', [['/about/', 'About Howloop'], ['/editorial-policy/', 'How we write and check'], ['/how-we-check/', 'How we check the label maker'], ['/contact/', 'Contact'], ['/privacy/', 'Privacy policy'], ['/terms/', 'Terms of use'], ['/feed.xml', 'RSS']]],
+  ['About', [['/about/', 'About NerdBites'], ['/editorial-policy/', 'How we write and check'], ['/how-we-check/', 'How we check the label maker'], ['/contact/', 'Contact'], ['/privacy/', 'Privacy policy'], ['/terms/', 'Terms of use'], ['/feed.xml', 'RSS']]],
 ];
 const MENU = `const b=document.getElementById('menu'),n=document.getElementById('nav');b.onclick=()=>{const o=n.classList.toggle('max-lg:hidden');b.setAttribute('aria-expanded',String(!o))};n.onclick=e=>{if(e.target.closest('a')){n.classList.add('max-lg:hidden');b.setAttribute('aria-expanded','false')}}`;
 // A video cover becomes the player on the first press. Without JavaScript it is a plain link to YouTube.
@@ -131,7 +131,7 @@ ${head}${ld}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href="/" aria-label="${site.name} home"><img src="/assets/icon.svg" alt="" width="44" height="44"><span>howloop</span></a>
+    <a class="brand" href="/" aria-label="${site.name} home"><img src="/assets/icon.svg" alt="" width="44" height="44"><span>${site.name}</span></a>
     <button type="button" id="menu" class="group menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
       <span aria-hidden="true" class="my-1 h-0.5 w-6 bg-white transition duration-200 group-aria-expanded:translate-y-2.5 group-aria-expanded:rotate-45"></span>
       <span aria-hidden="true" class="my-1 h-0.5 w-6 bg-white transition duration-200 group-aria-expanded:opacity-0"></span>
@@ -139,7 +139,7 @@ ${head}${ld}
     </button>
     <div id="nav" class="max-lg:hidden">
       <nav aria-label="Main"><ul>${NAV.map(([href, name]) => `<li><a href="${href}"${href === pagePath ? ' aria-current="page"' : ''}>${name}</a></li>`).join('')}</ul></nav>
-      <a class="channel-link" href="${CHANNEL.url}" rel="noopener">${CHANNEL.name} on YouTube</a>
+      <a class="channel-link" href="${CHANNEL.url}" rel="noopener">Watch on YouTube</a>
     </div>
   </div>
 </header>
@@ -149,7 +149,7 @@ ${body}
 <footer class="site-footer">
   <div class="foot-grid">
     <div>
-      <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="44" height="44"><span>howloop</span></a>
+      <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="44" height="44"><span>${site.name}</span></a>
       <p>${escapeHtml(site.tagline)}.</p>
       <p><a href="${CHANNEL.url}" rel="noopener">${CHANNEL.name} on YouTube</a></p>
     </div>
@@ -273,10 +273,10 @@ function allArticlesPage(articles, version) {
   const groups = categories.map(c => [c, articles.filter(a => a.category === c.id)]).filter(([, list]) => list.length);
   const body = `<div class="wrap">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>All guides</span></nav>
-<header class="page-header"><h1>All guides</h1><p class="lede">Every guide on Howloop, by topic. Each one says what happens in the pan, what it means for your dinner and where the evidence comes from.</p></header>
+<header class="page-header"><h1>All guides</h1><p class="lede">Every guide, by topic. Each one says what happens in the pan, what it means for your dinner and where the evidence comes from.</p></header>
 ${groups.map(([c, list]) => `<section class="topic-section" aria-labelledby="all-${c.id}"><div class="section-head"><h2 id="all-${c.id}">${escapeHtml(c.title)}</h2>${c.topic === false ? '' : `<a href="/topics/${c.id}/">See ${escapeHtml(c.name.toLowerCase())}</a>`}</div><ul class="link-list">${list.map(a => `<li><a href="${a.path}">${photo(a.photo, {ratio: 1, sizes: '96px', alt: ''})}<span>${escapeHtml(a.title)}</span></a></li>`).join('')}</ul></section>`).join('\n')}
 </div>`;
-  return layout({title: 'All guides', description: `All ${articles.length} Howloop guides: steak and meat, kitchen tools, eggs, fruit and vegetables, heat and browning, sauces and seasoning.`, pagePath: '/articles/', body, version});
+  return layout({title: 'All guides', description: `All ${articles.length} NerdBites guides: steak and meat, kitchen tools, eggs, fruit and vegetables, heat and browning, sauces and seasoning.`, pagePath: '/articles/', body, version});
 }
 
 function staticPage(page, version) {
@@ -298,9 +298,9 @@ ${page.html}
 }
 
 function notFoundPage(articles, version) {
-  const body = `<div class="wrap article-wrap"><article class="article"><header class="article-header"><h1>Page not found</h1><p class="dek">That address doesn’t exist on Howloop. It may belong to an older version of this site.</p></header>
+  const body = `<div class="wrap article-wrap"><article class="article"><header class="article-header"><h1>Page not found</h1><p class="dek">That address doesn’t exist here. It may belong to an older version of this site.</p></header>
 <div class="prose"><p>Try one of these instead:</p><ul><li><a href="/videos/">From the videos</a></li><li><a href="${LABEL_PATH}">Food label maker</a></li>${articles.slice(0, 6).map(a => `<li><a href="${a.path}">${escapeHtml(a.title)}</a></li>`).join('')}</ul><p>Or browse <a href="/articles/">all articles</a>.</p></div></article></div>`;
-  return layout({title: 'Page not found', description: 'This page could not be found on Howloop. Browse our kitchen guides instead.', pagePath: '/404.html', body, noindex: true, version});
+  return layout({title: 'Page not found', description: 'This page could not be found on NerdBites. Browse our kitchen guides instead.', pagePath: '/404.html', body, noindex: true, version});
 }
 
 function rss(articles) {

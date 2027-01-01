@@ -253,7 +253,7 @@ ${hint(!num(p.pack), isLiquid(p) ? 'Net volume' : 'Net weight') || `<p class="la
 ${left.length ? `<p class="lab-open">Allergen line not ready. Still to answer: ${esc(left.map(i => i.name.trim()).join(', '))}.</p>` : al.length ? `<p class="lab-has"><b>Contains ${esc(al.join(', '))}.</b></p>` : hint(!ings.length, 'Contains, then each allergen')}</div>
 ${panel || hint(p.panel !== false, 'Nutrition panel, once steps 1 and 2 are filled in', ' lab-ghost-panel')}
 ${hint(!p.date, 'Date')}${row(p.dateType === 'use' ? 'Use by' : 'Best before', esc(dateText(p.date)))}${row('Batch', esc(p.lot))}${row('', esc(p.storage))}${row('', esc(p.origin))}${row('', esc(p.extra))}
-${hint(!(p.business || '').trim() && !(p.address || '').trim(), 'Business name and street address') || `<p>${esc(p.business)}${p.business && p.address ? ', ' : ''}${esc(p.address)}</p>`}${credit ? '\n<p class="lab-made">Made with howloop.how</p>' : ''}
+${hint(!(p.business || '').trim() && !(p.address || '').trim(), 'Business name and street address') || `<p>${esc(p.business)}${p.business && p.address ? ', ' : ''}${esc(p.address)}</p>`}${credit ? '\n<p class="lab-made">Made with thenerdbites.com</p>' : ''}
 </div>`;
 }
 

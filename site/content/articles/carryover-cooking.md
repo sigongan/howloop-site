@@ -42,7 +42,7 @@ That is 18 degrees. He ordered a rare steak from himself and got a medium one.
 We did the sum for a steak that thick in a very hot pan, also taken out at 125°F. It came to 144°F.
 
 :::figure carryover
-Howloop’s own heat calculation, not a kitchen test. Both steaks are 1½ inches thick.
+Our own heat calculation, not a kitchen test. Both steaks are 1½ inches thick.
 :::
 
 Our drawing starts ten degrees later, at 135°F, and shows the other way to cook. In a low oven the whole steak warms up together, so there is less heat stored near the surface. A short sear at the end adds some back, and the climb drops to about 8 degrees.

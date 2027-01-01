@@ -1,12 +1,12 @@
 ---
 title: Contact
-description: How to contact Howloop about a guide, a NerdBites video, the food label maker or a mistake on the site.
+description: How to contact NerdBites about a guide, a video, the food label maker or a mistake on the site.
 dek: Found a mistake, or have a question for the next video? Write to us.
 updated: 2027-01-02
 ---
 ## Email
 
-The best way to reach Howloop is by email: **[hello@howloop.how](mailto:hello@howloop.how)**.
+The best way to reach NerdBites is by email: **[hello@thenerdbites.com](mailto:hello@thenerdbites.com)**.
 
 ## What to write about
 
@@ -16,7 +16,7 @@ The best way to reach Howloop is by email: **[hello@howloop.how](mailto:hello@ho
 
 ## What we can't help with
 
-Howloop publishes general information. We can't give personal medical, dietary or allergy advice, assess whether a food is safe to eat, or approve a label. For a label, ask your council's food safety team. For health questions, ask a health professional.
+NerdBites publishes general information. We can't give personal medical, dietary or allergy advice, assess whether a food is safe to eat, or approve a label. For a label, ask your council's food safety team. For health questions, ask a health professional.
 
 ## Privacy
 

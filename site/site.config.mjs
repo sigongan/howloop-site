@@ -1,10 +1,10 @@
-// Site-wide settings for howloop.how.
+// Site-wide settings for thenerdbites.com (until January 2027 the site was at howloop.how).
 export const site = {
-  name: 'Howloop',
-  url: 'https://howloop.how',
-  tagline: 'The long answers behind the NerdBites videos',
-  description: 'Why a ribeye wants ten more degrees, which pan to buy first, and other kitchen questions, answered with pictures, numbers and sources. The reading side of the NerdBites channel.',
-  email: 'hello@howloop.how',
+  name: 'NerdBites',
+  url: 'https://thenerdbites.com',
+  tagline: 'The long answers behind the videos',
+  description: 'Why a ribeye wants ten more degrees, which pan to buy first, and other kitchen questions, answered with pictures, numbers and sources. The reading side of the NerdBites YouTube channel.',
+  email: 'hello@thenerdbites.com',
   adsensePublisher: 'ca-pub-9777958537717885',
   // No ads are shown, so no ad code is loaded. Turn this on, and change the privacy, terms and editorial pages, before asking Google for a review.
   ads: false,

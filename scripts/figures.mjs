@@ -1,4 +1,4 @@
-// Howloop's own diagrams, drawn in code so every number in a picture can be checked against the text.
+// Our own diagrams, drawn in code so every number in a picture can be checked against the text.
 // Each figure is an inline SVG, 420 units wide, so its type stays readable on a phone.
 const INK = '#171412', SOFT = '#5f5850', GRID = '#e3dccf', RED = '#c8201b', BLUE = '#1f6fb5', FAT = '#f2dfb8', FAT_EDGE = '#d9bd84', MEAT = '#b5453c', MEAT_DARK = '#8f2f2b', BONE = '#f4f1ea';
 const W = 420;
@@ -82,7 +82,7 @@ function fatScale() {
   return svg(216, 'What beef fat does as it heats', 'Fat starts to soften at about 95 degrees Fahrenheit and has mostly melted inside its cells by about 131. A medium ribeye stops at 140, where the seam is soft. After half an hour at 194 a piece of fat was still solid.', s);
 }
 
-// 5. Howloop's own heat model: the same 1.5 inch steak, two ways. Centre temperature, minutes before and after it leaves the heat.
+// 5. Our own heat model: the same 1.5 inch steak, two ways. Centre temperature, minutes before and after it leaves the heat.
 export const CURVES = {
   pan: [95.1, 99.9, 104.5, 109, 113.2, 117.3, 121.2, 124.8, 128.4, 131.8, 135, 138.1, 141.1, 143.8, 146, 147.8, 149.1, 149.9, 150.5, 150.7, 150.7, 150.6, 150.2, 149.8, 149.3],
   oven: [124.4, 125.1, 125.8, 126.5, 127.2, 127.9, 128.6, 129.3, 130, 130.7, 131.4, 132.3, 133.6, 135.1, 136.5, 137.7, 138.5, 139, 139.4, 139.4, 139.4, 139.1, 138.8, 138.4, 137.9],

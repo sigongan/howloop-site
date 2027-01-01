@@ -95,7 +95,7 @@ The video says to take the steak out at 135°F and let it rest up to 140. That w
 A steak keeps cooking after it leaves the heat, because the outside is much hotter than the middle. The hotter the cooking, the bigger the climb. We worked it out for a steak 1½ inches thick.
 
 :::figure carryover
-Howloop’s own heat calculation, not a kitchen test. It leaves out the bone and assumes the steak rests at room temperature.
+Our own heat calculation, not a kitchen test. It leaves out the bone and assumes the steak rests at room temperature.
 :::
 
 Cooked in a hot pan from start to finish and taken out at 135°F, the middle climbed 16 degrees to about 151°F. On a menu, that is medium well. With a low oven first and a two-minute sear at the end, it came off at 131°F and stopped at 139.
