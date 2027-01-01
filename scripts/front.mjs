@@ -69,7 +69,9 @@ export function videosPage(articles) {
     const page = v.article && find(articles, v.article), near = v.read && find(articles, v.read);
     return `<li class="video${v.long ? ' video-long' : ''}">${player(v)}<div><h2>${page ? `<a href="${page.path}">${esc(v.title)}</a>` : esc(v.title)}</h2>${page ? `<p>${esc(page.description)}</p><p><a class="read" href="${page.path}">Read the long answer</a></p>` : near ? `<p>Goes with: <a class="read" href="${near.path}">${esc(near.title)}</a></p>` : ''}<p class="small"><a href="${videoUrl(v)}" rel="noopener">Open on YouTube</a></p></div></li>`;
   };
-  const list = [...VIDEOS].sort((a, b) => Boolean(b.article) - Boolean(a.article));
+  // The wide video takes a whole row, so it goes third: two upright ones fill the row above it.
+  const list = VIDEOS.filter(v => !v.long).sort((a, b) => Boolean(b.article) - Boolean(a.article));
+  list.splice(2, 0, ...VIDEOS.filter(v => v.long));
   const body = `<div class="wrap">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>Videos</span></nav>
 <header class="page-header"><h1>From the videos</h1><p class="lede">Every ${CHANNEL.name} video. Where there is a long answer on Howloop, it carries the same title as the video.</p></header>
