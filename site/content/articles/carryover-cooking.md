@@ -1,99 +1,87 @@
 ---
 title: "Carryover Cooking: Why Food Keeps Cooking After the Heat Is Off"
-description: Meat, fish and eggs keep rising in temperature after you take them off the heat. Here is the physics, how much to allow for, and a table of pull temperatures.
+description: A steak from a hot pan can climb 15 degrees after you take it out. Here is why it happens, what people have measured, and how early to stop.
 category: heat
 order: 3
 published: 2026-11-18
+updated: 2027-01-02
+related: stop-ordering-your-ribeye-medium-rare, does-resting-steak-keep-it-juicy, how-to-choose-kitchen-tools
 summary:
-  - After cooking, the hot outside of a food keeps pushing heat towards the cooler centre, so the centre temperature keeps rising for a while.
-  - The rise is bigger for thick foods and foods cooked at high heat — from a degree or two in a thin steak to 5–10°C in a large roast.
-  - Pull food a little before your target and let carryover finish the job; low-temperature cooking reduces carryover almost to zero.
+  - The outside of hot food is far hotter than the middle. Take it off the heat and the middle keeps climbing.
+  - In one set of tests the climb was 4 to 8°F after a gentle oven and 11 to 19°F after a hot one.
+  - Stop early, leave the thermometer in, and eat when the number stops rising.
 ---
-You take a roast out of the oven at exactly the temperature the recipe asked for, rest it, slice it — and it's overcooked. Nothing went wrong with your thermometer. The roast kept cooking after it left the oven. This is **carryover cooking**, and once you plan for it, you'll hit your target far more often.
+You take a roast out at exactly the temperature the recipe asked for. Twenty minutes later it’s overcooked. Nothing is wrong with your thermometer. The roast kept cooking on the counter.
 
-## The physics in one paragraph
+Cooks call this **carryover**. It is easy to plan for once you know what drives it, and the main thing isn’t size. It’s how hot you cooked.
 
-Heat moves from hot to cold. When food cooks, its outside gets much hotter than its centre — a roast in a 200°C oven might have a surface well above 100°C while the middle is still in the 50s. When you take it out, that hot outer layer doesn't stop being hot. Heat continues to flow inwards, towards the cooler centre, while the surface also loses heat to the air. For a while, the centre keeps warming up — until the temperature evens out across the food, and then the whole thing slowly cools.
+## Why the middle keeps climbing
 
-## How big is the rise?
+Heat moves from hot to cold. While food cooks, its outside runs well ahead of its middle. A steak can be close to boiling point just under the crust and still be 125°F (52°C) in the center.
 
-Carryover depends on three main things:
+Switch off the heat and that outer layer is still hot. Some of its heat escapes into the air. The rest keeps moving inward. The middle climbs until the two sides have evened out, and then the whole piece starts to cool.
 
-**1. Size and thickness.** A large roast holds a big reservoir of heat in its outer layers and takes a long time to even out, so its centre can climb a long way. A thin steak or fish fillet has little stored heat and cools quickly, so the rise is small.
+## How far does it climb?
 
-**2. Cooking temperature.** The hotter the oven, grill or pan, the steeper the temperature difference between surface and centre, and the more heat there is to move inwards. Meat roasted at 220°C shows far more carryover than the same cut roasted at 120°C.
+ThermoWorks, a company that sells thermometers, cooked matching pieces of food at two oven temperatures. Each one came out at 140°F (60°C). Then they watched the number go up.
 
-**3. Where it rests.** Food rested somewhere warm, covered tightly with foil or left in a hot pan keeps more heat and climbs further. Food rested on a rack in open air rises less.
+:::figure rise
+Measured by ThermoWorks. One piece of each, so read it as a pattern and not as a promise. The pieces in each pair weighed nearly the same, and the pork loin was by far the biggest at about 2¾ pounds.
+:::
 
-As rough guides:
+Every piece climbed further after the hot oven. A small piece of salmon from a hot oven climbed more than a whole pork loin from a gentle one.
 
-| Food | Typical carryover rise |
+Size still counts. The big pork loin climbed further than the small piece of pork at both temperatures. So does shape: a round lump holds its heat better than a flat one.
+
+### What about a steak?
+
+Greg Blonder, who runs cooking experiments and publishes them, warmed a 1½ inch ribeye slowly and then seared it on a hot grill. He took it off at 125°F (52°C). It peaked at 143°F (62°C).
+
+That is 18 degrees. He ordered a rare steak from himself and got a medium one.
+
+We did the sum for a steak that thick in a very hot pan, also taken out at 125°F. It came to 144°F.
+
+:::figure carryover
+Howloop’s own heat calculation, not a kitchen test. Both steaks are 1½ inches thick.
+:::
+
+Our drawing starts ten degrees later, at 135°F, and shows the other way to cook. In a low oven the whole steak warms up together, so there is less heat stored near the surface. A short sear at the end adds some back, and the climb drops to about 8 degrees.
+
+## How early to stop
+
+| What you are cooking | Stop this far before your target |
 |---|---|
-| Thin steak, chop or fish fillet (under 2 cm) | 1–2°C |
-| Thick steak (3–5 cm), seared hot | 3–5°C |
-| Whole chicken roasted hot | 3–6°C |
-| Large beef or lamb roast, high oven | 5–10°C |
-| Anything cooked gently (low oven, reverse sear, sous vide) | Little to none |
+| Thick steak, hot pan or grill | 10 to 15°F (6 to 8°C) |
+| Roast, hot oven (425°F, 220°C) | 10 to 15°F (6 to 8°C) |
+| Roast, gentle oven (300°F, 150°C) | 5°F (3°C) |
+| Low oven, then a short sear | 5 to 10°F (3 to 6°C) |
+| Sous vide, no sear | Nothing. The outside was never hotter than the target. |
 
-These are estimates. The only way to know for your oven and your cuts is to leave a probe thermometer in during resting and watch what happens.
+Use it as a first guess. ThermoWorks says a proper chart is “practically impossible”, because so many things change the answer. Your own pan and your own cut will settle it after two or three tries, if you write the numbers down.
 
-## Planning pull temperatures
+Thin steaks are harder. In our sum a ¾ inch steak reaches its peak in about three minutes, so there is little time to react. Cook it fast, and eat it when it’s ready.
 
-Most cooks decide on the **final temperature** they want and remove the food a few degrees earlier, letting carryover finish the job. A guide for doneness in red meat, as commonly used in restaurant kitchens:
-
-| Doneness (beef, lamb) | Final internal temperature | Pull a thick steak at about | Pull a large roast at about |
-|---|---|---|---|
-| Rare | 50–52°C | 47°C | 45°C |
-| Medium-rare | 54–57°C | 51–52°C | 49–50°C |
-| Medium | 60–63°C | 57°C | 55°C |
-| Medium-well | 65–68°C | 62°C | 60°C |
-
-:::safety Food-safety note
-These doneness temperatures are culinary conventions, not safety targets. US Department of Agriculture consumer guidance is to cook whole cuts of beef, lamb, pork and veal to at least 63°C (145°F) and rest them for three minutes; to cook minced (ground) meats to 71°C; and to cook all poultry to 74°C (165°F). Minced meat and poultry should always be cooked through, and people at higher risk of foodborne illness should follow the official temperatures.
+:::safety For chicken and ground meat, don’t guess
+Cook poultry to 165°F (74°C) and ground meat to 160°F (71°C), and see the number on the thermometer before you eat. For whole cuts of beef, pork, lamb and veal, the US Department of Agriculture says 145°F (63°C) and a three minute rest.
 :::
 
-## It's not just meat
+## How to keep it under control
 
-**Fish** has a narrow window between moist and dry, so carryover matters a lot. Pull fillets just before they reach your target, when the centre is still slightly translucent.
+- **Cook more gently.** It is the biggest lever you have.
+- **Get it out of the pan.** A cast iron pan goes on cooking whatever you leave in it.
+- **Rest it uncovered.** Foil traps heat, so the climb gets bigger, and steam softens the crust. Cover a big roast loosely if it has to wait.
+- **Leave the thermometer in.** When the number stops rising, carryover is over. That is a better signal than any resting time in a recipe.
 
-**Eggs** keep cooking in the pan. Scrambled eggs should come off the heat while they still look slightly wet; by the time they reach the plate they'll be set. (See [what temperature eggs cook at](/what-temperature-do-eggs-cook/).)
+## It isn’t only meat
 
-**Custards and baked cheesecakes** are pulled from the oven with a slight wobble in the centre, which sets as they cool.
-
-**Vegetables** carry on softening after draining, which is why blanched vegetables are plunged into iced water if you want to keep them crisp (see [why green vegetables turn grey](/why-green-vegetables-turn-grey/)).
-
-## How to reduce or control carryover
-
-- **Cook gently.** A lower oven temperature, or reverse searing (cooking low first, searing at the end), keeps the temperature difference inside the food small, so there's little carryover to manage.
-- **Rest on a rack, uncovered.** This lets the surface lose heat and keeps the crust crisp. Tent loosely with foil only if the meat will rest for a long time and you need to keep it warm.
-- **Move food out of hot pans.** A cast-iron pan stays hot long after you turn it off; leaving food in it keeps cooking it from below.
-- **Measure in the right place.** Insert the probe into the thickest part, away from bone, and check more than one spot in a large roast.
-
-:::chef In a professional kitchen
-Experienced cooks know their carryover by heart for the cuts they cook every night. On a grill section, steaks come off a few degrees under the order and rest while the plate is built; large joints for a carvery are pulled well under target and rested for 20–30 minutes, with a probe left in. It's one of the habits that separates consistent kitchens from lucky ones.
-:::
-
-## Common questions
-
-### Should I cover resting meat with foil?
-
-Only loosely, and only if it will rest for a long time and you need to keep it warm. Wrapping tightly traps steam, which softens the crust, and holds in heat, which increases carryover. For steaks and short rests, leave meat uncovered on a rack.
-
-### How long should meat rest?
-
-As a guide: thin steaks and chops 2–5 minutes, thick steaks 5–10 minutes, whole chickens 10–15 minutes and large roasts 15–30 minutes. The more useful approach is to watch a probe thermometer: once the centre stops rising, carryover is complete.
-
-### Does carryover affect fish more than meat?
-
-Fish has less connective tissue and a narrower window between moist and dry, so a couple of degrees of carryover is more noticeable. Thin fillets cook so quickly that the safest approach is to remove them from the pan just before they look done.
-
-## The takeaway
-
-Food keeps cooking after the heat is off because its hot outside keeps feeding heat to its cooler centre. The bigger the food and the hotter you cook it, the bigger the rise. Pull early, rest on a rack, use a thermometer, and let carryover finish the cooking for you.
+- **Scrambled eggs** set on the plate. Take them off while they still look a little wet.
+- **Cheesecake and baked custard** firm up as they cool. Stop while the middle still wobbles. Here is [why custard curdles](/why-custard-curdles/) if you don’t.
+- **Green vegetables** go on softening in the colander. Cold water stops that, and it helps [keep them green](/why-green-vegetables-turn-grey/).
+- **Fish** has little room for error. The salmon in the test climbed 19 degrees from a hot oven.
 
 ## Sources
 
-- US Department of Agriculture, Food Safety and Inspection Service — [Safe Minimum Internal Temperature Chart](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart).
-- Harold McGee, *On Food and Cooking: The Science and Lore of the Kitchen*, revised edition (Scribner, 2004), chapter 3, "Meat", on heat transfer and doneness.
-- J. Kenji López-Alt, *The Food Lab: Better Home Cooking Through Science* (W. W. Norton, 2015), chapter 3, on resting and carryover cooking.
-- Greg Blonder, Genuine Ideas — [resting experiment](https://genuineideas.com/ArticlesIndex/rest.html), showing temperature rise during resting.
+- ThermoWorks, [carryover cooking tests](https://blog.thermoworks.com/beef/carryover-cooking/). The company sells thermometers. We left out its chicken figures because one of them doesn’t add up.
+- Greg Blonder, Genuine Ideas, [resting experiments](https://genuineideas.com/ArticlesIndex/rest.html). The ribeye, with his notes.
+- USDA Food Safety and Inspection Service, [safe minimum temperatures](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart).
+- The steak sums are our own. They ignore the bone and assume a very hot pan and a rest at room temperature.

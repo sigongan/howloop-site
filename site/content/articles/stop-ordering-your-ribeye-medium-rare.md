@@ -98,7 +98,7 @@ Howloop’s own heat calculation, not a kitchen test. It leaves out the bone and
 
 Cooked in a hot pan from start to finish and taken out at 135°F, the middle climbed 16 degrees to about 151°F. On a menu, that is medium well. With a low oven first and a two-minute sear at the end, it came off at 131°F and stopped at 139.
 
-Trust the direction more than the exact degree. Our 16 is at the top of the range, because the sum keeps the pan very hot the whole time. Measurements point the same way: ThermoWorks saw a piece of beef climb 8.4°F after a 300°F oven and 13.2°F after a 425°F one.
+Trust the direction more than the exact degree. Our 16 is near the top of the range, because the sum keeps the pan very hot the whole time. Measurements point the same way. Greg Blonder took a 1½ inch ribeye off a hot grill at 125°F and watched it peak at 143. ThermoWorks saw a piece of beef climb 8.4°F after a 300°F oven and 13.2°F after a 425°F one. There is more in [carryover cooking](/carryover-cooking/).
 
 | How you cook it | When to take it off | Where it ends up |
 |---|---|---|
@@ -141,5 +141,6 @@ The US Department of Agriculture says to cook whole steaks to 145°F (63°C) and
 - Texas A&M University, [beef anatomy and tenderness tables](https://meat.tamu.edu/?p=4435). The eye, the cap and their rankings.
 - Sally Lloyd and others, [Genetics of marbling in Wagyu revealed by the melting temperature of lipids](https://pmc.ncbi.nlm.nih.gov/articles/PMC5672612), *International Journal of Food Science*, 2017.
 - ThermoWorks, [steak temperature guide](https://www.thermoworks.com/blogs/thermoblog/steak-temperatures-ordering-and-buying-guides) and [carryover cooking tests](https://blog.thermoworks.com/beef/carryover-cooking/).
+- Greg Blonder, Genuine Ideas, [resting experiments](https://genuineideas.com/ArticlesIndex/rest.html).
 - USDA Food Safety and Inspection Service, [safe minimum temperatures](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/steps-keep-food-safe).
 - Food Republic, [on Bobby Flay’s Today interview](https://www.foodrepublic.com/2257571/bobby-flay-ribeye-steak-major-flaw-not-price/), September 2026. The Takeout, [Albert Lee on ribeye](https://www.thetakeout.com/2351641/ribeye-cooking-tips-to-know/), December 2026.

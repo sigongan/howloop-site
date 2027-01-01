@@ -144,4 +144,21 @@ function probe() {
   return svg(256, 'Why a dial thermometer misreads a steak', 'A dial thermometer averages the temperature along two inches or more of its stem, so in a one-inch steak most of it is in the air. A digital instant-read senses only at the tip.', s);
 }
 
-export const figures = {'words-ladder': wordsLadder, anatomy, juiciness, 'fat-scale': fatScale, carryover, knife, pans, probe};
+// 9. How far the middle climbed after the oven (ThermoWorks' tests, all taken out at 140°F).
+export const RISE = [['Salmon', 7.3, 19], ['Pork loin, whole', 6.5, 15.5], ['Piece of beef', 8.4, 13.2], ['Pork chop', 4.9, 11.5], ['Piece of pork', 3.9, 11]];
+function rise() {
+  const x0 = 118, bar = v => v / 19 * (W - x0 - 52);
+  let s = rect(x0, 4, 12, 12, BLUE, 2) + t(x0 + 18, 14, '300°F oven', {s: 12.5}) + rect(x0 + 112, 4, 12, 12, RED, 2) + t(x0 + 130, 14, '425°F oven', {s: 12.5});
+  RISE.forEach(([name, low, high], k) => {
+    const y = 32 + k * 46;
+    s += t(x0 - 9, y + 21, name, {a: 'end', s: 12.5});
+    [[low, BLUE, 0], [high, RED, 18]].forEach(([v, c, d]) => {
+      const w = (bar(v) - 4).toFixed(1);
+      s += `<path d="M${x0} ${y + d}h${w}a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-${w}z" fill="${c}"/>` + t(x0 + bar(v) + 7, y + d + 12.5, `+${v}°F`, {s: 12.5, w: 600});
+    });
+  });
+  s += line(x0, 28, x0, 32 + 5 * 46 - 8, SOFT);
+  return svg(258, 'Degrees the middle climbed after coming out at 140°F', RISE.map(([n, a, b]) => `${n}: ${a} degrees after a 300 degree oven, ${b} after a 425 degree oven`).join('. ') + '.', s);
+}
+
+export const figures = {'words-ladder': wordsLadder, anatomy, juiciness, 'fat-scale': fatScale, carryover, knife, pans, probe, rise};

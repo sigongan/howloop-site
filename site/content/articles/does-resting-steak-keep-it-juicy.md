@@ -4,6 +4,7 @@ description: Resting meat leaves less juice on the board, but newer tests sugges
 category: meat
 order: 1
 published: 2026-11-18
+updated: 2027-01-02
 summary:
   - Rested steaks lose less juice when sliced, which is why the rule became universal.
   - Tests that compare steaks at the same internal temperature suggest the difference comes mainly from the meat cooling, not juices being "reabsorbed".
@@ -37,7 +38,7 @@ So the real lever for juiciness is **final internal temperature**, not resting t
 
 Yes — often. Just for slightly different reasons.
 
-**1. Carryover cooking.** When you take meat off the heat, the outside is much hotter than the centre, and heat keeps flowing inwards. The centre can rise by a few degrees on a thick steak and considerably more on a large roast. If you plan for it, resting finishes the cooking gently and evenly. If you don't, it overshoots. (See [carryover cooking](/carryover-cooking/) for how much to allow.)
+**1. Carryover cooking.** When you take meat off the heat, the outside is much hotter than the centre, and heat keeps flowing inwards. How far it climbs depends most on how hot you cooked: a thick steak from a very hot grill can climb 10°C (18°F), and one cooked gently climbs far less. If you plan for it, resting finishes the cooking gently and evenly. If you don't, it overshoots. (See [carryover cooking](/carryover-cooking/) for how much to allow.)
 
 **2. Easier carving.** A large roast is easier to carve neatly after a rest, and slices hold together better.
 
@@ -47,9 +48,9 @@ Yes — often. Just for slightly different reasons.
 
 ## When resting matters less
 
-**Thin steaks and quick cuts.** A thin steak loses heat fast, has little carryover and cools quickly on the plate. A long rest mostly just makes it lukewarm.
+**Thin steaks and quick cuts.** A thin steak reaches its peak within a few minutes and then cools quickly on the plate. A long rest mostly just makes it lukewarm.
 
-**Reverse-seared or sous-vide meat.** When meat is cooked gently to its target temperature first and seared briefly at the end, the temperature difference between the surface and centre is small, so there is little carryover to manage. Many cooks serve reverse-seared steaks almost immediately.
+**Reverse-seared or sous-vide meat.** When meat is cooked gently to its target temperature first and seared briefly at the end, the temperature difference between the surface and centre is smaller, so there is less carryover to manage. Many cooks serve reverse-seared steaks almost immediately.
 
 **When the crust matters most.** Resting on a plate lets steam soften a hard-won crust. If you want to rest without losing it, rest on a wire rack rather than a flat board or plate.
 
