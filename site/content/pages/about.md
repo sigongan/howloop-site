@@ -1,31 +1,29 @@
 ---
 title: About Howloop
-description: Howloop is a free food label maker for small food sellers in Australia. Who runs it, how it is checked, how it makes money and what it is not.
-dek: A label maker for people who sell food, not for people who have a compliance team.
-updated: 2026-12-28
+description: Howloop is the reading side of the NerdBites YouTube channel. What you will find here, how the guides are made, who runs the site and how it pays its way.
+dek: Short videos raise a question. This is where it gets a full answer.
+updated: 2027-01-02
 ---
-## What Howloop is for
+## What this site is for
 
-A home baker who sells biscuits at a market needs almost the same label as a factory. Label software built for food companies often costs around a hundred dollars a month or more. Howloop does the part a small seller needs: the ingredient list, the allergen line, the nutrition panel and a label that prints at the right size.
+A one-minute video can tell you what to do. It can't show you the study, the sum or the exception. Howloop is where the [NerdBites](https://www.youtube.com/@TheNerdBites) videos get the rest of their answer: why it works, how sure we are, and when to ignore it.
+
+Every long answer carries the same title as its video, so you know you are in the right place. Some guides have no video. They answer questions that come up around the same dinner, such as [which pan to buy first](/how-to-choose-kitchen-tools/).
 
 ## Who runs it
 
-Howloop is an independent website run from Queensland, Australia. It isn't part of Food Standards Australia New Zealand, a council or any other government body, and it isn't a food safety consultancy.
+Howloop and NerdBites are run by the same independent team in Queensland, Australia. We have no link to a restaurant group, a cookware brand or a food company.
 
-AI tools do much of the building, research and checking. No food scientist or lawyer has signed off the site, so we show the official source for every rule and tell you to have your council look at your label.
-
-## How the tool is checked
-
-The sums and the label wording are tested automatically every time the site changes. The nutrition numbers in the starter list come from the government's food composition database. The [method page](/nutrition-panel-method/) shows each step, so you can check a label by hand. We also keep a list of [what we test and what we have had to fix](/how-we-check/).
+AI tools do much of the research, drafting and drawing. They don't get the last word. Claims are checked against the sources listed at the end of each guide, and we say so when nobody has tested something. Read [how we write and check](/editorial-policy/).
 
 ## How it makes money
 
-The label maker is free, and there are no ads on the site now. We may add ads later, and we may sell extra tools to people who print labels every week. Nobody pays to be mentioned here.
+There are no ads on the site now. We plan to show Google ads to pay for it. Advertisers won't choose our topics or see a guide before you do. We don't sell tools, we don't take a cut when you buy something, and nobody pays to be mentioned.
 
-## The kitchen guides
+## The free tools
 
-Howloop started as a food science site. Those [guides](/articles/) are still here, with their sources.
+Two tools from an earlier version of Howloop are still here and still free: a [food label maker](/label-maker/) for small food sellers in Australia and a [break-even calculator](/owners/break-even/) for cafés and restaurants.
 
 ## Tell us when something is wrong
 
-A wrong label can hurt someone. If you find a mistake, email [hello@howloop.how](mailto:hello@howloop.how) and name the page.
+Email [hello@howloop.how](mailto:hello@howloop.how) and name the page. We fix confirmed mistakes and change the date on the guide.

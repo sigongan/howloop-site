@@ -1,6 +1,6 @@
-# Howloop: food labels for small Australian food makers
+# Howloop: the long answers behind the NerdBites videos
 
-The public website is https://howloop.how. The home page is a free food label maker (ingredient list, allergen line, nutrition information panel, printable label). Three pages support it, and the older kitchen guides are still under `/articles/`.
+The public website is https://howloop.how. Viewers of the NerdBites YouTube channel come here for the why: each guide in `site/content/articles/` answers one question with text, original diagrams and sources. A guide for a video carries the video's exact title. Two free tools from an earlier version, a food label maker (`/label-maker/`) and a break-even calculator (`/owners/break-even/`), are still served.
 
 The site is a static build with **no npm dependencies**, deployed by the existing Cloudflare Pages project (build command `npm run build`, output directory `dist`).
 
@@ -21,7 +21,10 @@ npm run dev              # serves dist/ on http://127.0.0.1:4325
 |---|---|
 | `site/content/articles/*.md` | Articles. File name = URL slug (`/why-onions-make-you-cry/`). |
 | `site/content/pages/*.md` | About, Contact, Privacy, Terms, Editorial policy. |
-| `scripts/labels.mjs` | Label maker and its three supporting pages. |
+| `scripts/front.mjs` | Front page and the page that lists every video. |
+| `scripts/media.mjs` | Photos (Pexels id, photographer, alt text) and the list of channel videos. Add a new video here. |
+| `scripts/figures.mjs` | Original diagrams, used in an article with `:::figure name`. |
+| `scripts/labels.mjs` | Label maker and its supporting pages. |
 | `site/static/assets/label.js` | Label sums and wording, pure functions. `label-page.js` connects the form. |
 | `scripts/make-ingredients.mjs` | Writes the starter ingredient list from Australian Food Composition Database values. |
 | `site/site.config.mjs` | Site name, label pack settings, AdSense publisher ID, topics and topic intros. |
@@ -43,7 +46,10 @@ Create `site/content/articles/<slug>.md`:
 ---
 title: Why Something Happens — and What to Do About It
 description: One or two sentences (80–220 characters) used for search results and cards.
-category: eggs            # eggs | meat | fruit-and-veg | heat | sauces-and-seasoning
+category: eggs            # eggs | meat | kitchen-tools | fruit-and-veg | heat | sauces-and-seasoning
+photo: ribeye             # key in scripts/media.mjs; the file name is used when this is left out
+video: Qr_5P729qw0        # optional; the page title must then match the video title
+related: slug-one, slug-two   # optional; shown first under “Read next”
 order: 5                  # position within the topic
 published: 2026-11-18
 updated: 2026-12-01       # optional; set when you materially change an article
@@ -55,7 +61,8 @@ Intro paragraph...
 
 ## Section heading
 
-Body text. Use :::chef, :::tip or :::safety blocks for callouts.
+Body text. Use :::chef, :::tip or :::safety blocks for callouts,
+:::figure name / :::photo key (caption on the next line) for pictures.
 
 ## Sources
 

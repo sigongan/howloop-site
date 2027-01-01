@@ -1,8 +1,8 @@
 ---
 title: Contact
-description: How to contact Howloop about the food label maker, a label that came out wrong or a mistake on the site.
-dek: Tell us when a label comes out wrong. We want to know the same day.
-updated: 2026-12-28
+description: How to contact Howloop about a guide, a NerdBites video, the food label maker or a mistake on the site.
+dek: Found a mistake, or have a question for the next video? Write to us.
+updated: 2027-01-02
 ---
 ## Email
 
@@ -10,10 +10,9 @@ The best way to reach Howloop is by email: **[hello@howloop.how](mailto:hello@ho
 
 ## What to write about
 
-- **The label maker.** Tell us what you typed, what you saw and what you expected. Leave out anything you want to keep private.
-- **A missing or wrong allergen.** Put "allergen" in the subject line, so we see it first.
-- **Corrections.** If something on a page is wrong or out of date, tell us which page and what is incorrect, with a source if you have one. We fix confirmed errors and list the ones that could change a label under [How we check it](/how-we-check/).
-- **Ideas.** Tell us which ingredient, label size or rule is missing.
+- **Corrections.** Tell us which page and what is wrong, with a source if you have one.
+- **Questions.** Ask the thing you have always wondered at the stove. It may become a guide or a video.
+- **The label maker.** Tell us what you typed, what you saw and what you expected. If an allergen is missing or wrong, put "allergen" in the subject line, so we see it first.
 
 ## What we can't help with
 

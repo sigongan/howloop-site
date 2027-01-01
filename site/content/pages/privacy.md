@@ -1,8 +1,8 @@
 ---
 title: Privacy policy
-description: How howloop.how handles information. Recipes stay in your browser, there are no accounts and there are no ads on the site now.
+description: How howloop.how handles information: no accounts, no ads now, photos and video covers from Pexels and YouTube, and recipes that stay in your browser.
 dek: What information this site handles, who else receives it and the choices you have.
-updated: 2026-12-28
+updated: 2027-01-02
 ---
 This policy explains how **howloop.how** ("Howloop", "we", "us") handles information when you visit the site or contact us. Howloop is run from Queensland, Australia.
 
@@ -20,9 +20,17 @@ This policy explains how **howloop.how** ("Howloop", "we", "us") handles informa
 
 The site is hosted by Cloudflare. Like any web host, Cloudflare necessarily processes technical information about each request — such as your IP address, browser type and the page requested — to deliver the site and protect it from abuse. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/) for how it handles this information.
 
+## Photos and videos from other companies
+
+Some of what you see is loaded straight from two other companies, so your browser sends them your IP address and browser type, as it does to any site you visit.
+
+**Photos** come from Pexels, which is part of Canva. See the [Pexels privacy policy](https://www.pexels.com/privacy-policy/).
+
+**Video covers** come from YouTube, which is part of Google. The player itself loads only when you press play. We use YouTube's privacy-enhanced address for it, but once you press play, YouTube may store information on your device and see what you watch. See [Google's privacy policy](https://policies.google.com/privacy).
+
 ## Advertising and cookies
 
-**There are no ads on Howloop now, and our pages load no advertising code.** We may add **Google AdSense** later to help pay for the site. This is what would change, and we will update this page before it does. Google and its partners may use cookies, web beacons, device identifiers and similar technologies to serve and measure ads.
+**There are no ads on Howloop now, and our pages load no advertising code.** We plan to add **Google AdSense** to help pay for the site. This is what will change, and we will update this page before it does. Google and its partners may use cookies, web beacons, device identifiers and similar technologies to serve and measure ads.
 
 - Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.
 - Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the internet.
@@ -39,11 +47,11 @@ To learn more about how Google uses information from sites that use its services
 
 ## Children
 
-Howloop is written for a general adult audience of people who cook or sell food. It is not directed at children under 13, and we do not knowingly collect personal information from children.
+Howloop is written for a general adult audience of people who cook. It is not directed at children under 13, and we do not knowingly collect personal information from children.
 
 ## Links to other sites
 
-Articles link to sources such as government agencies, universities and scientific journals. Those sites have their own privacy practices, which we do not control.
+Guides link to sources such as government agencies, universities and scientific journals. Those sites have their own privacy practices, which we do not control.
 
 ## Your choices and rights
 

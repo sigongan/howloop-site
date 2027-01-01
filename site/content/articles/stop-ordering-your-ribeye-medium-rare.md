@@ -6,7 +6,7 @@ order: 0
 published: 2027-01-02
 video: Qr_5P729qw0
 photo: ribeye
-related: does-resting-steak-keep-it-juicy, carryover-cooking, does-searing-seal-in-juices
+related: does-resting-steak-keep-it-juicy, does-searing-seal-in-juices, how-to-choose-kitchen-tools
 summary:
   - A ribeye is two big muscles with a wedge of fat between them. Medium rare suits the meat. The wedge wants about 140°F (60°C).
   - Going from 130 to 140°F cost only 3.5 juiciness points out of 100 in a 360-person study. A well-marbled steak can afford that. A lean one can’t.

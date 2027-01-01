@@ -1,37 +1,43 @@
 ---
-title: Editorial policy
-description: How Howloop researches and checks its tools and guides, uses AI, handles food safety and corrects mistakes.
-dek: How Howloop is made and how we keep it accurate.
-updated: 2026-12-28
+title: How we write and check
+description: How Howloop picks questions, reads sources, uses AI tools, draws its own charts, handles food safety and corrects mistakes.
+dek: What happens before a guide goes up, and what we do when we get one wrong.
+updated: 2027-01-02
 ---
-## Who is responsible
+## Where the questions come from
 
-Howloop is an independent website run from Queensland, Australia, and is responsible for everything published on it. You can reach us at [hello@howloop.how](mailto:hello@howloop.how).
+Most come from a [NerdBites](https://www.youtube.com/@TheNerdBites) video. A short video leaves things out, so the guide picks up the part that didn't fit. The others are questions that stay useful for years, such as how to choose a knife.
 
-## The label maker
+## How a guide is made
 
-The label maker follows the Food Standards Code and guides from Australian food authorities. Each rule page lists its sources and the date we checked them. The sums and the label wording are tested automatically every time the site changes. [How we check it](/how-we-check/) lists the tests and every correction.
+1. **One question.** Each guide answers one question for someone who cooks.
+2. **Read the source itself.** We look for studies, universities and official agencies first. We open the page or the paper, not a summary of it. Chefs and shops are quoted as opinion and named as such.
+3. **Do the sum.** When a number would settle the question and nobody has published it, we work it out and label it “our calculation”. A calculation is not a kitchen test, and we don't pretend it is.
+4. **Say what we don't know.** If no study fits, the guide says so.
+5. **List the sources.** They are at the end of every guide, with links where the source is online.
 
-## The kitchen guides: how topics are chosen
+If a guide disagrees with our own video, the guide says where and why.
 
-We write about questions that come up in real cooking: kitchen rules that are repeated without explanation, common mistakes and their causes, and food myths that deserve a closer look. We favour evergreen topics — things that will still be useful in five years — over news.
+## How we use AI
 
-## How articles are researched and written
+AI tools help us find sources, draft text, write the code for the diagrams and check numbers. A claim stays only if a listed source or a shown calculation supports it. We don't invent tests, quotes, reviews or people.
 
-1. **Start with the question.** Each article answers one clear question and is written for people who cook, not for search engines.
-2. **Go to good sources.** We prefer government food-safety agencies (such as Food Standards Australia New Zealand and the US Department of Agriculture), peer-reviewed research, university extension services and standard reference books such as Harold McGee's *On Food and Cooking*. Popular articles and videos are used only as pointers to better evidence.
-3. **Use AI as a tool, openly.** Howloop uses AI tools to help research topics, organise information and draft text. AI output is treated as a draft, not a source: factual claims are checked against the references listed at the end of each article, and anything we cannot support is removed.
-4. **Show the evidence.** Every article ends with its sources so you can check our work. Where evidence is limited or experts disagree, we say so.
-5. **Add kitchen context.** Where it helps, articles explain how professional kitchens handle the same problem. We describe common restaurant practice; we do not invent personal stories or test results.
+## Pictures
+
+Photos are real photographs from [Pexels](https://www.pexels.com/), credited to the photographer. They show the subject, not our own kitchen. Diagrams and charts are our own, and each one names the source of its numbers.
 
 ## Food safety
 
-When we mention internal temperatures, storage or raw ingredients, we give the relevant official guidance. If restaurant practice differs — for example, cooking a steak below the temperature consumer guidelines recommend — we point out the difference rather than present the restaurant practice as risk-free. People at higher risk from foodborne illness should follow official guidance.
+When we mention temperatures, storage or raw food, we give the official advice as well. Restaurant practice is often less strict. Where the two differ, we say which is which. If you are cooking for someone who is pregnant, very young, older or unwell, follow the official number.
 
-## Corrections and updates
+## The food label maker
 
-If you think we got something wrong, please [contact us](/contact/). We review every correction request. When we fix a factual error or materially update an article, we change its "updated" date.
+The [label maker](/label-maker/) follows the Australian Food Standards Code. [How we check it](/how-we-check/) lists the tests and every correction.
 
-## Independence and advertising
+## Corrections
 
-There are no ads on Howloop now. If we add them, advertisers will have no influence over what we write, and an ad will not be an endorsement. We do not publish sponsored articles or accept payment for coverage. If that ever changes, the content will be clearly labelled.
+[Tell us](/contact/) what is wrong and where. We check every report. When we fix a factual mistake or change a guide in a way that matters, we change its date.
+
+## Money
+
+There are no ads on Howloop now. We plan to show Google ads. Advertisers will have no say in what we write, and an ad is not a recommendation. We don't publish sponsored guides and we don't use affiliate links.
