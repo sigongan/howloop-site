@@ -193,7 +193,7 @@
   .table-wrap th { @apply px-3 py-3 font-semibold text-heading align-bottom first:pl-0; }
   .table-wrap td { @apply border-t border-line px-3 py-3 align-top first:pl-0; }
   .callout, .in-short { @apply my-8 bg-tint px-5 py-5 text-[1.0625rem] leading-relaxed md:px-7; }
-  .in-short { @apply border-t-4 border-heading; }
+  .in-short { @apply mt-0 border-t-4 border-heading; }
   .callout p, .in-short p { @apply my-1.5; }
   .callout-title { @apply mb-1 font-serif text-xl font-semibold text-heading; }
   .in-short ul, .callout ul { @apply mt-2 space-y-2 pl-5; list-style: disc; }

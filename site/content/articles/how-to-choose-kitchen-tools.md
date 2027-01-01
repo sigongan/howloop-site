@@ -11,7 +11,7 @@ summary:
   - Spend on edges and on metal that holds heat. Save on everything that only stirs, scoops or holds.
   - Skip knife block sets, pull-through sharpeners and most gadgets that do one job.
 ---
-Most kitchens have a drawer that won’t close and a knife that won’t cut. The drawer cost more.
+Many kitchens have a drawer that won’t close and a knife that won’t cut. The drawer often cost more.
 
 This guide is about choosing, not about brands. We don’t sell tools, nobody paid to be here, and we haven’t tested products side by side. What follows comes from published measurements, a few chefs and our own sums. Where we did the sums, we say so.
 
@@ -101,7 +101,7 @@ The metal matters less than the weight. Our sum is only weight times how much he
 King Arthur Baking counts a cup of flour as 120 grams when you spoon it in lightly. Scoop straight from the bag and the same cup can hold 160. That is a third more flour, and it is why the same cake can be soft one week and dry the next.
 
 :::photo scale
-Put the bowl on, press zero, and pour. You also wash fewer cups.
+Bakeries weigh everything for this reason. At home, put the bowl on, press zero, and pour.
 :::
 
 Get one that shows single grams and lets you go back to zero with the bowl on top. For salt, yeast or coffee, a small scale that reads a tenth of a gram is worth having later.
