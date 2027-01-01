@@ -8,6 +8,8 @@ export const PHOTOS = {
   ribeye: [11898916, 'Pits Riccardo', 'A raw, well-marbled ribeye steak'],
   'ribeye-fork': [32167342, 'Will Su', 'A piece of cooked steak on a fork with a strip of fat along its edge'],
   'steak-sliced': [8694617, 'Nadin Sh', 'Slices of grilled steak with pink centers'],
+  'steak-frites': [41557135, 'Tetiana Stepanets', 'Plates of grilled steak and fries with small pots of sauce'],
+  bistro: [20380436, 'Karography', 'Small round tables outside a bistro with a lunch menu painted on the wall'],
   tools: [29462835, 'Owen.outdoors', 'Steel frying pans hanging from hooks in a shop'],
   knife: [32878603, 'Jonathan', 'A kitchen knife with a wooden handle on a thick board'],
   board: [8093950, 'Mikhail Nilov', 'A knife resting on a cutting board'],
@@ -55,7 +57,7 @@ export const CHANNEL = {name: 'NerdBites', url: 'https://www.youtube.com/@TheNer
 export const VIDEOS = [
   {id: '8Ig6nP3oD_w', title: 'Every Steak Explained by a Chef: Worth It or Skip It?', long: true, length: '8:36', read: 'stop-ordering-your-ribeye-medium-rare'},
   {id: 'Qr_5P729qw0', title: 'Stop Ordering Your Ribeye Medium Rare', article: 'stop-ordering-your-ribeye-medium-rare', also: ['does-resting-steak-keep-it-juicy', 'carryover-cooking']},
-  {id: 'qOAI1Ua2Y2U', title: 'Never Order Your Steak Medium in Paris'},
+  {id: 'qOAI1Ua2Y2U', title: 'Never Order Your Steak Medium in Paris', article: 'never-order-your-steak-medium-in-paris'},
   {id: 'pQ3oTMbUwhQ', title: 'Stop Putting Butter in Before Your Steak', read: 'maillard-reaction-vs-caramelisation'},
   {id: 'na-nh-puJ6U', title: 'You’re Ruining Your Steak 10 Minutes Before You Cook It', read: 'does-searing-seal-in-juices'},
   {id: 'e_Hnk30e1wg', title: 'Is Dry-Aged Beef Actually Worth It?'},

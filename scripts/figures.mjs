@@ -161,4 +161,19 @@ function rise() {
   return svg(258, 'Degrees the middle climbed after coming out at 140°F', RISE.map(([n, a, b]) => `${n}: ${a} degrees after a 300 degree oven, ${b} after a 425 degree oven`).join('. ') + '.', s);
 }
 
-export const figures = {'words-ladder': wordsLadder, anatomy, juiciness, 'fat-scale': fatScale, carryover, knife, pans, probe, rise};
+// 10. One temperature, three kitchens. The pale band is 140°F, where French schools put "à point".
+function parisLadder() {
+  const x = f => 14 + (f - 108) * (W - 28) / (174 - 108), band = [x(138.6), x(141.4)];
+  const row = (top, title, inner) => t(14, top, title, {w: 600, s: 13.5}) + inner;
+  let s = rect(band[0], 22, band[1] - band[0], 232, '#f0dcae', 3);
+  const points = (y, list) => line(x(108), y, x(174), y, GRID) + list.map(([n, f, dx = 0, a = 'middle']) => dot(x(f), y, RED, 6) + t(x(f) + dx, y + 22, n, {a, s: 12.5, c: SOFT})).join('');
+  s += row(16, 'In a French kitchen', points(38, [['Bleu', 113], ['Saignant', 128.5], ['À point', 140], ['Bien cuit', 149, 12]]));
+  const menu = [['Rare', 120, 130], ['Med. rare', 130, 135], ['Medium', 135, 145], ['Med. well', 145, 155], ['Well', 155, 165]], tones = ['#8f211d', '#b4372f', '#cf7468', '#dfb3a7', '#b9a193'];
+  s += row(96, 'On a US steakhouse chart', menu.map(([n, a, b], k) => rect(x(a) + 1, 106, x(b) - x(a) - 2, 22, tones[k], 3) + t((x(a) + x(b)) / 2, k === 1 ? 162 : 145, n, {a: 'middle', s: 12.5, c: SOFT})).join('') + line(x(132.5), 131, x(132.5), 149, SOFT));
+  s += row(190, 'On the US beef industry’s chart', points(210, [['Medium rare', 145, 4], ['Medium', 160], ['Well', 170]]));
+  s += line(x(108), 254, x(174), 254, SOFT);
+  for (let f = 110; f <= 170; f += 10) s += line(x(f), 254, x(f), 260, SOFT) + t(x(f), 275, `${f}°F`, {a: 'middle', s: 12.5, c: f === 140 ? INK : SOFT, w: f === 140 ? 700 : 400});
+  return svg(282, 'The same temperature in three kitchens', 'French schools teach bleu at about 113 degrees Fahrenheit, saignant at 126 to 131, à point at 140 and bien cuit at 149. A US steakhouse chart calls 140 medium. The US beef industry starts medium rare at 145 and medium at 160.', s);
+}
+
+export const figures = {'words-ladder': wordsLadder, anatomy, juiciness, 'fat-scale': fatScale, carryover, knife, pans, probe, rise, 'paris-ladder': parisLadder};
