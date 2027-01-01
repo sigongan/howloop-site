@@ -115,6 +115,10 @@
   .reels h2, .reels h3 { @apply text-white; }
   .reels h2 { @apply mb-1; }
   .reels-head { @apply mb-7; }
+  /* When a page ends on the dark video row, it meets the footer with one thin line and no white gap. */
+  main:has(> .reels:last-child) { padding-bottom: 0; }
+  main:has(> .reels:last-child) + .site-footer { margin-top: 0; border-top: 1px solid rgb(255 255 255 / .14); }
+  .related:has(+ .reels) { padding-bottom: 3.5rem; }
   .reel-row { @apply -mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-5 sm:-mx-6 sm:scroll-px-6 sm:px-6; scrollbar-color: #7a7067 transparent; }
   .reel-row li { @apply w-[62vw] max-w-[14.5rem] flex-none snap-start; }
   .reel { @apply block; }
