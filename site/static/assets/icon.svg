@@ -1,5 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Howloop">
-  <rect width="64" height="64" rx="6" fill="#c8201b"/>
-  <defs><mask id="bite"><rect width="64" height="64" fill="#fff"/><circle cx="49" cy="14" r="8" fill="#000"/><circle cx="53" cy="26" r="6.5" fill="#000"/></mask></defs>
-  <circle cx="31" cy="33" r="16" fill="none" stroke="#f4f1ea" stroke-width="9" mask="url(#bite)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="418 104 620 620" role="img" aria-label="NerdBites">
+  <circle cx="728" cy="414" r="297" fill="#0f1110" stroke="#e11d1e" stroke-width="22"/>
+  <path fill="#f4f3ee" d="M502 293h69l82.5 138.5V293H721v241h-70L569 396.5V534h-67z"/><path fill="#e11d1e" fill-rule="evenodd" d="M765 293H868.2C927.5 293 953 320.8 953 352.6C953 402.6 900.7 406.4 910.6 407.4C930 409.4 961.1 424.1 961.1 466.3C961.1 503.6 932.1 534 877 534H765zM830 343V388H863.5C877.5 388 886.3 379 886.3 365.5C886.3 352 877.5 343 863.5 343zM830 435.5V484H867C883 484 892.5 474.5 892.5 460C892.5 445 883 435.5 867 435.5z"/>
 </svg>

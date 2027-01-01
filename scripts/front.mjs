@@ -1,7 +1,7 @@
 // The front page and the video page. Both are built from the channel's videos and the guides that go with them.
 import {site} from '../site/site.config.mjs';
 import {escapeHtml} from './markdown.mjs';
-import {CHANNEL, VIDEOS, cover, credit, photo, player, videoUrl} from './media.mjs';
+import {CHANNEL, VIDEOS, credit, photo, player, reel, videoUrl} from './media.mjs';
 import {LABEL_PATH} from './labels.mjs';
 import {CALC_PATH} from './owners.mjs';
 
@@ -12,8 +12,6 @@ const find = (articles, slug) => {
   return article;
 };
 
-// One portrait card. It opens the page with the same title when there is one, and the video on YouTube when there isn't.
-const reel = v => `<li><a class="reel" href="${v.article ? `/${v.article}/` : videoUrl(v)}"${v.article ? '' : ' rel="noopener"'}><span class="reel-pic">${cover(v)}</span><span class="reel-do">${v.article ? 'Read the long answer' : 'Watch on YouTube'}</span><span class="reel-title">${esc(v.title)}</span></a></li>`;
 
 export function frontPage(articles, card) {
   const get = slug => find(articles, slug);

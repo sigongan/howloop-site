@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="314 0 828 828" role="img" aria-label="NerdBites">
+  <rect x="314" width="828" height="828" fill="#0f1110"/>
+  <circle cx="728" cy="414" r="331" fill="#121514" stroke="#3a1715" stroke-width="2"/>
+  <circle cx="728" cy="414" r="353" fill="none" stroke="#c4262a" stroke-width="4.5"/>
+  <path stroke="#c4262a" stroke-width="4" d="M728 48v26M728 754v26M362 414h26M1068 414h26"/>
+  <path fill="#f4f3ee" d="M502 293h69l82.5 138.5V293H721v241h-70L569 396.5V534h-67z"/><path fill="#e11d1e" fill-rule="evenodd" d="M765 293H868.2C927.5 293 953 320.8 953 352.6C953 402.6 900.7 406.4 910.6 407.4C930 409.4 961.1 424.1 961.1 466.3C961.1 503.6 932.1 534 877 534H765zM830 343V388H863.5C877.5 388 886.3 379 886.3 365.5C886.3 352 877.5 343 863.5 343zM830 435.5V484H867C883 484 892.5 474.5 892.5 460C892.5 445 883 435.5 867 435.5z"/>
+</svg>

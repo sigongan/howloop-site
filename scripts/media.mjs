@@ -51,10 +51,10 @@ export const credit = key => `Photo: ${escapeHtml(PHOTOS[key][1])} / Pexels`;
 export const CHANNEL = {name: 'NerdBites', url: 'https://www.youtube.com/@TheNerdBites'};
 
 // Every public video on the channel, with its exact title. `article` is the page with the same title.
-// `read` is an older guide that covers part of the same question.
+// `read` is an older guide that covers part of the same question, and `also` lists more of them. Those pages show the video too.
 export const VIDEOS = [
   {id: '8Ig6nP3oD_w', title: 'Every Steak Explained by a Chef: Worth It or Skip It?', long: true, length: '8:36', read: 'stop-ordering-your-ribeye-medium-rare'},
-  {id: 'Qr_5P729qw0', title: 'Stop Ordering Your Ribeye Medium Rare', article: 'stop-ordering-your-ribeye-medium-rare'},
+  {id: 'Qr_5P729qw0', title: 'Stop Ordering Your Ribeye Medium Rare', article: 'stop-ordering-your-ribeye-medium-rare', also: ['does-resting-steak-keep-it-juicy', 'carryover-cooking']},
   {id: 'qOAI1Ua2Y2U', title: 'Never Order Your Steak Medium in Paris'},
   {id: 'pQ3oTMbUwhQ', title: 'Stop Putting Butter in Before Your Steak', read: 'maillard-reaction-vs-caramelisation'},
   {id: 'na-nh-puJ6U', title: 'You’re Ruining Your Steak 10 Minutes Before You Cook It', read: 'does-searing-seal-in-juices'},
@@ -65,11 +65,15 @@ export const VIDEOS = [
   {id: 'eQkyiu2sIzk', title: 'There’s Milk in McDonald’s Fries'},
   {id: 'Q4QTklmDOA4', title: 'Why Is Beer So Expensive in Australia?'},
   {id: 'BuHKDIE6jh0', title: 'This Chocolate Legally Isn’t Chocolate Anymore'},
-  {id: 'ef6AI8tZeUk', title: 'In Italy, Alfredo Is for Sick People'},
+  {id: 'ef6AI8tZeUk', title: 'In Italy, Alfredo Is for Sick People', read: 'why-sauces-split', also: ['should-you-salt-pasta-water']},
 ];
 export const videoUrl = v => v.long ? `https://www.youtube.com/watch?v=${v.id}` : `https://www.youtube.com/shorts/${v.id}`;
+export const videoFor = slug => VIDEOS.find(v => v.read === slug && !v.long) || VIDEOS.find(v => v.also?.includes(slug));
 // YouTube serves a Short’s cover as a wide picture with the real frame in the middle, so a portrait crop shows the cover.
 export const cover = (v, {eager = false} = {}) => `<img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" width="1280" height="720" alt=""${eager ? '' : ' loading="lazy"'} decoding="async">`;
 
 // A cover that turns into the player when pressed. Nothing but the picture loads from YouTube before that.
 export const player = v => `<a class="player${v.long ? ' player-long' : ''}" href="${videoUrl(v)}" data-video="${v.id}"><span class="player-cover">${cover(v)}<span class="play" aria-hidden="true"></span></span><span class="sr-only">Play the video: ${escapeHtml(v.title)}</span></a>`;
+
+// One portrait card. It opens the page with the same title when there is one, and the video on YouTube when there isn't.
+export const reel = v => `<li><a class="reel" href="${v.article ? `/${v.article}/` : videoUrl(v)}"${v.article ? '' : ' rel="noopener"'}><span class="reel-pic">${cover(v)}</span><span class="reel-do">${v.article ? 'Read the long answer' : 'Watch on YouTube'}</span><span class="reel-title">${escapeHtml(v.title)}</span></a></li>`;

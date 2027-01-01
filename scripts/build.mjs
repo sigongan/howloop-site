@@ -8,7 +8,7 @@ import {calculatorPage, CALC_PATH} from './owners.mjs';
 import {LABEL_PATH, allergenPage, checkPage, examplePage, labelPage, marketPage, methodPage, needPage} from './labels.mjs';
 import {figures} from './figures.mjs';
 import {frontPage, videosPage} from './front.mjs';
-import {CHANNEL, PHOTOS, VIDEOS, cover, credit, photo, photoUrl, player, videoUrl} from './media.mjs';
+import {CHANNEL, PHOTOS, VIDEOS, cover, credit, photo, photoUrl, player, reel, videoFor, videoUrl} from './media.mjs';
 import {countWords, escapeHtml, parseFrontMatter, renderInline, renderMarkdown, smartQuotes} from './markdown.mjs';
 
 // The ::: blocks an article can use besides callouts.
@@ -131,7 +131,7 @@ ${head}${ld}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href="/" aria-label="${site.name} home"><img src="/assets/icon.svg" alt="" width="36" height="36"><span>howloop</span></a>
+    <a class="brand" href="/" aria-label="${site.name} home"><img src="/assets/icon.svg" alt="" width="44" height="44"><span>howloop</span></a>
     <button type="button" id="menu" class="group menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
       <span aria-hidden="true" class="my-1 h-0.5 w-6 bg-white transition duration-200 group-aria-expanded:translate-y-2.5 group-aria-expanded:rotate-45"></span>
       <span aria-hidden="true" class="my-1 h-0.5 w-6 bg-white transition duration-200 group-aria-expanded:opacity-0"></span>
@@ -149,7 +149,7 @@ ${body}
 <footer class="site-footer">
   <div class="foot-grid">
     <div>
-      <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="36" height="36"><span>howloop</span></a>
+      <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="44" height="44"><span>howloop</span></a>
       <p>${escapeHtml(site.tagline)}.</p>
       <p><a href="${CHANNEL.url}" rel="noopener">${CHANNEL.name} on YouTube</a></p>
     </div>
@@ -199,7 +199,9 @@ function articlePage(article, articles, version) {
   const toc = article.headings.length >= 4
     ? `<nav class="toc" aria-label="On this page"><p class="side-name">On this page</p><ol>${article.headings.map(h => `<li><a href="#${h.id}">${renderInline(h.text.replace(/^\d+\.\s*/, ''))}</a></li>`).join('')}</ol></nav>`
     : '';
-  const video = article.video ? `<aside class="watch${article.video.long ? ' watch-long' : ''}" aria-label="The video"><p class="side-name">The video</p>${player(article.video)}<p class="small">“${escapeHtml(article.video.title)}” on <a href="${CHANNEL.url}" rel="noopener">${CHANNEL.name}</a>. Plays here from YouTube.</p></aside>` : '';
+  // The video with the same title, or else one that raises part of the same question.
+  const clip = article.video || videoFor(article.slug), clipName = article.video ? 'The video' : 'Goes with this video';
+  const video = clip ? `<aside class="watch${clip.long ? ' watch-long' : ''}" aria-label="${clipName}"><p class="side-name">${clipName}</p>${player(clip)}<p class="small">“${escapeHtml(clip.title)}” on <a href="${CHANNEL.url}" rel="noopener">${CHANNEL.name}</a>. Plays here from YouTube.</p></aside>` : '';
   const body = `<article class="story">
 <header class="story-head">
   <div class="story-pic">${photo(article.photo, {ratio: 0.72, sizes: '(min-width: 1024px) 64vw, 100vw', eager: true})}</div>
@@ -227,7 +229,11 @@ ${article.html}
   </div>
 </div>
 </article>
-<section class="wrap related" aria-labelledby="related"><h2 id="related">Read next</h2><div class="grid-cards">${related.map(a => card(a)).join('\n')}</div></section>`;
+<section class="wrap related" aria-labelledby="related"><h2 id="related">Read next</h2><div class="grid-cards">${related.map(a => card(a)).join('\n')}</div></section>
+<section class="reels" aria-labelledby="watch"><div class="wrap">
+  <div class="reels-head"><h2 id="watch">Watch next</h2><p>Short films from <a href="${CHANNEL.url}" rel="noopener">${CHANNEL.name} on YouTube</a>.</p></div>
+  <ul class="reel-row" tabindex="0" aria-label="Videos">${VIDEOS.filter(v => !v.long && v !== clip).sort((a, b) => Boolean(b.article) - Boolean(a.article)).slice(0, 6).map(reel).join('')}</ul>
+</div></section>`;
   const jsonLd = [
     {
       '@context': 'https://schema.org',
