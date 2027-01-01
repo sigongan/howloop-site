@@ -62,10 +62,10 @@ export const VIDEOS = [
   {id: 'GGKZVF2h_MI', title: 'Stop Ordering Your Burger Medium Rare'},
   {id: 'uiA0V9qNXZs', title: 'Stop Ordering the Tomahawk Steak'},
   {id: 'uD1iPJvRyrs', title: 'Your Wagyu Steak Can Legally Be Half Angus'},
+  {id: 'UKKX-WM70ak', title: 'Is “Sashimi-Grade” Salmon Worth $5 Extra?'},
   {id: 'eQkyiu2sIzk', title: 'There’s Milk in McDonald’s Fries'},
   {id: 'Q4QTklmDOA4', title: 'Why Is Beer So Expensive in Australia?'},
   {id: 'BuHKDIE6jh0', title: 'This Chocolate Legally Isn’t Chocolate Anymore'},
-  {id: 'ef6AI8tZeUk', title: 'In Italy, Alfredo Is for Sick People', read: 'why-sauces-split', also: ['should-you-salt-pasta-water']},
 ];
 export const videoUrl = v => v.long ? `https://www.youtube.com/watch?v=${v.id}` : `https://www.youtube.com/shorts/${v.id}`;
 export const videoFor = slug => VIDEOS.find(v => v.read === slug && !v.long) || VIDEOS.find(v => v.also?.includes(slug));
