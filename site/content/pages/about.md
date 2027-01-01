@@ -12,7 +12,7 @@ Every long answer carries the same title as its video, so you know you are in th
 
 ## Who runs it
 
-Howloop and NerdBites are run by the same independent team in Queensland, Australia. We have no link to a restaurant group, a cookware brand or a food company.
+Howloop and NerdBites are run together, independently, from Queensland, Australia. No cookware brand or food company owns or pays for either.
 
 AI tools do much of the research, drafting and drawing. They don't get the last word. Claims are checked against the sources listed at the end of each guide, and we say so when nobody has tested something. Read [how we write and check](/editorial-policy/).
 
