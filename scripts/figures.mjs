@@ -176,4 +176,142 @@ function parisLadder() {
   return svg(282, 'The same temperature in three kitchens', 'French schools teach bleu at about 113 degrees Fahrenheit, saignant at 126 to 131, à point at 140 and bien cuit at 149. A US steakhouse chart calls 140 medium. The US beef industry starts medium rare at 145 and medium at 160.', s);
 }
 
-export const figures = {'words-ladder': wordsLadder, anatomy, juiciness, 'fat-scale': fatScale, carryover, knife, pans, probe, rise, 'paris-ladder': parisLadder};
+// Horizontal bar with a rounded end.
+const hbar = (x, y, w, h, c) => `<path d="M${x} ${y}h${Math.max(w - 4, 1).toFixed(1)}a4 4 0 0 1 4 4v${h - 8}a4 4 0 0 1 -4 4h-${Math.max(w - 4, 1).toFixed(1)}z" fill="${c}"/>`;
+// One row of a 100 percent bar. parts: [value, colour, label, label colour]
+const stack = (x0, y, full, h, parts) => {
+  let at = x0, s = '';
+  for (const [v, c, label, ink = '#fff'] of parts) {
+    const w = v / 100 * full;
+    s += rect(at, y, w - 2, h, c, 2) + (label ? t(at + w / 2 - 1, y + h / 2 + 5, label, {a: 'middle', s: 13, w: 600, c: ink}) : '');
+    at += w;
+  }
+  return s;
+};
+
+// 11. What is in a tablespoon of butter. Grams for 14 g at 81% fat, 16.5% water, 1.5% salt, 1% milk solids.
+export const SPOON = [['Fat', 11.3], ['Water', 2.3], ['Salt', 0.2], ['Milk solids', 0.14]];
+function butterSpoon() {
+  const x0 = 92, full = W - x0 - 64;
+  let s = t(x0, 16, 'Grams in one tablespoon of butter', {s: 12.5, c: SOFT});
+  SPOON.forEach(([name, g], k) => {
+    const y = 30 + k * 36, c = k === 3 ? RED : k === 0 ? FAT_EDGE : k === 1 ? BLUE : '#a9a196';
+    s += t(x0 - 9, y + 16, name, {a: 'end', s: 13, w: k === 3 ? 700 : 400}) + hbar(x0, y, Math.max(g / 11.3 * full, 5), 22, c) + t(x0 + Math.max(g / 11.3 * full, 5) + 8, y + 16, k === 3 ? '0.14 g, the part that burns' : `${g} g`, {s: 13, w: 600});
+  });
+  s += line(x0, 26, x0, 30 + 4 * 36 - 8, SOFT);
+  return svg(178, 'What is in a tablespoon of butter', 'About 11.3 grams of fat, 2.3 grams of water, 0.2 grams of salt and 0.14 grams of milk solids. The milk solids are the part that burns.', s);
+}
+
+// 12. Published temperatures for butter, next to the heat of a sear.
+function butterBurn() {
+  const x = f => 20 + (f - 225) * (W - 40) / (515 - 225);
+  const row = (y, name, list, c) => t(20, y - 16, name, {w: 600}) + line(x(225), y, x(515), y, GRID) + list.map(f => dot(x(f), y, c, 6) + t(x(f), y + 22, `${f}°`, {a: 'middle', s: 12.5, c: SOFT})).join('');
+  let s = rect(x(400), 26, x(500) - x(400), 232, '#f6d9d3', 3) + t(x(450), 17, 'pan for a hard sear', {a: 'middle', s: 12.5, w: 600, c: RED});
+  s += row(64, 'Whole butter', [250, 350, 392], FAT_EDGE) + row(140, 'Clarified butter', [400], BLUE) + row(216, 'Ghee', [450, 482], BLUE);
+  s += line(x(225), 258, x(515), 258, SOFT);
+  for (let f = 250; f <= 500; f += 50) s += line(x(f), 258, x(f), 264, SOFT) + t(x(f), 280, `${f}°F`, {a: 'middle', s: 12.5, c: SOFT});
+  return svg(288, 'Where butter burns and where a steak sears', 'Published burning points for whole butter are 250, 350 and 392 degrees Fahrenheit. Clarified butter is given as 400, ghee as 450 and 482. A hard sear needs a pan at 400 to 500.', s);
+}
+
+// 13. Bacteria on a steak and in a patty.
+function steakPatty() {
+  const r = random(41);
+  let s = t(103, 18, 'Steak', {a: 'middle', w: 600, s: 15}) + t(317, 18, 'Burger', {a: 'middle', w: 600, s: 15});
+  const germ = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#ffd23f" stroke="${INK}" stroke-width="1"/>`;
+  s += `<rect x="12" y="44" width="182" height="74" rx="16" fill="${MEAT}"/>` + flecks(103, 81, 80, 28, 22, 12, 9);
+  for (let k = 0; k < 13; k++) s += germ(24 + k * 13.2, 44 + (r() - 0.5) * 3) + germ(24 + k * 13.2, 118 + (r() - 0.5) * 3);
+  s += `<rect x="226" y="44" width="182" height="74" rx="34" fill="#a8453b"/>` + Array.from({length: 90}, () => `<circle cx="${(244 + r() * 146).toFixed(1)}" cy="${(50 + r() * 62).toFixed(1)}" r="${(1.5 + r() * 2.5).toFixed(1)}" fill="${r() > 0.6 ? FAT : '#c4675c'}"/>`).join('');
+  for (let k = 0; k < 26; k++) s += germ(246 + (k % 9) * 17.6 + (r() - 0.5) * 8, 56 + Math.floor(k / 9) * 25 + (r() - 0.5) * 10);
+  s += rect(8, 128, 190, 7, '#3b3532', 2) + rect(222, 128, 190, 7, '#3b3532', 2);
+  s += t(103, 158, 'The germs are outside,', {a: 'middle'}) + t(103, 175, 'where the heat hits first.', {a: 'middle'}) + t(317, 158, 'The germs are everywhere,', {a: 'middle'}) + t(317, 175, 'and the middle heats last.', {a: 'middle'});
+  return svg(184, 'Where bacteria sit on a steak and in a burger', 'On a steak the bacteria sit on the top and bottom surfaces. In a burger they are spread all the way through, including the middle.', s);
+}
+
+// 14. Minutes of holding time for a 6.5 log cut in Salmonella (USDA Appendix A). Log scale.
+export const HOLD = [[130, 112 * 60, '112 minutes'], [135, 36 * 60, '36 minutes'], [140, 12 * 60, '12 minutes'], [145, 4 * 60, '4 minutes'], [150, 67, '67 seconds'], [155, 22, '22 seconds'], [158, 1, 'at once']];
+function killTime() {
+  const x0 = 62, full = W - x0 - 96, w = sec => Math.max(Math.log10(sec / 5) / Math.log10(6720 / 5) * full, 5);
+  let s = t(x0, 16, 'Time the middle has to stay at each temperature', {s: 12.5, c: SOFT});
+  HOLD.forEach(([f, sec, label], k) => {
+    const y = 28 + k * 30;
+    s += t(x0 - 9, y + 15, `${f}°F`, {a: 'end', s: 13}) + hbar(x0, y, w(Math.max(sec, 5)), 20, k === 6 ? BLUE : RED) + t(x0 + w(Math.max(sec, 5)) + 8, y + 15, label, {s: 13, w: 600});
+  });
+  s += line(x0, 24, x0, 28 + 7 * 30 - 6, SOFT) + t(x0, 256, 'The bars use a log scale: each step is a jump, not a slope.', {s: 12.5, c: SOFT});
+  return svg(264, 'How long ground beef has to stay hot', HOLD.map(([f, , l]) => `${f} degrees Fahrenheit: ${l}`).join('. ') + '.', s);
+}
+
+// 15. What is left of a bone-in rib after 35 days (Laster 2008, in Dashdorj 2016).
+function dryYield() {
+  const row = (y, name, parts) => t(0, y - 9, name, {w: 600}) + stack(0, y, W, 34, parts);
+  let s = row(26, 'Aged dry, 35 days', [[63.5, MEAT, '63.5% sold'], [22.8, '#4a332c', '22.8%'], [11.7, BLUE, '11.7%'], [2, FAT_EDGE, '']]);
+  s += row(98, 'Aged in a bag, 35 days', [[88.1, MEAT, '88.1% sold'], [2.5, '#4a332c', ''], [9.4, FAT_EDGE, '9.4%', INK]]);
+  [[0, MEAT, 'Meat you can buy'], [150, '#4a332c', 'Cut away as waste'], [0, BLUE, 'Dried into the air', 1], [150, FAT_EDGE, 'Fat trim and other', 1]].forEach(([x, c, n, r = 0]) => { s += rect(x, 150 + r * 22, 12, 12, c, 2) + t(x + 18, 161 + r * 22, n, {s: 12.5}); });
+  return svg(190, 'What is left after aging a rib of beef', 'Aged dry for 35 days, 63.5 percent could be sold, 22.8 percent was cut away as waste and 11.7 percent dried into the air. Aged in a bag, 88.1 percent could be sold and 2.5 percent was waste.', s);
+}
+
+// 16. Which steak tasters preferred (Sitz 2006).
+function dryTaste() {
+  const row = (y, name, a, b) => t(0, y - 9, name, {w: 600}) + stack(0, y, W, 34, [[a, BLUE, `${a}%`], [+(100 - a - b).toFixed(1), '#d8d1c5', `${(100 - a - b).toFixed(1)}%`, INK], [b, MEAT_DARK, `${b}%`]]);
+  let s = row(26, 'Choice beef', 39.2, 29.3) + row(98, 'Prime beef', 45.8, 27.5);
+  [[0, BLUE, 'Preferred wet-aged'], [150, '#d8d1c5', 'No preference'], [275, MEAT_DARK, 'Preferred dry-aged']].forEach(([x, c, n]) => { s += rect(x, 150, 12, 12, c, 2) + t(x + 17, 161, n, {s: 12.5}); });
+  return svg(170, 'Which steak people preferred', 'With Choice beef 39.2 percent preferred wet-aged and 29.3 percent dry-aged. With Prime beef 45.8 percent preferred wet-aged and 27.5 percent dry-aged.', s);
+}
+
+// 17. The surface of a salted steak over time.
+function saltWait() {
+  const x0 = 10;
+  const zones = [[0, 62, '0 to 3 min', 'dry', '#3f8f5b', 'cook now'], [62, 150, '4 to 40 min', 'wet', RED, 'don’t cook'], [212, 188, '40 min and longer', 'dry again', '#3f8f5b', 'cook from here on']];
+  let s = '';
+  for (const [x, w, time, , c, say] of zones) s += rect(x0 + x, 30, w - 3, 30, c, 3) + t(x0 + x + (w - 3) / 2, 20, time, {a: 'middle', s: 12.5, w: 600}) + (w > 70 ? t(x0 + x + (w - 3) / 2, 50, say, {a: 'middle', c: '#fff', w: 600}) : t(x0 + x + (w - 3) / 2, 50, 'cook', {a: 'middle', c: '#fff', w: 600}));
+  // three small steaks seen from the side
+  const steak = (cx, kind) => {
+    let p = `<rect x="${cx - 52}" y="92" width="104" height="44" rx="10" fill="${MEAT}"/>`;
+    const r = random(kind * 7 + 3);
+    if (kind === 0) for (let k = 0; k < 15; k++) { const px = cx - 45 + k * 6.4, py = 86 + r() * 3; p += `<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="4" height="4" fill="#fff" stroke="${SOFT}" stroke-width=".8"/>`; }
+    if (kind === 1) for (let k = 0; k < 9; k++) { const px = cx - 44 + k * 11; p += `<path d="M${px - 5} 93a5 ${(5 + r() * 3).toFixed(1)} 0 0 1 10 0z" fill="#8cc3ea" stroke="${BLUE}" stroke-width="1"/>`; }
+    if (kind === 2) p += `<rect x="${cx - 52}" y="92" width="104" height="13" rx="6" fill="${MEAT_DARK}"/>` + Array.from({length: 14}, (_, k) => `<circle cx="${(cx - 44 + k * 6.8).toFixed(1)}" cy="${(97 + r() * 8).toFixed(1)}" r="1.5" fill="#fff"/>`).join('');
+    return p;
+  };
+  s += steak(66, 0) + steak(210, 1) + steak(354, 2);
+  s += [[66, 'Dry crystals', 'on top'], [210, 'Salt has pulled', 'water out'], [354, 'Water and salt', 'have gone back in']].map(([x, a, b]) => t(x, 158, a, {a: 'middle'}) + t(x, 175, b, {a: 'middle'})).join('');
+  return svg(184, 'What the surface does after you salt a steak', 'For the first three minutes the salt sits dry on top. From about 4 to 40 minutes the surface is wet. From about 40 minutes the water and salt have gone back in and the surface is dry again.', s);
+}
+
+// 18. Our sum: degrees a 12 inch pan gives up to boil away water. Grams × 2,654 J, over the stored heat in PANS (BTU per 100°F).
+export const dropFor = (grams, btu) => grams * 2654 / (btu * 1055.06) * 100;
+function panDrop() {
+  const list = [['Cast iron', 89], ['Aluminum nonstick', 65], ['Carbon steel', 54], ['Clad stainless', 50]], x0 = 130, full = W - x0 - 58;
+  let s = rect(x0, 2, 12, 12, '#8cc3ea', 2) + t(x0 + 18, 13, 'a teaspoon', {s: 12.5}) + rect(x0 + 104, 2, 12, 12, BLUE, 2) + t(x0 + 122, 13, 'a tablespoon', {s: 12.5});
+  list.forEach(([name, btu], k) => {
+    const y = 30 + k * 46;
+    s += t(x0 - 9, y + 22, name, {a: 'end', s: 12.5});
+    [[5, '#8cc3ea', 0], [15, BLUE, 18]].forEach(([g, c, d]) => { const v = dropFor(g, btu); s += hbar(x0, y + d, v / 76 * full, 16, c) + t(x0 + v / 76 * full + 7, y + d + 12.5, `−${Math.round(v)}°F`, {s: 12.5, w: 600}); });
+  });
+  s += line(x0, 26, x0, 30 + 4 * 46 - 8, SOFT);
+  return svg(214, 'How far a hot pan cools to boil off water', list.map(([n, b]) => `${n}: ${Math.round(dropFor(5, b))} degrees Fahrenheit for a teaspoon, ${Math.round(dropFor(15, b))} for a tablespoon`).join('. ') + '.', s);
+}
+
+// 19. Depth where the salt is half as strong as at the surface: 0.954 × √(D·t), D = 4.22e-10 m²/s. Millimetres.
+export const saltDepth = minutes => 0.9539 * Math.sqrt(4.22e-10 * minutes * 60) * 1000;
+function saltDepthChart() {
+  const times = [['10 min', 10], ['45 min', 45], ['4 hours', 240], ['24 hours', 1440]], top = 44, scale = 7.2, h = 19 * scale;
+  let s = t(20, 16, 'Top half of a 1½ inch steak, drawn to scale', {s: 12.5, c: SOFT});
+  times.forEach(([name, m], k) => {
+    const x = 20 + k * 82, d = saltDepth(m);
+    s += rect(x, top, 74, h, MEAT, 3) + rect(x, top, 74, d * scale, '#fff3d6', 2) + line(x, top + d * scale, x + 74, top + d * scale, INK, 1.5) + t(x + 37, top - 8, name, {a: 'middle', s: 13, w: 600}) + t(x + 37, top + Math.max(d * scale, 4) + 20, `${d.toFixed(1)} mm`, {a: 'middle', s: 13, w: 600, c: '#fff'});
+  });
+  s += line(356, top, 356, top + h, SOFT) + line(351, top, 361, top, SOFT) + line(351, top + h, 361, top + h, SOFT) + t(366, top + h / 2 - 2, '19 mm', {s: 12.5, w: 600}) + t(366, top + h / 2 + 14, 'to the', {s: 12.5}) + t(366, top + h / 2 + 30, 'middle', {s: 12.5});
+  return svg(top + h + 8, 'How deep salt gets', times.map(([n, m]) => `After ${n}: ${saltDepth(m).toFixed(1)} millimeters`).join('. ') + '. The middle of the steak is 19 millimeters down.', s);
+}
+
+// 20. Meat and bone in two tomahawks, from the sellers' figures.
+function tomahawkWeight() {
+  const row = (y, name, parts) => t(0, y - 9, name, {w: 600}) + stack(0, y, W, 34, parts);
+  let s = row(26, 'A 1.2 kg steak from a UK butcher', [[75, MEAT, '900 g to eat'], [25, BONE, '300 g', INK]]);
+  s += row(98, 'A 40 oz steak from a US seller', [[72.5, MEAT, '29 oz to eat'], [27.5, BONE, '11 oz', INK]]);
+  s += `<rect x="315.5" y="26.5" width="102" height="33" rx="2" fill="none" stroke="#b9ad97"/><rect x="305" y="98.5" width="112.5" height="33" rx="2" fill="none" stroke="#b9ad97"/>`;
+  s += rect(0, 150, 12, 12, MEAT, 2) + t(18, 161, 'Meat and fat', {s: 12.5}) + `<rect x="125.5" y="150.5" width="11" height="11" rx="2" fill="${BONE}" stroke="#b9ad97"/>` + t(143, 161, 'Bone', {s: 12.5});
+  return svg(170, 'How much of a tomahawk is bone', 'A 1.2 kilogram steak from a UK butcher has about 900 grams to eat and 300 grams of bone. A 40 ounce steak from a US seller has about 29 ounces to eat and 11 ounces of bone.', s);
+}
+
+export const figures = {'words-ladder': wordsLadder, anatomy, juiciness, 'fat-scale': fatScale, carryover, knife, pans, probe, rise, 'paris-ladder': parisLadder, 'butter-spoon': butterSpoon, 'butter-burn': butterBurn, 'steak-patty': steakPatty, 'kill-time': killTime, 'dry-yield': dryYield, 'dry-taste': dryTaste, 'salt-wait': saltWait, 'pan-drop': panDrop, 'salt-depth': saltDepthChart, 'tomahawk-weight': tomahawkWeight};

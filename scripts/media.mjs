@@ -10,6 +10,16 @@ export const PHOTOS = {
   'steak-sliced': [8694617, 'Nadin Sh', 'Slices of grilled steak with pink centers'],
   'steak-frites': [41557135, 'Tetiana Stepanets', 'Plates of grilled steak and fries with small pots of sauce'],
   bistro: [20380436, 'Karography', 'Small round tables outside a bistro with a lunch menu painted on the wall'],
+  'butter-steak': [39028239, 'Bimbim Sindu', 'A steak in a pan of foaming butter with garlic and rosemary on top'],
+  'butter-pan': [7613443, 'Los Muertos Crew', 'Tongs turning a browned piece of meat in a dry gray pan'],
+  'burger-grill': [37245456, 'Caio Niceas', 'Burger patties browning on a grill'],
+  'burger-raw': [8477222, 'Los Muertos Crew', 'Raw burger patties on a steel tray'],
+  'dry-aged': [11898906, 'Pits Riccardo', 'A thick bone-in piece of dark-crusted beef on a board beside a bottle of wine'],
+  'dry-aged-slab': [13279401, 'Dana Sredojevic', 'A large raw slab of beef on the bone, seen from the cut side'],
+  salting: [10201880, 'Skyler Ewing', 'Coarse salt falling onto a thick raw steak'],
+  'salt-rack': [9698109, 'Airam Dato-on', 'Two raw steaks on a wire rack over a metal tray'],
+  tomahawk: [36750232, 'Mohamed Olwy', 'A grilled tomahawk steak with a long bare bone on a wooden board'],
+  'tomahawk-board': [29306152, 'Engin Akyurt', 'A sliced steak beside its long bone on a round wooden board'],
   tools: [29462835, 'Owen.outdoors', 'Steel frying pans hanging from hooks in a shop'],
   knife: [32878603, 'Jonathan', 'A kitchen knife with a wooden handle on a thick board'],
   board: [8093950, 'Mikhail Nilov', 'A knife resting on a cutting board'],
@@ -48,6 +58,18 @@ export function photo(key, {ratio = 2 / 3, sizes = '100vw', eager = false, cls =
   const widths = [400, 640, 960, 1280, 1800];
   return `<img${cls ? ` class="${cls}"` : ''} src="${at(960)}" srcset="${widths.map(w => `${at(w)} ${w}w`).join(', ')}" sizes="${sizes}" width="960" height="${Math.round(960 * ratio)}" alt="${escapeHtml(alt ?? PHOTOS[key][2])}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 }
+// Cut faces at two or more temperatures, made with an image generator (Nano Banana 3). They show what the text says; they are never evidence.
+// Every caption on the page has to say so. key: [[file, label, alt text], ...]
+export const CUTS = {
+  ribeye: [
+    ['ribeye-130f-v2', 'Medium rare, 130°F (54°C)', 'The cut side of a ribeye: red meat on both sides of a pale, solid wedge of fat'],
+    ['ribeye-140f-v2', 'Medium, 140°F (60°C)', 'The same ribeye with pale rosy pink meat and a slightly more golden wedge of fat'],
+  ],
+};
+export function cuts(key) {
+  if (!CUTS[key]) throw new Error(`Unknown cuts "${key}"`);
+  return CUTS[key].map(([file, label, alt]) => `<p class="cut-name">${escapeHtml(label)}</p><img src="/assets/cuts/${file}.webp" srcset="/assets/cuts/${file}-800.webp 800w, /assets/cuts/${file}.webp 1568w" sizes="(min-width: 1024px) 680px, 100vw" width="1568" height="597" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">`).join('');
+}
 export const credit = key => `Photo: ${escapeHtml(PHOTOS[key][1])} / Pexels`;
 
 export const CHANNEL = {name: 'NerdBites', url: 'https://www.youtube.com/@TheNerdBites'};
@@ -58,11 +80,11 @@ export const VIDEOS = [
   {id: '8Ig6nP3oD_w', title: 'Every Steak Explained by a Chef: Worth It or Skip It?', long: true, length: '8:36', read: 'stop-ordering-your-ribeye-medium-rare'},
   {id: 'Qr_5P729qw0', title: 'Stop Ordering Your Ribeye Medium Rare', article: 'stop-ordering-your-ribeye-medium-rare', also: ['does-resting-steak-keep-it-juicy', 'carryover-cooking']},
   {id: 'qOAI1Ua2Y2U', title: 'Never Order Your Steak Medium in Paris', article: 'never-order-your-steak-medium-in-paris'},
-  {id: 'pQ3oTMbUwhQ', title: 'Stop Putting Butter in Before Your Steak', read: 'maillard-reaction-vs-caramelisation'},
-  {id: 'na-nh-puJ6U', title: 'You’re Ruining Your Steak 10 Minutes Before You Cook It', read: 'does-searing-seal-in-juices'},
-  {id: 'e_Hnk30e1wg', title: 'Is Dry-Aged Beef Actually Worth It?'},
-  {id: 'GGKZVF2h_MI', title: 'Stop Ordering Your Burger Medium Rare'},
-  {id: 'uiA0V9qNXZs', title: 'Stop Ordering the Tomahawk Steak'},
+  {id: 'pQ3oTMbUwhQ', title: 'Stop Putting Butter in Before Your Steak', article: 'stop-putting-butter-in-before-your-steak', also: ['maillard-reaction-vs-caramelisation']},
+  {id: 'na-nh-puJ6U', title: 'You’re Ruining Your Steak 10 Minutes Before You Cook It', article: 'youre-ruining-your-steak-10-minutes-before-you-cook-it', also: ['does-searing-seal-in-juices', 'how-brining-works']},
+  {id: 'e_Hnk30e1wg', title: 'Is Dry-Aged Beef Actually Worth It?', article: 'is-dry-aged-beef-actually-worth-it'},
+  {id: 'GGKZVF2h_MI', title: 'Stop Ordering Your Burger Medium Rare', article: 'stop-ordering-your-burger-medium-rare'},
+  {id: 'uiA0V9qNXZs', title: 'Stop Ordering the Tomahawk Steak', article: 'stop-ordering-the-tomahawk-steak'},
   {id: 'uD1iPJvRyrs', title: 'Your Wagyu Steak Can Legally Be Half Angus'},
   {id: 'UKKX-WM70ak', title: 'Is “Sashimi-Grade” Salmon Worth $5 Extra?'},
   {id: 'eQkyiu2sIzk', title: 'There’s Milk in McDonald’s Fries'},

@@ -22,6 +22,8 @@ If a guide disagrees with our own video, the guide says where and why.
 
 AI tools help us find sources, draft text, write the code for the diagrams and check numbers. A claim stays only if a listed source or a shown calculation supports it. We don't invent tests, quotes, reviews or people.
 
+A few pictures, such as steaks cut open at two temperatures, are made with an AI image tool. The caption says so each time. They show what the sources describe, and we never use one as proof.
+
 ## Pictures
 
 Photos are real photographs from [Pexels](https://www.pexels.com/), credited to the photographer. They show the subject, not our own kitchen. Diagrams and charts are our own, and each one names the source of its numbers.
