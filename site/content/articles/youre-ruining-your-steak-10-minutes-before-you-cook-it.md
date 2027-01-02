@@ -43,7 +43,7 @@ Steam gives you gray meat. By the time the water is gone, the layer under the su
 We did the sum. Turning a gram of fridge-cold water into steam takes about 2,650 joules. We set that against the heat that different pans hold, using the figures from [our pan guide](/how-to-choose-kitchen-tools/).
 
 :::figure pan-drop
-Howloop’s own sum, not a kitchen test. It counts only the heat stored in an empty 12 inch pan. The burner puts some of it back.
+Our own sum, not a kitchen test. It counts only the heat stored in an empty 12 inch pan. The burner puts some of it back.
 :::
 
 A teaspoon of water is a nuisance. It takes about 14°F out of a cast-iron pan. A tablespoon takes about 42°F. In a thinner stainless pan, the same tablespoon takes about 75°F. That is the difference between a sear and a simmer, before the cold steak has taken its own share.
@@ -57,7 +57,7 @@ Not very. People say an overnight salting seasons the steak all the way through.
 Researchers timed salt moving through pork loin. Using their figure, we worked out how deep it is before the salt falls to half its strength at the surface.
 
 :::figure salt-depth
-Howloop’s own calculation, from a speed measured in pork at 68°F (20°C). In a cold fridge, salt moves more slowly.
+Our own calculation, from a speed measured in pork at 68°F (20°C). In a cold fridge, salt moves more slowly.
 :::
 
 After 10 minutes it has gone about half a millimeter. After 45 minutes, one millimeter. After a full day, nearly 6. The middle of a 1½ inch steak is 19 millimeters down.
