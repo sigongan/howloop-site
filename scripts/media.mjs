@@ -48,6 +48,18 @@ export function photo(key, {ratio = 2 / 3, sizes = '100vw', eager = false, cls =
   const widths = [400, 640, 960, 1280, 1800];
   return `<img${cls ? ` class="${cls}"` : ''} src="${at(960)}" srcset="${widths.map(w => `${at(w)} ${w}w`).join(', ')}" sizes="${sizes}" width="960" height="${Math.round(960 * ratio)}" alt="${escapeHtml(alt ?? PHOTOS[key][2])}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 }
+// Cut faces at two or more temperatures, made with an image generator (Nano Banana 3). They show what the text says; they are never evidence.
+// Every caption on the page has to say so. key: [[file, label, alt text], ...]
+export const CUTS = {
+  ribeye: [
+    ['ribeye-130f', 'Medium rare, 130°F (54°C)', 'The cut side of a ribeye: red meat on both sides of a pale, solid wedge of fat'],
+    ['ribeye-140f', 'Medium, 140°F (60°C)', 'The same ribeye with rosy pink meat and a softer, more golden, see-through wedge of fat'],
+  ],
+};
+export function cuts(key) {
+  if (!CUTS[key]) throw new Error(`Unknown cuts "${key}"`);
+  return CUTS[key].map(([file, label, alt]) => `<p class="cut-name">${escapeHtml(label)}</p><img src="/assets/cuts/${file}.webp" srcset="/assets/cuts/${file}-800.webp 800w, /assets/cuts/${file}.webp 1568w" sizes="(min-width: 1024px) 680px, 100vw" width="1568" height="597" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">`).join('');
+}
 export const credit = key => `Photo: ${escapeHtml(PHOTOS[key][1])} / Pexels`;
 
 export const CHANNEL = {name: 'NerdBites', url: 'https://www.youtube.com/@TheNerdBites'};

@@ -8,7 +8,7 @@ import {calculatorPage, CALC_PATH} from './owners.mjs';
 import {LABEL_PATH, allergenPage, checkPage, examplePage, labelPage, marketPage, methodPage, needPage} from './labels.mjs';
 import {figures} from './figures.mjs';
 import {frontPage, videosPage} from './front.mjs';
-import {CHANNEL, PHOTOS, VIDEOS, cover, credit, photo, photoUrl, player, reel, videoFor, videoUrl} from './media.mjs';
+import {CHANNEL, PHOTOS, VIDEOS, cover, credit, cuts, photo, photoUrl, player, reel, videoFor, videoUrl} from './media.mjs';
 import {countWords, escapeHtml, parseFrontMatter, renderInline, renderMarkdown, smartQuotes} from './markdown.mjs';
 
 // The ::: blocks an article can use besides callouts.
@@ -17,6 +17,7 @@ const blocks = {
     if (!figures[name]) throw new Error(`Unknown figure "${name}"`);
     return `<figure class="figure">${figures[name]()}<figcaption>${caption}</figcaption></figure>`;
   },
+  cuts: (key, caption) => `<figure class="picture cuts">${cuts(key)}<figcaption>${caption}</figcaption></figure>`,
   photo: (key, caption) => `<figure class="picture">${photo(key, {sizes: '(min-width: 1024px) 680px, 100vw'})}<figcaption>${caption} <span class="credit">${credit(key)}</span></figcaption></figure>`,
 };
 
