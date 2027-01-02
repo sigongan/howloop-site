@@ -7,7 +7,7 @@ published: 2026-11-18
 updated: 2027-01-02
 summary:
   - Salt loosens and partly dissolves muscle proteins, so meat holds on to more water when it is cooked.
-  - Wet brining adds water and seasoning; dry brining (salting ahead) seasons deeply without diluting flavor and gives crisper skin.
+  - Wet brining adds water and seasoning; dry brining (salting ahead) seasons below the surface without diluting flavor and gives crisper skin.
   - Measure salt by weight, keep brining meat cold, and don't overdo the time or strength.
 ---
 Brined chicken and pork are noticeably juicier than unbrined ones, not because of a trick, but because salt changes the proteins that hold water in meat. Understanding what salt is doing makes it easy to choose between a wet brine and a dry one, and to avoid the mistakes that leave meat spongy or too salty.
@@ -25,15 +25,15 @@ When salt dissolves in meat, its sodium and chloride ions interact with the prot
 1. **The filaments swell.** Chloride ions in particular bind to the proteins and increase the repulsion between neighboring filaments, pushing them further apart. The lattice opens up and can hold more water. Classic research by Offer and Trinick showed myofibrils (the bundles of filaments inside each muscle fiber) swelling markedly in salt solutions of the strength used in meat processing.
 2. **Some proteins partly dissolve.** Salt makes part of the myosin soluble. Dissolved proteins form a gel when they're heated, trapping water rather than letting it run out.
 
-The combined effect is meat that starts with more water (wet-brined meat can gain several per cent of its weight) and loses less during cooking. Salt also changes how muscle proteins react to heat, so they contract less forcefully.
+The combined effect is meat that starts with more water (wet-brined meat can gain several percent of its weight) and loses less during cooking. Salt also changes how muscle proteins react to heat, so they contract less forcefully.
 
-There's a bonus: the meat is **seasoned all the way through**, not just on the surface.
+There's a bonus: the meat is **seasoned below the surface**, not just on it. Salt travels slowly, though. By [our sum](/youre-ruining-your-steak-10-minutes-before-you-cook-it/), it gets only about a quarter of an inch in during the first day.
 
 ## Wet brining
 
 A wet brine is a solution of salt (and often sugar and aromatics) in water. The meat is submerged and refrigerated for anything from 30 minutes for fish or small cuts to 12–24 hours for a whole bird.
 
-Typical home brines are around **3–6% salt by weight**, for example 50 g of salt in 1 liter of water is 5%. The stronger the brine, the shorter the time needed.
+Typical home brines are around **3–6% salt by weight**. For example, 50 g of salt in 1 liter of water is about 5%. The stronger the brine, the shorter the time needed.
 
 **Strengths:** maximum juiciness, especially for lean meat like chicken breast, turkey and pork loin.
 
@@ -51,9 +51,9 @@ Our sum for 1 kilogram of meat. It shows the saltiest the whole pot can ever get
 
 A dry brine is simply **salting meat well ahead of cooking**, usually about 1% of the meat's weight in salt (10 g per kilo), spread evenly over the surface, then refrigerated uncovered for anything from an hour to two days.
 
-At first, salt draws moisture out of the surface. Give it time, though, and the salt dissolves in that liquid, which is then drawn back into the meat as the proteins loosen. After roughly 40 minutes to an hour the surface moisture starts to disappear again, and after a day or so the salt has spread well into the meat.
+At first, salt draws moisture out of the surface. Give it time, though, and the salt dissolves in that liquid, which is then drawn back into the meat as the proteins loosen. After roughly 40 minutes to an hour the surface moisture starts to disappear again, and after a day or so the salt is well below the surface.
 
-**Strengths:** deep seasoning without added water, so the meat tastes more of itself; a dry surface that browns quickly and gives crisp poultry skin; and no tub of brine in the fridge.
+**Strengths:** seasoning below the surface without added water, so the meat tastes more of itself; a dry surface that browns quickly and gives crisp poultry skin; and no tub of brine in the fridge.
 
 **Weaknesses:** slightly less juiciness gain than a wet brine for very lean cuts, and it needs planning.
 
@@ -81,7 +81,7 @@ Kitchens often dry-brine proteins as part of the morning prep: chicken thighs, p
 
 ## The takeaway
 
-Salt opens up and partly dissolves muscle proteins, so meat holds more water when it is cooked. Use a wet brine when you want maximum juiciness in lean meat, a dry brine when you want deep seasoning and crisp skin, measure salt by weight, and keep everything cold.
+Salt opens up and partly dissolves muscle proteins, so meat holds more water when it is cooked. Use a wet brine when you want maximum juiciness in lean meat, a dry brine when you want good seasoning and crisp skin, measure salt by weight, and keep everything cold.
 
 ## Sources
 
