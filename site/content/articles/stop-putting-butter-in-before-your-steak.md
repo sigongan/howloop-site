@@ -38,7 +38,7 @@ The black specks on the steak are burnt milk. Nothing you do later takes the tas
 The video says butter burns at 350°F (177°C). That is a fair kitchen number, but you will find very different ones.
 
 :::figure butter-burn
-The dots are published figures for when each fat smokes or burns. Two sources give more than one answer for ghee. The red band is the pan temperature one recipe site recommends for a sear.
+The dots are published figures for when each fat smokes or burns. For ghee, two sources give two answers. The red band is the pan temperature one recipe site recommends for a sear.
 :::
 
 AmazingRibs puts whole butter at about 250°F (121°C). The Takeout says about 350°F. The food writers behind Ideas in Food watched it smoke and burn at 392°F (200°C).

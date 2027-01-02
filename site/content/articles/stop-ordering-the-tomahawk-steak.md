@@ -68,7 +68,7 @@ This is the best argument for paying. “The bone flavors the meat.” Researche
 
 They cooked steaks with the bone and without, and served them to 144 people. The bone made no difference to the flavor scores. People did call the bone-in ribeye acceptable for tenderness, and overall, a little more often.
 
-A trained panel tried the same kind of steaks. Those are people who taste meat for a living, and they did find the bone-in ribeye more flavorful. So there may be something there. It is small enough that ordinary diners didn’t notice.
+A trained panel tried the same kind of steaks. Those are people trained to score meat, and they did find the bone-in ribeye more flavorful. So there may be something there. It is small enough that ordinary diners didn’t notice.
 
 It makes sense when you look at the bone. The marrow is sealed inside a hard wall, and a steak cooks for minutes, not the hours a stock takes. Almost nothing can get out. And most of a tomahawk’s bone isn’t touching meat at all. The handle sticks out into the air.
 

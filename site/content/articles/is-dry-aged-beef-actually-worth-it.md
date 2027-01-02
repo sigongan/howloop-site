@@ -20,7 +20,7 @@ The video gives a one-minute answer. This page is the long one. It covers where 
 
 Fresh beef is tough. After slaughter, enzymes that were already in the muscle start to cut its fibers, and the meat softens over days and weeks. That happens at every price. The question is what surrounds the meat while it does.
 
-- **Wet aging.** The beef sits in a sealed vacuum bag, in its own juice. Almost nothing is lost. Nearly all supermarket beef is aged this way, often on the truck.
+- **Wet aging.** The beef sits in a sealed vacuum bag, in its own juice. Almost nothing is lost. Most supermarket beef is aged this way, often while it travels.
 - **Dry aging.** The beef sits uncovered in a cold room, at 32 to 39°F (0 to 4°C), with a steady breeze and controlled damp air. The outside dries into a dark crust, which is cut off and thrown away.
 
 Same enzymes, same clock. One of them loses water to the air, and grows a crust.
@@ -67,7 +67,7 @@ Researchers in Japan grew a mold often found on aged beef and measured the meat 
 
 The question isn’t closed. In that study the beef with mold also got softer over four weeks, though the authors said the plain beef varied too much to be sure the mold was the reason. A 2016 review credits another mold, *Thamnidium*, with helping tenderness. But the picture of mold softening a steak from edge to edge goes further than the evidence we found.
 
-The smell is another matter. The Japanese team picked its mold because it smelled of nuts and fried potato, and reported that it passed savory smells on to the beef. You smell a steak before you chew it, so a thin layer can count for a lot.
+The smell is another matter. The Japanese team’s mold smelled of nuts and fried potato, and they reported that it passed savory smells on to the beef. You smell a steak before you chew it, so a thin layer can count for a lot.
 
 ## Do people like it better?
 
