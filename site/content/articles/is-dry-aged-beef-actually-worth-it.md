@@ -1,11 +1,11 @@
 ---
 title: Is Dry-Aged Beef Actually Worth It?
-description: More than a third of a dry-aged rib never reaches the counter. Here is what you pay for, what it does to the taste, and why most people in one study preferred the cheaper steak.
+description: More than a third of a dry-aged rib never reaches the counter. Here is what you pay for, what it does to the taste, and why more people in one study picked the steak aged in a bag.
 category: meat
 order: 4
 published: 2027-01-02
 video: e_Hnk30e1wg
-photo: dry-aged
+photo: dry-aged-slab
 related: stop-ordering-your-ribeye-medium-rare, stop-ordering-the-tomahawk-steak, maillard-reaction-vs-caramelisation
 summary:
   - You pay more because there is less left. In one study, a bone-in rib aged dry for 35 days gave 63.5 percent sellable meat. Aged in a bag, it gave 88.1 percent.
@@ -101,8 +101,8 @@ Two things keep us careful. The dry-aged steaks spent an extra week in vacuum ba
 - **Sear in oil.** [Butter burns first](/stop-putting-butter-in-before-your-steak/), and burnt milk hides the nutty taste.
 - **Follow the same temperatures** as you would for the same cut. A dry-aged [ribeye still has its wedge of fat](/stop-ordering-your-ribeye-medium-rare/).
 
-:::photo dry-aged-slab
-Most of what you see on the outside of a slab like this gets cut away.
+:::photo dry-aged
+The dark side of this piece is the crust. It gets cut off before the steak is sold or cooked.
 :::
 
 :::safety Don’t try it in your kitchen fridge

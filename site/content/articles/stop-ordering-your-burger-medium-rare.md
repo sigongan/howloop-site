@@ -21,7 +21,7 @@ The video says why in under a minute: the grinder puts the outside on the inside
 The inside of a healthy muscle is close to sterile. The germs that make people sick, such as *E. coli* O157:H7, get onto beef during slaughter and butchery. They land on the surface.
 
 :::figure steak-patty
-Our own drawing. The red dots stand for bacteria. They are far too small to see.
+Our own drawing. The yellow dots stand for bacteria. Real ones are far too small to see.
 :::
 
 Sear a steak and the surface passes 300°F in a moment. The dangerous part of the steak is the part that gets hottest. That is why a whole steak can be cool and red in the middle and still be a sensible dinner.
