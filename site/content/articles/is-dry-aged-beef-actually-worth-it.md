@@ -113,7 +113,7 @@ Aging rooms hold a steady temperature, move the air and control the damp. A home
 
 Dry-aged beef is worth it if you love that taste. It isn’t worth it as an upgrade. The extra money pays for meat you never see, and it buys a flavor that more people turned down than chose in the one blind tasting we found.
 
-Before you spend it, ask two questions: how many days, and how much is the same cut without the aging? If the answer to the second is about 40 percent less, the price is fair. Whether the taste is worth it is up to you.
+Before you spend it, ask two questions: how many days, and how much is the same cut without the aging? If dry-aged costs about 40 percent more than that, the price is fair. Whether the taste is worth it is up to you.
 
 ## Sources
 
