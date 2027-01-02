@@ -47,7 +47,7 @@ It still can’t go anywhere. Beef fat is grease held in tiny cells, and the cel
 So 140°F won’t make the wedge disappear. It takes the fat to the end of its steep softening, and that is the difference between a bite that pushes back and one that gives. If you want fat that is brown and crisp, no doneness will do it. You have to press that edge against hot metal.
 
 :::cuts ribeye
-An AI illustration, not photos of a test. It shows what the numbers above describe: ten degrees take the meat from red to pink, and the wedge from firm and cloudy to soft and see-through. The wedge is still there.
+AI illustration, not photos of a test. The meat follows ThermoWorks’ chart, from warm red to pink. The wedge follows the fat study above: softer and clearer at 140°F, but still there.
 :::
 
 :::photo ribeye-fork
