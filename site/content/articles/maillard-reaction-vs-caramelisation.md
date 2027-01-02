@@ -32,7 +32,7 @@ Different sugars caramelize at different temperatures. Fructose starts to break 
 This is the chemistry of caramel sauce, toffee, the burnt-sugar top of a crème brûlée and the dark edges of a pavlova.
 
 :::figure brown-ladder
-Starting points for each sugar from the sources below. The Maillard reaction has no sharp start, so its bar fades in.
+Starting points for each sugar from the sources below. The Maillard reaction has no sharp start, so its bar begins pale.
 :::
 
 ## The key difference, and the key similarity

@@ -26,7 +26,7 @@ For cooking, those extra reducing sugars matter in two ways:
 2. **More acrylamide.** When reducing sugars react with the amino acid asparagine at high temperatures, one product is **acrylamide**. Acrylamide forms in many starchy foods cooked above about 248°F (120°C), such as fries, roast potatoes, toast, cookies and coffee, and international agencies classify it as a probable human carcinogen based on animal studies.
 
 :::figure potato-temps
-Storage temperatures. Below the line, starch slowly turns to sugar.
+Storage temperatures. Below about 48°F, starch slowly turns to sugar.
 :::
 
 ## The old advice
