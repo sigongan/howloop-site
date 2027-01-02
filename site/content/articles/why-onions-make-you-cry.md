@@ -7,7 +7,7 @@ published: 2026-11-18
 updated: 2027-01-02
 summary:
   - Cutting onions mixes sulfur compounds with enzymes, producing a volatile gas called syn-propanethial-S-oxide that irritates your eyes.
-  - A second enzyme, discovered in 2002, makes that gas, which is why garlic, which lacks it, doesn't make you cry.
+  - A second enzyme, discovered in 2002, makes that gas. Garlic lacks the enzyme, so garlic doesn't make you cry.
   - A sharp knife, cold onions, good airflow and a little distance help most; cooking destroys the irritant.
 ---
 Onions are the base of half the world's cooking, and they fight back every time we cut them. The sting and the tears aren't random. They come from a chemical defense system the onion keeps primed and waiting for anything that damages its cells.
@@ -49,7 +49,7 @@ The goal is to make less of the gas, keep it from vaporizing, or keep it away fr
 
 **5. Work fast and cover the cut pieces.** Once diced, move onions into a covered container or straight into the pan so they stop releasing gas into the room.
 
-**6. Protect your eyes.** Well-sealed goggles work completely, if you don't mind how they look. Ordinary glasses help a little.
+**6. Protect your eyes.** Well-sealed goggles work best, if you don't mind how they look. Ordinary glasses help a little.
 
 ## Tricks that don't help much
 

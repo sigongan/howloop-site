@@ -38,7 +38,7 @@ In 2015 two French physicists, Emmanuel Virot and Alexandre Ponomarenko, filmed 
 
 - **A sharp threshold.** Only about a third of kernels popped when heated to 338°F (170°C), but 96% popped at 356°F (180°C), consistent with a pressure-vessel model, regardless of kernel size or shape.
 - **The jump.** A kernel jumps because a "leg" of expanding starch pushes against the pan, flipping the popcorn into the air like an acrobat, from a few millimeters to several centimeters high.
-- **The sound.** The "pop" is not the hull cracking but the sudden release of water vapor from the kernel.
+- **The sound.** They suggest the "pop" comes from water vapor bursting out and making the hollows inside the popcorn ring, rather than from the popcorn landing back in the pan.
 
 :::figure pop-share
 Share of kernels that popped at each temperature. From Virot and Ponomarenko (2015).

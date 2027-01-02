@@ -37,7 +37,7 @@ In 2020, researchers led by Flavia Fayet-Moore of Nutrition Research Australia p
 A teaspoon of pink salt against the World Health Organization’s daily limit for sodium, and an adult’s daily needs for the rest. Worked out from Fayet-Moore and others (2020).
 :::
 
-To get meaningful amounts of these minerals from pink salt, you'd have to eat far more salt than is safe. A glass of milk, a handful of nuts or a banana supplies much more.
+To get meaningful amounts of these minerals, the authors worked out, you'd need more than 30 g of pink salt a day (about six teaspoons), which is far more salt than is safe. A glass of milk, a handful of nuts or a banana supplies much more.
 
 **Contaminants.** The study also tested for minerals that are undesirable in food. One sample (a fine-grain pink salt from Peru) contained **lead above the maximum level set by Food Standards Australia New Zealand** (about 2.6 mg/kg against a limit of 2 mg/kg). Mineral content also varied widely from product to product and couldn't be predicted from the salt's color.
 

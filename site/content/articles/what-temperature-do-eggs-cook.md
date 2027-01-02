@@ -49,11 +49,11 @@ This table shows what you can expect from an egg held at a given temperature lon
 | 167–176°F (75–80°C) | Firm, fully opaque | Firm and sliceable |
 | 185°F (85°C) and above, for a long time | Rubbery, squeaky | Dry, crumbly, chalky; gray-green edge possible |
 
-Notice something odd at the top: around 145–147°F (63–64°C), the **yolk is more set than the white**. That is the basis of the so-called 145°F (63°C) egg served in many restaurants, and of Japanese *onsen tamago*, traditionally cooked in hot-spring water. The ovotransferrin has begun to set, but the ovalbumin (most of the white's protein) has not, while the yolk has already started to thicken.
+Notice something odd at the top: around 145–147°F (63–64°C), the **yolk is more set than the white**. That is the basis of the so-called 145°F (63°C) egg served in many restaurants, and of Japanese *onsen tamago*, traditionally cooked in hot-spring water. The ovotransferrin has begun to set, but the ovalbumin (most of the white's protein) has not, while the yolk, held there for the better part of an hour, slowly thickens even a little below its usual 149°F (65°C).
 
 ## Why boiled eggs behave differently
 
-Boiling water is about 212°F (100°C), far above every number in the table. An egg dropped into it cooks from the outside in, so it is never one temperature throughout. The outer white quickly passes 176°F (80°C) and firms up, while the center lags behind. A "six-minute egg" works because you stop the clock while the outer white is set and the yolk in the middle has only reached about 150°F (65°C).
+Boiling water is about 212°F (100°C), far above every number in the table. An egg dropped into it cooks from the outside in, so it is never one temperature throughout. The outer white quickly passes 176°F (80°C) and firms up, while the center lags behind. A "six-minute egg" works because you stop the clock while the outer white is set and the middle of the yolk is still below 149°F (65°C), where it would start to thicken.
 
 This is also why egg size, starting temperature and pan size change the result so much. A large egg straight from the fridge has further to travel than a small one at room temperature, and a small pot of water drops further in temperature when cold eggs go in. If you want consistent boiled eggs, keep those variables the same every time: same size, same starting temperature, plenty of water, and a timer.
 

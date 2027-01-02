@@ -32,7 +32,7 @@ If you cook a piece of shin or brisket and taste it at intervals, something coun
 At this stage, a tough cut is at its worst: it has lost much of its moisture and the shrunken collagen makes it chewy.
 
 :::figure braise-line
-Ranges from the reviews by Purslow and Tornberg. A steak stops before the red part. A braise has to pass through it.
+Ranges from the reviews by Purslow and Tornberg. A medium-rare steak stops just as the red part begins. A braise has to pass all the way through it.
 :::
 
 ## The magic: collagen to gelatin

@@ -20,7 +20,7 @@ When cooks and researchers actually tested it (most clearly in experiments in th
 
 ## Listen to the pan
 
-You can test the myth with your ears. A steak in a hot pan sizzles continuously from start to finish. That sizzle is the sound of water hitting hot metal and turning to steam, water coming out of the meat. If the crust sealed the surface, the sizzle would stop once it had formed. It doesn't.
+You can test the myth with your ears. A steak in a hot pan sizzles continuously from start to finish. That sizzle is the sound of water hitting hot metal and turning to steam, and that water is coming out of the meat. If the crust sealed the surface, the sizzle would stop once it had formed. It doesn't.
 
 ## What really controls juiciness
 
@@ -30,7 +30,7 @@ Meat is about 75% water, much of it held inside and between muscle fibers. As me
 - Between roughly 131 and 149°F (55 and 65°C), the collagen in the sheaths around muscle fibers shrinks, squeezing the fibers like a wrung towel and pushing out much more liquid.
 - Above that, the meat keeps losing moisture, becoming firmer and drier.
 
-So the amount of juice that leaves the meat is governed mainly by **how hot the inside gets**, not by what happens on the surface. A steak cooked to medium-rare stays juicy because its center never reaches the temperatures where the heaviest squeezing happens. A well-done steak loses much more water, crust or no crust.
+So the amount of juice that leaves the meat is governed mainly by **how hot the inside gets**, not by what happens on the surface. A steak cooked to medium-rare stays juicy because its center stops just as the heaviest squeezing begins. A well-done steak loses much more water, crust or no crust.
 
 :::figure sear-heat
 Two jobs at two temperatures. The crust forms at the outside. The juice is decided in the middle.

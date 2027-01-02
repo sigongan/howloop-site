@@ -19,7 +19,7 @@ The **Maillard reaction** is named after the French chemist Louis-Camille Mailla
 - a **reducing sugar**, such as glucose, fructose or lactose (milk sugar); and
 - an **amino group**, most often from a free amino acid or the end of a protein chain.
 
-The first step joins the sugar and amino acid together. What follows is a sprawling network of further reactions, rearrangements, breakdowns and recombinations, producing hundreds of different compounds. Some are small, volatile aroma molecules with roasted, nutty, meaty, malty or toasty smells. Others link up into large brown pigments called **melanoidins**.
+The first step joins the sugar and amino acid together. What follows is a sprawling network of further reactions. Molecules rearrange, break down and recombine, and hundreds of different compounds form. Some are small, volatile aroma molecules with roasted, nutty, meaty, malty or toasty smells. Others link up into large brown pigments called **melanoidins**.
 
 Because different amino acids and sugars give different products, Maillard browning tastes different in different foods: the crust of a roast is not the same as the crust of bread or the aroma of roasted coffee, though all three are mainly Maillard.
 
@@ -27,7 +27,7 @@ Because different amino acids and sugars give different products, Maillard brown
 
 **Caramelization** needs only sugar. When sugar is heated hard enough, its molecules break apart and recombine, producing new flavor compounds (buttery, nutty, fruity and eventually bitter) and brown polymers. No protein is involved.
 
-Different sugars caramelize at different temperatures. Fructose starts to break down at around 230°F (110°C), glucose at about 302–320°F (150–160°C) and ordinary table sugar (sucrose) at roughly 320–338°F (160–170°C). Sucrose first splits into glucose and fructose, which then go on to react. Both acidity and alkalinity speed caramelization up.
+Different sugars caramelize at different temperatures. Fructose starts to break down at around 230°F (110°C), glucose at about 302°F (150°C) and ordinary table sugar (sucrose) at about 338°F (170°C). Sucrose first splits into glucose and fructose, which then go on to react. Both acidity and alkalinity speed caramelization up.
 
 This is the chemistry of caramel sauce, toffee, the burnt-sugar top of a crème brûlée and the dark edges of a pavlova.
 

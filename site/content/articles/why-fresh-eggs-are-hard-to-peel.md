@@ -22,14 +22,14 @@ When an egg is cooked, the outer layer of white sets against that inner membrane
 
 A freshly laid egg contains a fair amount of dissolved **carbon dioxide**, which forms a weak acid in the white. That is why the white of a very fresh egg can look slightly cloudy. At this stage the white has a pH of roughly 7.6–7.9.
 
-Eggshells are porous. Thousands of tiny pores let gases pass in and out. Over the days after laying, carbon dioxide escapes, and the white becomes steadily more alkaline. Within about a week or so of refrigerated storage, its pH can climb above 9.
+Eggshells are porous. Thousands of tiny pores let gases pass in and out. Over the days after laying, carbon dioxide escapes, and the white becomes steadily more alkaline. Within about a week or so of refrigerated storage, its pH can climb to about 9 or a little more.
 
 That change matters because the proteins of the white behave differently at different pH levels. At the lower pH of a fresh egg, the white proteins bond strongly to the membrane as they set, so they stick to the shell. At the higher pH of an older egg, the bond is much weaker, and the cooked white releases the membrane more readily.
 
-Sources differ on the exact number: figures quoted range from about pH 8.6 to 9.2, but the pattern is consistent: once the white has climbed into that range, eggs peel far more cleanly than very fresh ones.
+The exact turning point is less certain. Studies cited by Science Friday put it at about pH 9.2, yet the egg its author tested at pH 8.6 still peeled fairly well. The pattern is what matters: the higher the pH has climbed, the more cleanly eggs peel.
 
 :::figure ph-line
-The pH of egg white. Sources put the point where eggs peel cleanly between 8.6 and 9.2.
+The pH of egg white. Studies put the point where eggs peel cleanly near 9.2, though one egg tested at 8.6 peeled fairly well too.
 :::
 
 ## What actually helps
@@ -51,7 +51,7 @@ The pH of egg white. Sources put the point where eggs peel cleanly between 8.6 a
 **Pricking the shell.** Making a small hole in the wide end lets air escape from the air cell and can reduce cracking, but evidence that it helps peeling is weak.
 
 :::tip The steam method
-Put 2–3 cm of water in a saucepan, bring it to a boil, add a steamer basket and the eggs straight from the fridge, cover, and steam for 11–13 minutes for a set yolk (6–7 minutes for soft). Steam cooks almost as fast as boiling water, is gentler on the shells, and the eggs peel well. Then chill them in iced water.
+Put about an inch (2–3 cm) of water in a saucepan, bring it to a boil, add a steamer basket and the eggs straight from the fridge, cover, and steam for 11–13 minutes for a set yolk (6–7 minutes for soft). Steam cooks almost as fast as boiling water, is gentler on the shells, and the eggs peel well. Then chill them in iced water.
 :::
 
 ## What about freshness tests?

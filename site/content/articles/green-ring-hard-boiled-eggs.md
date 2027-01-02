@@ -31,7 +31,9 @@ As the white heats, hydrogen sulfide forms and moves through the egg. The yolk i
 
 **Slow cooling.** An egg left to cool on the counter, or in its hot cooking water, keeps cooking from the inside. The reaction carries on while the egg stays hot.
 
-**Older eggs.** As eggs age, carbon dioxide escapes through the shell and the white becomes more alkaline, rising from a pH of roughly 7.6 in a freshly laid egg to above 9. The release of hydrogen sulfide from egg-white proteins is faster in alkaline conditions, so older eggs discolor more readily. (The same rise in pH is what makes older eggs easier to peel. More on that in [why fresh eggs are hard to peel](/why-fresh-eggs-are-hard-to-peel/).)
+**Water with a lot of iron.** The US Department of Agriculture notes that iron in the cooking water can cause a green ring too.
+
+**Older eggs.** As eggs age, carbon dioxide escapes through the shell and the white becomes more alkaline, rising from a pH of roughly 7.6 in a freshly laid egg to about 9 or a little more. The release of hydrogen sulfide from egg-white proteins is faster in alkaline conditions, so older eggs discolor more readily. (The same rise in pH is what makes older eggs easier to peel. More on that in [why fresh eggs are hard to peel](/why-fresh-eggs-are-hard-to-peel/).)
 
 :::figure egg-clock
 For a large egg from the fridge, in simmering water, then straight into ice.

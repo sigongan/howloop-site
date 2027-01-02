@@ -6,7 +6,7 @@ order: 1
 published: 2026-11-18
 updated: 2027-01-02
 summary:
-  - Rested steaks lose less juice when sliced, which is why the rule became universal.
+  - Rested steaks leave less juice on the board when sliced, which is why the rule became universal.
   - Tests that compare steaks at the same internal temperature suggest the difference comes mainly from the meat cooling, not juices being "reabsorbed".
   - Resting still matters for carryover cooking and timing, especially for thick cuts and roasts; for thin steaks it matters much less.
 ---
@@ -18,10 +18,10 @@ The observation is real. The explanation is shakier, and understanding the diffe
 
 The case for resting is easy to demonstrate. Cook several identical steaks the same way, slice some immediately and rest others for different times, and weigh the juice that ends up on the board. Many cooks and test kitchens have done this, and the rested steaks consistently leave less liquid behind. America's Test Kitchen, for example, measured juices lost on the board from rested and unrested meat and concluded that resting is worth doing.
 
-Physicist Greg Blonder, who writes about the science of barbecue, ran a similar comparison and recorded total juice losses of about 27 g for a steak cut immediately versus about 23 g for one that rested, a real but modest difference.
+Physicist Greg Blonder, who writes about the science of barbecue, ran a similar comparison and recorded total juice losses of about 27 g for a steak cut immediately versus about 23 g for one that rested. He put that gap down to normal variation between steaks, and found no difference when eating them.
 
 :::figure rest-loss
-Total juice lost by two similar steaks. From Greg Blonder’s test at Genuine Ideas.
+Total juice lost by two similar steaks. From Greg Blonder’s test at Genuine Ideas, who calls a gap this small normal variation.
 :::
 
 ## The explanation that doesn't hold up

@@ -6,11 +6,11 @@ order: 4
 published: 2026-11-18
 updated: 2027-01-02
 summary:
-  - Potatoes stored cold convert some starch into sugars ("cold-induced sweetening") which makes them brown faster when fried or roasted.
+  - Potatoes stored cold convert some starch into sugars ("cold-induced sweetening"), which makes them brown faster when fried or roasted.
   - That sugar was the reason for advice not to refrigerate potatoes, because of acrylamide; the UK Food Standards Agency changed that advice in 2023 after new research.
   - Store potatoes somewhere cool, dark and dry, or in the fridge if you don't have that, and cook starchy foods to golden rather than dark brown.
 ---
-For years the standard advice was clear: never put raw potatoes in the fridge. Then, in early 2023, the UK's Food Standards Agency reversed its own guidance and said refrigeration was fine. Both positions rest on the same piece of potato biology, and understanding it helps you store potatoes in a way that suits your kitchen, especially in a warm climate, where a cool, dark cupboard may not exist.
+For years the standard advice was clear: never put raw potatoes in the fridge. Then, in 2023, the UK's Food Standards Agency reversed its own guidance and said refrigeration was fine. Both positions rest on the same piece of potato biology, and understanding it helps you store potatoes in a way that suits your kitchen, especially in a warm climate, where a cool, dark cupboard may not exist.
 
 ## Potatoes are alive
 
@@ -43,7 +43,7 @@ Why the difference from the theory? Cold-induced sweetening is real, but a likel
 
 ## So where should you keep potatoes?
 
-**Best: cool, dark, dry and ventilated.** Around 45–50°F (7–10°C), away from light, in a paper or burlap bag or a basket. This keeps flavor and texture closest to fresh and slows sprouting.
+**Best: cool, dark, dry and ventilated.** Around 45–54°F (7–12°C), away from light, in a paper or burlap bag or a basket. This keeps flavor and texture closest to fresh and slows sprouting.
 
 **Fine: the fridge.** If your kitchen is warm, the fridge may keep potatoes in better condition than a warm pantry where they quickly sprout or soften. Some varieties may taste slightly sweeter and brown faster when fried.
 
@@ -69,7 +69,7 @@ Restaurants buy potatoes by variety and purpose: waxy types for salads and grati
 
 ### Should potatoes and onions be stored together?
 
-It's commonly advised against. Both prefer cool, dark storage, but potatoes need some humidity while onions prefer dry air, and many cooks find potatoes sprout or spoil sooner when kept next to onions. The evidence for an interaction is limited, but separate storage costs nothing.
+It's commonly advised against. Both prefer cool, dark storage, but potatoes need some humidity while onions prefer dry air, and many cooks find potatoes sprout or spoil sooner when kept next to onions. The evidence that they spoil each other is limited, but the European Food Information Council adds that the smell of onions can change how potatoes taste, and separate storage costs nothing.
 
 ### Can I peel and cut potatoes ahead of time?
 

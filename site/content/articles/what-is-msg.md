@@ -64,7 +64,7 @@ Our sum for a pot of soup for four: 6 grams of salt, or 4 grams of salt with 1 g
 
 ## How to spot it on a label
 
-In Australia and New Zealand, MSG appears in ingredient lists as **flavor enhancer (621)** or by name. Other glutamates have their own numbers (620–625). Ingredients such as yeast extract, hydrolyzed vegetable protein and soy sauce also contain free glutamate naturally and are listed by name. FSANZ notes that "no added MSG" claims are regulated by the Australian Competition and Consumer Commission under consumer law.
+In Australia and New Zealand, MSG appears in ingredient lists as **flavor enhancer (621)** or by name. Other glutamates have their own numbers (622–625). Ingredients such as yeast extract, hydrolyzed vegetable protein and soy sauce also contain free glutamate naturally and are listed by name. FSANZ notes that "no added MSG" claims are regulated by the Australian Competition and Consumer Commission under consumer law.
 
 ## How to use MSG in cooking
 
