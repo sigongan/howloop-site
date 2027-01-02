@@ -1,79 +1,103 @@
 ---
-title: Why Sauces Split — Emulsions Explained, and How to Fix a Broken Sauce
-description: Mayonnaise, hollandaise and beurre blanc are emulsions of fat and water. Learn why they break — too much oil, too much heat, too little water — and how chefs rescue them.
+title: Why Sauces Split, and How to Fix Them
+description: Mayonnaise and hollandaise are mostly fat, held apart by a spoonful of water. Here is what makes them break, the temperatures that matter, and how to bring a broken sauce back.
 category: sauces-and-seasoning
 order: 1
 published: 2026-11-18
+related: should-you-salt-pasta-water, why-custard-curdles, stop-putting-butter-in-before-your-steak
 summary:
-  - An emulsion holds tiny droplets of fat in water (or water in fat) with the help of emulsifiers such as the lecithin and proteins in egg yolk.
-  - Sauces split when oil is added too fast, when there isn't enough water, or when they get too hot or too cold.
-  - Most broken sauces can be rescued by starting again with a little fresh base — a yolk, mustard or water — and slowly whisking the broken sauce back in.
+  - A creamy sauce is millions of fat droplets kept apart by a thin film of water. When the film runs out, the droplets join and the sauce splits.
+  - There are only three causes. The fat went in too fast, there was too little water, or the heat was wrong.
+  - Don’t throw it out. Put a spoon of water or a fresh yolk in a clean bowl, and whisk the broken sauce in slowly.
 ---
-Mayonnaise, hollandaise, béarnaise, beurre blanc, vinaigrette, a glossy butter-finished pan sauce — some of the most important sauces in cooking are mixtures of fat and water that, by rights, shouldn't mix at all. When they hold together, they're creamy and luxurious. When they don't, you get a greasy, curdled mess. The science of emulsions explains both.
+It was thick and shiny a second ago. Now it’s a puddle of yellow oil with bits in it. A split sauce looks like a disaster, but almost nothing has been lost. Everything you put in is still in the bowl. It has only come apart.
 
-## Oil and water don't mix — unless you help them
+Once you know what was holding it together, you can usually put it back in two minutes.
 
-Oil and water separate because water molecules are strongly attracted to each other and not to oil. Shake them together and you get droplets that quickly merge and float back up.
+## What a creamy sauce really is
 
-An **emulsion** is a mixture in which one liquid is broken into tiny droplets dispersed through the other. Food emulsions come in two types:
+Mayonnaise, hollandaise, béarnaise, aioli, beurre blanc and a shaken vinaigrette are all the same trick. Fat is broken into tiny drops, and the drops float in a little water. Cooks call it an emulsion.
 
-- **Oil-in-water** — fat droplets in a watery liquid: mayonnaise, hollandaise, vinaigrette, cream, milk.
-- **Water-in-oil** — water droplets in fat: butter is the classic example.
+Left alone, the drops run into each other, join up and rise. Two things stop them.
 
-To make an emulsion stable, you need two things.
+1. **Something that coats the drops.** Egg yolk is the best at it. It carries lecithin and proteins that have one end in the fat and one end in the water. Mustard and starch help too.
+2. **Enough water to go between them.** This is the one people forget.
 
-**1. Small droplets.** Whisking or blending breaks the fat into tiny droplets. The smaller and more uniform they are, the more stable and creamy the sauce.
+## How crowded is mayonnaise?
 
-**2. An emulsifier.** Emulsifiers are molecules with one end that likes water and one end that likes fat. They coat each droplet, with their fat-loving end in the oil and their water-loving end facing the water, preventing droplets from merging. Egg yolk is the cook's great emulsifier: it contains **lecithin** and other phospholipids, plus proteins and lipoprotein particles that all do the job. Mustard helps too, as do the proteins and starches in many sauces.
+Very. We did the sum for the classic recipe: one yolk, a tablespoon of lemon juice, and oil.
 
-A third helper is **thickness**: in a thick, viscous sauce, droplets move slowly and are less likely to collide and merge.
-
-## Why sauces split
-
-**Too much oil, too fast.** At the start of a mayonnaise, there is only a little watery liquid (from the yolk, lemon juice or vinegar) and lots of emulsifier. If you pour oil in quickly, the whisk can't break it into small droplets fast enough, and large droplets merge into an oily layer. That's why mayonnaise starts drop by drop.
-
-**Too little water.** As you add more oil, the droplets pack tighter and tighter. The sauce gets thicker until there isn't enough watery liquid left between the droplets to keep them apart, and the emulsion collapses. A mayonnaise that has become very stiff and starts to look greasy needs a few drops of water or lemon juice before more oil goes in.
-
-**Too much heat.** Warm emulsions like hollandaise rely on egg-yolk proteins that thicken as they gently heat. Push them too far and the proteins coagulate into tiny scrambled lumps that can no longer stabilise the fat, and the butter leaks out. Hollandaise is usually cooked until the yolks thicken and held warm, never hot.
-
-**Too little heat.** Butter sauces such as beurre blanc need to stay warm enough for the butterfat to stay liquid. Let them cool too far and the fat starts to solidify and separate; heat them too much and the butter's own emulsion breaks into clear fat and milk solids. Beurre blanc is a sauce for a warm spot on the stove, not a hot one.
-
-**Acid, salt or time.** A vinaigrette without an emulsifier separates within minutes because nothing coats the droplets. That's normal — a quick whisk or shake re-forms it.
-
-## How to rescue a broken sauce
-
-The universal fix is to **start a new emulsion and feed the broken one into it**.
-
-**Broken mayonnaise or aioli.** Put a fresh egg yolk (or a teaspoon of mustard, or a tablespoon of water) in a clean bowl. Whisk in the broken mayonnaise a few drops at a time, then in a thin stream as it thickens. It will come back together.
-
-**Split hollandaise or béarnaise.** If it's just starting to look grainy because it's too hot, take it off the heat at once and whisk in a tablespoon of cold water to cool it. If it has fully split, whisk a fresh yolk with a little warm water over gentle heat and whisk the broken sauce back in slowly. If it split because it got too cold and the butter set, warm it very gently while whisking in a little warm water.
-
-**Broken beurre blanc.** Off the heat, whisk a tablespoon of cream or a little of the reduction into a clean pan, then whisk the broken sauce back in gradually.
-
-**Greasy pan sauce.** A splash of water or stock and vigorous whisking (or a quick blitz with a stick blender) usually brings back a glossy finish.
-
-## Tips for sauces that don't split
-
-- Use ingredients at similar temperatures — room-temperature eggs and oil for mayonnaise.
-- Add oil or butter gradually, especially at the start.
-- Keep a little water or stock handy to adjust thickness before the sauce gets too tight.
-- Use a stick blender for mayonnaise: put all the ingredients in a narrow jar, place the blender at the bottom and pull it up slowly. The intense shearing forms an emulsion in seconds.
-- Hold warm emulsions in a warm (not hot) place — a bowl over warm water or an insulated container.
-
-:::safety Raw-egg sauces
-Mayonnaise, aioli and hollandaise made with raw or lightly cooked eggs have been linked to *Salmonella* outbreaks. Food-safety agencies advise using pasteurised eggs for sauces that won't be thoroughly cooked — especially when serving young children, older people, pregnant people or anyone with a weakened immune system — and refrigerating raw-egg sauces and using them quickly.
+:::figure oil-crowd
+Our sum, by volume. A yolk is about 17 milliliters and a tablespoon of lemon juice is 15. The line at 74 percent is the tightest that equal round balls can be packed.
 :::
 
-:::chef In a professional kitchen
-Most restaurant sauce sections make hollandaise and béarnaise in small batches through service and hold them in a warm spot or an insulated container, because a sauce that sits too hot will split and one that sits too cool will set. A cup of warm water and a spare yolk are kept nearby for rescues. Many kitchens also use pasteurised egg yolks for emulsified sauces.
+If you pack a box with balls that are all the same size, you can fill at most 74 percent of it. It’s an old fact from geometry. With half a cup of oil, mayonnaise is already past that. The drops have to press against each other and go flat at the sides, like soap bubbles in a sink.
+
+That is why mayonnaise is stiff, even though it’s made of two liquids. It is also why it can fail without warning. At one cup of oil, nearly 90 percent of the bowl is fat. The water between the drops is a film, and one more spoon of oil can break it.
+
+When Cook’s Illustrated tested recipes, they found published ones with anywhere from half a cup to a full cup of oil for one yolk. They settled on three quarters.
+
+**The useful part is the other set of bars.** Add one more tablespoon of water or lemon juice and everything gets room again. So when a mayonnaise turns very stiff and starts to look greasy, it isn’t asking for more yolk. It is asking for water.
+
+## The three reasons a sauce splits
+
+### 1. The fat went in too fast
+
+At the start there is a lot of yolk and very little fat to hold on to. If you pour, the whisk can’t cut the oil into small drops before the next lot lands. You end up with yolk drops in oil, which is the wrong way around, and it will never thicken.
+
+Start with half a teaspoon at a time. Once it looks like thin cream, you can go to a steady thread. The cooking scientist Belle Lowe measured a limit for that first step: with one yolk and a tablespoon of vinegar, about 10 to 12 teaspoons was the most oil that could be beaten in at once. Starting with two or three was much easier.
+
+### 2. It ran out of water
+
+This happens late, when the sauce looks perfect. It also happens in a pan. If you let a butter sauce bubble for too long, the water boils off and leaves only the fat.
+
+### 3. The temperature was wrong
+
+This one is for the warm sauces, and the gap is narrow.
+
+:::figure holland-heat
+Curdling range from Harold McGee, as quoted by Webexhibits. Best yolk temperature from a tasting reported by Physics World. Butter’s melting range is approximate.
 :::
 
-## The takeaway
+Hollandaise uses egg yolk twice: to coat the drops, and to thicken as it warms. When a team compared five ways to make it, the method that won warmed the yolks to 151 to 153°F (66 to 67°C) and added butter at 149°F (65°C). Somewhere between 160 and 170°F (71 to 77°C), the yolk sets into grains and lets go of the butter.
 
-Emulsified sauces are tiny droplets of fat held apart by emulsifiers and water. They break when the fat goes in too fast, when there's too little water, or when the temperature drifts too high or too low. To fix one, start fresh with a little yolk, mustard or water and slowly whisk the broken sauce back in.
+So the best sauce is made **about ten degrees from ruin**. Use a bowl over barely steaming water, and a thermometer.
+
+Too cold is a problem as well. Butter begins to set below about 90°F (32°C). The fat goes hard, cuts through the film, and the sauce turns grainy. Warm it gently and it often comes back.
+
+## How to fix it
+
+The rule is always the same: **don’t whisk harder in the same bowl. Start a new sauce, and feed the broken one into it, slowly.**
+
+| What happened | What to do |
+|---|---|
+| Mayonnaise or aioli split | Put a teaspoon of water and half a teaspoon of mustard in a clean bowl. Whisk in the broken sauce, a few drops at a time. |
+| Mayonnaise is stiff and greasy | Whisk in water, a teaspoon at a time. You caught it early. |
+| Hollandaise looks grainy, and it’s hot | Take it off the heat. Whisk in a tablespoon of cold water. |
+| Hollandaise split completely | Whisk a fresh yolk with a tablespoon of warm water over gentle heat. Whisk the broken sauce into that. |
+| Hollandaise went cold and hard | Put a spoonful in a warm bowl with a little warm water. Whisk, then add the rest bit by bit. |
+| Butter pan sauce turned oily | Add a splash of water or stock and swirl hard off the heat. |
+| The egg has scrambled | Strain it and blend it. If there are firm bits of egg, start again. |
+
+## How to stop it from happening
+
+- **Put the water in first.** Lemon juice, vinegar or a spoon of water goes in with the yolk, before any oil.
+- **Add starch when you can.** It’s why a spoon of [pasta water](/should-you-salt-pasta-water/) keeps a cheese sauce smooth, and why flour saves [pastry cream](/why-custard-curdles/).
+- **Use a stick blender for mayonnaise.** Put everything in a tall, narrow jar with the yolk at the bottom. Hold the blender on the base for ten seconds, then lift it slowly. It cuts the drops far smaller than a whisk can.
+- **Take butter sauces off the heat to finish.** Swirl in cold butter in cubes. Each one cools the pan while it melts.
+- **Hold warm sauces warm, not hot.** A thermos works better than the back of the stove.
+
+Vinaigrette is the exception. With only oil and vinegar, there is nothing to coat the drops, so it will always separate. Shake it again, or add mustard.
+
+:::safety Raw egg
+Mayonnaise, aioli and hollandaise use raw or barely cooked yolk, and eggs can carry *Salmonella*. The USDA advises pasteurized eggs for dishes that won’t be cooked to 160°F (71°C). That matters most for young children, older people, anyone pregnant and anyone with a weak immune system. Keep these sauces cold, or eat them right away.
+:::
 
 ## Sources
 
-- Harold McGee, *On Food and Cooking: The Science and Lore of the Kitchen*, revised edition (Scribner, 2004), chapter 11, "Sauces", on emulsified sauces and how to restore them.
-- David Julian McClements, *Food Emulsions: Principles, Practices, and Techniques*, 3rd edition (CRC Press, 2015).
-- US Department of Agriculture, Food Safety and Inspection Service — [Shell Eggs from Farm to Table](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/eggs/shell-eggs-farm-table), on raw-egg sauces and pasteurised eggs.
+- Dawn Yanagihara and Mark Zanger, [Making sense of mayonnaise](https://www.cs.cmu.edu/~roseh/recipes/Other/cooks/docID=562.html), *Cook’s Illustrated*, July 1997.
+- Belle Lowe, [*Experimental Cookery*](https://chestofbooks.com/food/science/Experimental-Cookery/Factors-Affecting-The-Ease-Of-Formation-Stability-Of-Mayon.html). How much oil one yolk can take at once.
+- Physics World, [How to make the perfect hollandaise sauce](https://physicsworld.com/a/how-to-make-the-perfect-hollandaise-sauce/).
+- Webexhibits, [Egg and butter sauces](https://www.webexhibits.org/butter/sauces-egg.html), citing Harold McGee.
+- Harold McGee, *On Food and Cooking*, revised edition (Scribner, 2004), the chapter on sauces.
+- USDA Food Safety and Inspection Service, [shell eggs from farm to table](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/eggs/shell-eggs-farm-table).

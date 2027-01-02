@@ -314,4 +314,62 @@ function tomahawkWeight() {
   return svg(170, 'How much of a tomahawk is bone', 'A 1.2 kilogram steak from a UK butcher has about 900 grams to eat and 300 grams of bone. A 40 ounce steak from a US seller has about 29 ounces to eat and 11 ounces of bone.', s);
 }
 
-export const figures = {'words-ladder': wordsLadder, anatomy, juiciness, 'fat-scale': fatScale, carryover, knife, pans, probe, rise, 'paris-ladder': parisLadder, 'butter-spoon': butterSpoon, 'butter-burn': butterBurn, 'steak-patty': steakPatty, 'kill-time': killTime, 'dry-yield': dryYield, 'dry-taste': dryTaste, 'salt-wait': saltWait, 'pan-drop': panDrop, 'salt-depth': saltDepthChart, 'tomahawk-weight': tomahawkWeight};
+// 21. Sodium in a 140 g serving of pasta. Measured: no salt, the standard pot (about 245 mg) and double that strength. The rest is a straight line.
+export const SODIUM = [[0, 5, 1], [0.63, 245, 1], [1.27, 490, 1], [1, 387, 0], [3.5, 1353, 0]];
+function pastaSalt() {
+  const x = p => 54 + p / 3.8 * (W - 76), y = v => 196 - v / 1500 * 164;
+  let s = t(54, 14, 'Sodium in one serving of cooked pasta, mg', {s: 12.5, c: SOFT});
+  for (const v of [0, 500, 1000, 1500]) s += line(54, y(v), W - 14, y(v)) + t(46, y(v) + 4, v.toLocaleString('en-US'), {a: 'end', s: 12.5, c: SOFT});
+  s += line(x(0), y(5), x(1.27), y(490), BLUE, 2.5) + line(x(1.27), y(490), x(3.5), y(1353), BLUE, 2, '5 5');
+  for (const [p, v, real] of SODIUM) s += `<circle cx="${x(p).toFixed(1)}" cy="${y(v).toFixed(1)}" r="5.5" fill="${real ? BLUE : '#fff'}" stroke="${real ? '#fff' : BLUE}" stroke-width="2"/>`;
+  s += t(x(0) + 9, y(5) - 9, 'no salt', {s: 12.5}) + t(x(0.63) - 4, y(245) - 12, '245', {a: 'end', s: 13, w: 600}) + t(x(1.27) - 6, y(490) - 12, '490', {a: 'end', s: 13, w: 600}) + t(x(1) + 9, y(387) + 17, 'our advice: about 390', {s: 13, w: 600}) + t(x(3.5) - 12, y(1353) + 4, 'like the sea: about 1,350', {a: 'end', s: 13, w: 600});
+  for (const p of [0, 1, 2, 3]) s += t(x(p), 214, `${p}%`, {a: 'middle', s: 12.5, c: SOFT});
+  return svg(236, 'How much sodium pasta takes from the water', 'A serving has under 5 milligrams with no salt, about 245 at 0.63 percent salt and about 490 at 1.27 percent. We estimate about 390 at 1 percent and about 1,350 at seawater strength.', s + t(W - 14, 232, 'Salt in the water', {a: 'end', s: 12.5, c: SOFT}));
+}
+
+// 22. Starch as a share of the cheese in cacio e pepe (Bartolucci 2025).
+function starchWindow() {
+  const x = p => 14 + p / 5 * (W - 28), zone = (a, b, c, l, k) => rect(x(a) + 1, 34, x(b) - x(a) - 2, 40, c, 3) + t((x(a) + x(b)) / 2, 59, l, {a: 'middle', w: 600, c: k});
+  let s = t(14, 18, 'Starch, as a share of the weight of the cheese', {s: 12.5, c: SOFT});
+  s += zone(0, 1, RED, 'clumps', '#fff') + zone(1, 2, '#e9c9a3', 'risky', INK) + zone(2, 3, '#2f7d4b', 'smooth', '#fff') + zone(3, 4, '#e9c9a3', 'thick', INK) + zone(4, 5, '#8a6a4b', 'sets stiff', '#fff');
+  for (let p = 0; p <= 5; p++) s += line(x(p), 76, x(p), 82, SOFT) + t(x(p), 97, `${p}%`, {a: p === 0 ? 'start' : p === 5 ? 'end' : 'middle', s: 12.5, c: SOFT});
+  return svg(104, 'How much starch keeps a cheese sauce smooth', 'Below 1 percent starch the cheese clumps. Between 2 and 3 percent the sauce is smooth. Above 4 percent it sets stiff as it cools.', s);
+}
+
+// 23. Oil as a share of the volume of a one-yolk mayonnaise: yolk 17 ml, lemon juice 15 ml, then one more tablespoon of water.
+export const oilShare = (oil, water = 0) => oil / (oil + 17 + 15 + water) * 100;
+function oilCrowd() {
+  const x0 = 92, full = W - x0 - 50, list = [['½ cup of oil', 118], ['¾ cup of oil', 177], ['1 cup of oil', 237]], at = v => x0 + v / 100 * full;
+  let s = rect(x0, 2, 12, 12, '#d9a63a', 2) + t(x0 + 18, 13, 'as it is', {s: 12.5}) + rect(x0 + 84, 2, 12, 12, BLUE, 2) + t(x0 + 102, 13, 'with 1 more spoon of water', {s: 12.5});
+  list.forEach(([name, oil], k) => {
+    const y = 48 + k * 48;
+    s += t(x0 - 8, y + 22, name, {a: 'end', s: 12.5});
+    [[oilShare(oil), '#d9a63a', 0], [oilShare(oil, 15), BLUE, 18]].forEach(([v, c, d]) => { s += hbar(x0, y + d, v / 100 * full, 16, c) + t(at(v) + 7, y + d + 12.5, `${Math.round(v)}%`, {s: 12.5, w: 600}); });
+  });
+  s += line(x0, 44, x0, 48 + 3 * 48 - 10, SOFT) + line(at(74), 40, at(74), 48 + 3 * 48 - 8, INK, 1.5, '5 4') + t(at(74), 35, '74%: round drops are full', {a: 'middle', s: 12.5, w: 600});
+  return svg(190, 'How much of a mayonnaise is oil', list.map(([n, o]) => `${n}: ${Math.round(oilShare(o))} percent oil, or ${Math.round(oilShare(o, 15))} percent with one more tablespoon of water`).join('. ') + '. Equal round drops can fill at most 74 percent.', s);
+}
+
+// 24. Hollandaise, by temperature.
+function hollandHeat() {
+  const x = f => 16 + (f - 75) * (W - 32) / (185 - 75);
+  const zone = (a, b, c) => rect(x(a), 60, x(b) - x(a) - 2, 30, c, 3);
+  let s = zone(75, 90, '#9db9d3') + zone(90, 149, '#f3e3b5') + zone(149, 154, '#2f7d4b') + zone(154, 160, '#f3c98b') + zone(160, 170, RED) + zone(170, 185, '#8f2f2b');
+  s += t(x(75), 48, 'butter sets', {s: 13, w: 600}) + t(x(119), 80, 'warm and liquid', {a: 'middle', s: 13}) + line(x(151.5), 60, x(151.5), 40, INK, 1.2) + t(x(151.5) + 4, 18, 'best yolks', {a: 'end', s: 13, w: 600}) + t(x(151.5) + 4, 34, '151 to 153°F', {a: 'end', s: 13, c: SOFT});
+  s += line(x(165), 60, x(165), 40, INK, 1.2) + t(x(160), 18, 'curdles', {s: 13, w: 600}) + t(x(160), 34, '160 to 170°F', {s: 13, c: SOFT});
+  for (let f = 80; f <= 180; f += 20) s += line(x(f), 94, x(f), 100, SOFT) + t(x(f), 115, `${f}°F`, {a: 'middle', s: 12.5, c: SOFT});
+  return svg(122, 'The temperatures of a hollandaise', 'Butter starts to set below about 90 degrees Fahrenheit. The best-rated sauce warmed the yolks to 151 to 153. Curdling happens between 160 and 170.', s);
+}
+
+// 25. A stirred custard, by temperature (Lowe).
+function custardLine() {
+  const x = f => 16 + (f - 168) * (W - 32) / (194 - 168);
+  const zone = (a, b, c) => rect(x(a), 62, x(b) - x(a) - 2, 32, c, 3);
+  let s = zone(168, 172, '#f7f1e2') + zone(172, 176, '#f3e3b5') + zone(176, 181.5, '#2f7d4b') + zone(181.5, 185, '#f0b878') + zone(185, 189, RED) + zone(189, 194, '#8f2f2b');
+  s += t(x(168), 50, 'milk', {s: 13, c: SOFT}) + t(x(174), 50, 'thickens', {a: 'middle', s: 13, w: 600}) + line(x(180.5), 62, x(180.5), 36, INK, 1.2) + t(x(180.5), 30, '180.5°F: best', {a: 'middle', s: 13, w: 600});
+  s += line(x(182.3), 94, x(182.3), 134, INK, 1.2) + t(x(182.3), 150, '182°F: curdled in a slow test', {a: 'middle', s: 13}) + t(x(187), 83, 'curdles', {a: 'middle', s: 13, w: 600, c: '#fff'}) + line(x(192.2), 62, x(192.2), 36, INK, 1.2) + t(x(194), 30, '192°F, heated fast', {a: 'end', s: 13});
+  for (let f = 170; f <= 190; f += 5) s += line(x(f), 98, x(f), 104, SOFT) + t(x(f) - (f === 180 ? 6 : 0), 119, `${f}°`, {a: 'middle', s: 12.5, c: SOFT});
+  return svg(158, 'How close good custard is to curdled custard', 'It thickens from about 172 to 176 degrees Fahrenheit, is best at 180.5, curdled at 182 in a slow test, usually curdles at 185 to 187 and at about 192 when heated fast.', s);
+}
+
+export const figures = {'words-ladder': wordsLadder, anatomy, juiciness, 'fat-scale': fatScale, carryover, knife, pans, probe, rise, 'paris-ladder': parisLadder, 'butter-spoon': butterSpoon, 'butter-burn': butterBurn, 'steak-patty': steakPatty, 'kill-time': killTime, 'dry-yield': dryYield, 'dry-taste': dryTaste, 'salt-wait': saltWait, 'pan-drop': panDrop, 'salt-depth': saltDepthChart, 'tomahawk-weight': tomahawkWeight, 'pasta-salt': pastaSalt, 'starch-window': starchWindow, 'oil-crowd': oilCrowd, 'holland-heat': hollandHeat, 'custard-line': custardLine};
