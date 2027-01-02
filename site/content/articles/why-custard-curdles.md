@@ -4,6 +4,7 @@ description: Custard goes from thick to scrambled within a few degrees. Here is 
 category: eggs
 order: 4
 published: 2026-11-18
+updated: 2027-01-02
 related: what-temperature-do-eggs-cook, why-sauces-split, green-ring-hard-boiled-eggs
 summary:
   - A stirred custard is best at about 180°F (82°C). In one careful test it began to curdle only 2°F later.

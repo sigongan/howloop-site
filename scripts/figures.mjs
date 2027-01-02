@@ -322,7 +322,7 @@ function pastaSalt() {
   for (const v of [0, 500, 1000, 1500]) s += line(54, y(v), W - 14, y(v)) + t(46, y(v) + 4, v.toLocaleString('en-US'), {a: 'end', s: 12.5, c: SOFT});
   s += line(x(0), y(5), x(1.27), y(490), BLUE, 2.5) + line(x(1.27), y(490), x(3.5), y(1353), BLUE, 2, '5 5');
   for (const [p, v, real] of SODIUM) s += `<circle cx="${x(p).toFixed(1)}" cy="${y(v).toFixed(1)}" r="5.5" fill="${real ? BLUE : '#fff'}" stroke="${real ? '#fff' : BLUE}" stroke-width="2"/>`;
-  s += t(x(0) + 9, y(5) - 9, 'no salt', {s: 12.5}) + t(x(0.63) - 4, y(245) - 12, '245', {a: 'end', s: 13, w: 600}) + t(x(1.27) - 6, y(490) - 12, '490', {a: 'end', s: 13, w: 600}) + t(x(1) + 9, y(387) + 17, 'our advice: about 390', {s: 13, w: 600}) + t(x(3.5) - 12, y(1353) + 4, 'like the sea: about 1,350', {a: 'end', s: 13, w: 600});
+  s += t(x(0) + 12, y(5) + 3, 'no salt: under 5', {s: 12.5}) + t(x(0.63) - 4, y(245) - 12, '245', {a: 'end', s: 13, w: 600}) + t(x(1.27) - 6, y(490) - 12, '490', {a: 'end', s: 13, w: 600}) + t(x(1) + 9, y(387) + 17, 'our advice: about 390', {s: 13, w: 600}) + t(x(3.5) - 12, y(1353) + 4, 'like the sea: about 1,350', {a: 'end', s: 13, w: 600});
   for (const p of [0, 1, 2, 3]) s += t(x(p), 214, `${p}%`, {a: 'middle', s: 12.5, c: SOFT});
   return svg(236, 'How much sodium pasta takes from the water', 'A serving has under 5 milligrams with no salt, about 245 at 0.63 percent salt and about 490 at 1.27 percent. We estimate about 390 at 1 percent and about 1,350 at seawater strength.', s + t(W - 14, 232, 'Salt in the water', {a: 'end', s: 12.5, c: SOFT}));
 }
@@ -344,7 +344,7 @@ function oilCrowd() {
   list.forEach(([name, oil], k) => {
     const y = 48 + k * 48;
     s += t(x0 - 8, y + 22, name, {a: 'end', s: 12.5});
-    [[oilShare(oil), '#d9a63a', 0], [oilShare(oil, 15), BLUE, 18]].forEach(([v, c, d]) => { s += hbar(x0, y + d, v / 100 * full, 16, c) + t(at(v) + 7, y + d + 12.5, `${Math.round(v)}%`, {s: 12.5, w: 600}); });
+    [[oilShare(oil), '#d9a63a', 0], [oilShare(oil, 15), BLUE, 18]].forEach(([v, c, d]) => { s += hbar(x0, y + d, v / 100 * full, 16, c) + t(at(v > 70 && v < 75 ? 75 : v) + 7, y + d + 12.5, `${Math.round(v)}%`, {s: 12.5, w: 600}); });
   });
   s += line(x0, 44, x0, 48 + 3 * 48 - 10, SOFT) + line(at(74), 40, at(74), 48 + 3 * 48 - 8, INK, 1.5, '5 4') + t(at(74), 35, '74%: round drops are full', {a: 'middle', s: 12.5, w: 600});
   return svg(190, 'How much of a mayonnaise is oil', list.map(([n, o]) => `${n}: ${Math.round(oilShare(o))} percent oil, or ${Math.round(oilShare(o, 15))} percent with one more tablespoon of water`).join('. ') + '. Equal round drops can fill at most 74 percent.', s);
@@ -372,4 +372,61 @@ function custardLine() {
   return svg(158, 'How close good custard is to curdled custard', 'It thickens from about 172 to 176 degrees Fahrenheit, is best at 180.5, curdled at 182 in a slow test, usually curdles at 185 to 187 and at about 192 when heated fast.', s);
 }
 
-export const figures = {'words-ladder': wordsLadder, anatomy, juiciness, 'fat-scale': fatScale, carryover, knife, pans, probe, rise, 'paris-ladder': parisLadder, 'butter-spoon': butterSpoon, 'butter-burn': butterBurn, 'steak-patty': steakPatty, 'kill-time': killTime, 'dry-yield': dryYield, 'dry-taste': dryTaste, 'salt-wait': saltWait, 'pan-drop': panDrop, 'salt-depth': saltDepthChart, 'tomahawk-weight': tomahawkWeight, 'pasta-salt': pastaSalt, 'starch-window': starchWindow, 'oil-crowd': oilCrowd, 'holland-heat': hollandHeat, 'custard-line': custardLine};
+// 26 to 41. Small charts for the older guides.
+// Bands along a temperature (or time) scale. rows: [name, [[from, to, colour, label, ink], ...]]
+function bands({min, max, ticks, unit = '°F', rows, title, desc, left = 0, rowH = 62, foot = ''}) {
+  const x = v => left + 6 + (v - min) / (max - min) * (W - left - 12);
+  let s = '', y = 22;
+  for (const [name, list] of rows) {
+    s += t(6, y - 6, name, {w: 600});
+    for (const [a, b, c, label = '', ink = '#fff'] of list) s += rect(x(a), y, x(b) - x(a) - 2, 28, c, 3) + (label ? t((x(a) + x(b)) / 2 - 1, y + 19, label, {a: 'middle', s: 12.5, w: 600, c: ink}) : '');
+    y += rowH;
+  }
+  const base = y - rowH + 34;
+  for (const v of ticks) s += line(x(v), base, x(v), base + 6, SOFT) + t(x(v), base + 20, `${v}${unit}`, {a: v === min ? 'start' : v === max ? 'end' : 'middle', s: 12.5, c: SOFT});
+  if (foot) s += t(6, base + 42, foot, {s: 12.5, c: SOFT});
+  return svg(base + (foot ? 50 : 28), title, desc, s);
+}
+// Plain horizontal bars. rows: [name, value, label, colour]
+function bars({rows, max, x0, title, desc, head = ''}) {
+  const full = W - x0 - 84, top = head ? 28 : 6;
+  let s = head ? t(x0, 14, head, {s: 12.5, c: SOFT}) : '';
+  rows.forEach(([name, v, label, c], k) => { const y = top + k * 34, w = Math.max(v / max * full, 4); s += t(x0 - 9, y + 16, name, {a: 'end', s: 13}) + hbar(x0, y, w, 22, c) + t(x0 + w + 8, y + 16, label, {s: 13, w: 600}); });
+  s += line(x0, top - 4, x0, top + rows.length * 34 - 6, SOFT);
+  return svg(top + rows.length * 34, title, desc, s);
+}
+const GREEN = '#2f7d4b', SAND = '#f0dfb6', AMBER = '#e0a458', DARK = '#8f2f2b';
+const restLoss = () => bars({rows: [['Cut at once', 27, '27 g', RED], ['Rested first', 23, '23 g', BLUE]], max: 27, x0: 100, title: 'Juice lost with and without a rest', desc: 'A steak cut at once lost 27 grams in all. A rested one lost 23 grams.'});
+const searHeat = () => bands({min: 100, max: 500, ticks: [100, 200, 300, 400, 500], rows: [['The middle: decides the juice', [[120, 145, GREEN], [145, 212, AMBER, 'drier']]], ['The surface: decides the flavor', [[100, 212, '#a9c7e0', 'wet: no browning', INK], [285, 400, '#8a4b25', 'browning']]], ['The pan', [[400, 500, RED, 'searing']]]], title: 'What happens where when you sear', desc: 'The middle of the steak stays juicy at 120 to 145 degrees Fahrenheit. A wet surface can’t pass 212. Browning is fast from about 285. A searing pan is at 400 to 500.'});
+const brownLadder = () => bands({min: 200, max: 360, ticks: [200, 240, 280, 320, 360], rows: [['Maillard: sugar and protein', [[212, 285, '#e8cfa6', 'slow', INK], [285, 356, '#8a4b25', 'fast']]], ['Caramel from fruit sugar (fructose)', [[230, 356, AMBER, 'from about 230°F', INK]]], ['Caramel from glucose', [[302, 356, AMBER, '302°F', INK]]], ['Caramel from table sugar', [[320, 356, AMBER, '320°F', INK]]]], rowH: 58, foot: 'Water boils at 212°F. A wet surface stays at the left edge.', title: 'When browning starts', desc: 'The Maillard reaction is slow near 212 degrees Fahrenheit and fast above about 285. Fructose caramelizes from about 230, glucose from about 302 and table sugar from about 320.'});
+export const BRINE = [['6% brine', 60 / 2060 * 100], ['5% brine', 50 / 2050 * 100], ['Equilibrium brine', 1.5], ['Dry brine', 1]];
+const brineLimit = () => bars({rows: BRINE.map(([n, v], k) => [n, v, `${v.toFixed(1)}% salt`, k < 2 ? RED : GREEN]), max: 2.95, x0: 128, head: 'Saltiest the meat can end up', title: 'How salty meat can get in each brine', desc: BRINE.map(([n, v]) => `${n}: ${v.toFixed(1)} percent`).join('. ') + '.'});
+const braiseLine = () => bands({min: 100, max: 210, ticks: [100, 130, 160, 190, 210], rows: [['Muscle fibers', [[104, 140, AMBER, 'tighten', INK], [140, 208, DARK, 'dry and firm']]], ['Collagen', [[131, 153, RED, 'shrinks'], [158, 208, GREEN, 'melts to gelatin, in hours']]], ['How you cook it', [[120, 145, '#a9c7e0', 'steak', INK], [185, 203, BLUE, 'braise']]]], title: 'Why tough meat gets worse before it gets better', desc: 'Muscle fibers tighten from about 104 to 140 degrees Fahrenheit. Collagen shrinks at about 131 to 153 and turns to gelatin above about 158, over hours. A braise sits at 185 to 203.'});
+const eggLadder = () => bands({min: 135, max: 190, ticks: [140, 150, 160, 170, 180, 190], rows: [['White', [[142, 176, SAND, 'soft, then slowly firmer', INK], [176, 190, AMBER, 'firm', INK]]], ['Yolk', [[149, 158, '#f0b429', 'jammy', INK], [158, 190, '#c98a1b', 'set, then crumbly']]]], foot: 'The USDA safe temperature for egg dishes is 160°F.', title: 'The temperatures at which an egg sets', desc: 'The white starts to set at about 142 degrees Fahrenheit and is firm near 176. The yolk thickens from about 149 and is set at about 158.'});
+const eggClock = () => bands({min: 5, max: 21, ticks: [6, 8, 10, 12, 14, 20], unit: ' min', rows: [['Minutes at a simmer', [[6, 8, '#f08c1b', 'runny'], [8, 10, '#f0b429', 'jammy', INK], [10, 12, '#f2cf4f', 'bright', INK], [12, 14, '#eadf9a', 'firm', INK], [14, 21, '#8a9a78', 'green ring more likely']]]], title: 'How long to boil an egg', desc: 'About 6 to 8 minutes gives a runny yolk, 8 to 10 jammy, 10 to 12 set and bright, 12 to 14 firm and pale. After that a green ring is more and more likely.'});
+const phLine = () => bands({min: 7.4, max: 9.4, ticks: [7.4, 7.8, 8.2, 8.6, 9, 9.4], unit: '', rows: [['Egg white, from fresh to older', [[7.6, 7.9, RED, 'fresh'], [7.9, 8.6, AMBER, 'still sticks', INK], [8.6, 9.2, GREEN, 'starts to peel well'], [9.2, 9.4, '#1f5c36']]]], title: 'Egg white becomes more alkaline with age', desc: 'A fresh egg white has a pH of about 7.6 to 7.9 and sticks. Between 8.6 and 9.2 eggs begin to peel cleanly.'});
+const saltDay = () => bars({rows: [['Sodium', 99, '99% of the limit', RED], ['Iron', 3, 'about 3%', BLUE], ['Magnesium', 3.5, 'about 3.5%', BLUE], ['Calcium', 1, 'about 1%', BLUE], ['Potassium', 0.3, 'under 1%', BLUE]], max: 135, x0: 90, title: 'What a teaspoon of pink salt gives you', desc: 'One 5 gram teaspoon has about 99 percent of the World Health Organization’s daily limit for sodium, about 3 percent of daily iron, 3.5 percent of magnesium, 1 percent of calcium and under 1 percent of potassium.'});
+export const SOUP = [6 * 393, 4 * 393 + 120];
+const msgSwap = () => bars({rows: [['Salt only', SOUP[0], `${SOUP[0].toLocaleString('en-US')} mg`, RED], ['Salt and MSG', SOUP[1], `${SOUP[1].toLocaleString('en-US')} mg`, GREEN]], max: SOUP[0], x0: 108, head: 'Sodium in the whole pot', title: 'Sodium with and without MSG', desc: `Six grams of salt hold ${SOUP[0]} milligrams of sodium. Four grams of salt with one gram of MSG hold ${SOUP[1]}, about 28 percent less.`});
+const potatoTemps = () => bands({min: 30, max: 80, ticks: [30, 40, 50, 60, 70, 80], rows: [['What happens inside', [[32, 48, '#a9c7e0', 'starch turns to sugar', INK], [48, 60, GREEN, 'steady'], [60, 80, AMBER, 'sprouts sooner', INK]]], ['Where it is', [[35, 41, BLUE, 'fridge'], [45, 50, GREEN], [65, 78, '#b98a4a', 'warm pantry']]]], foot: 'The short green bar is the best place: a cool, dark cupboard at 45 to 50°F.', title: 'Storage temperatures for potatoes', desc: 'Below about 46 to 50 degrees Fahrenheit starch slowly turns to sugar. The best storage is 45 to 50. A fridge is at about 37 to 40.'});
+function onionSteps() {
+  const box = (x, y, w, a, b, c, ink = '#fff') => rect(x, y, w, 50, c, 6) + t(x + w / 2, y + 21, a, {a: 'middle', s: 13, w: 600, c: ink}) + t(x + w / 2, y + 38, b, {a: 'middle', s: 12.5, c: ink});
+  const arrow = (x1, y1, x2, y2) => line(x1, y1, x2, y2, INK, 1.5) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${INK}"/>`;
+  let s = box(4, 6, 190, 'Sulfur compound', 'kept in one part of the cell', '#efe3cc', INK) + box(226, 6, 190, 'Enzyme 1: alliinase', 'kept in another part', '#d9c3e0', INK);
+  s += arrow(99, 56, 190, 86) + arrow(321, 56, 230, 86) + t(210, 76, 'the knife', {a: 'middle', s: 13, w: 600, c: RED});
+  s += box(110, 92, 200, 'Sulfenic acid', 'lasts for a moment', AMBER, INK) + arrow(210, 142, 210, 172) + t(222, 162, 'Enzyme 2, found in 2002', {s: 13, w: 600});
+  s += box(110, 178, 200, 'The tear gas', 'rises to your eyes', RED);
+  s += t(4, 226, 'Garlic has no', {s: 12.5, c: SOFT}) + t(4, 242, 'enzyme 2', {s: 12.5, c: SOFT});
+  return svg(250, 'How an onion makes tear gas', 'A knife mixes a sulfur compound with the enzyme alliinase. That makes a sulfenic acid, and a second enzyme, found in 2002, turns it into the gas that reaches your eyes. Garlic has no second enzyme.', s);
+}
+const popShare = () => bars({rows: [['338°F (170°C)', 34, '34%', AMBER], ['356°F (180°C)', 96, '96%', RED]], max: 96, x0: 112, title: 'Kernels that popped', desc: 'At 338 degrees Fahrenheit about 34 percent of kernels popped. At 356 degrees 96 percent did.'});
+const stalePlaces = () => bars({rows: [['Freezer', 4, 'almost stops', BLUE], ['Counter', 48, 'slow: 1 to 2 days', AMBER], ['Fridge', 100, 'fastest', RED]], max: 112, x0: 72, title: 'How fast bread goes stale in each place', desc: 'Staling almost stops in the freezer, is slow on the counter and is fastest in the fridge.'});
+function appleStops() {
+  const rows = [['Lemon juice', [1, 0, 1]], ['Vitamin C powder', [0, 0, 1]], ['The fridge', [1, 0, 0]], ['Film or water', [0, 1, 0]], ['Salt water', [1, 0, 0]], ['Cooking', [1, 0, 0]]], cols = [['slows the', 'enzyme'], ['keeps out', 'air'], ['undoes the', 'first step']];
+  let s = cols.map(([a, b], k) => t(190 + k * 95, 14, a, {a: 'middle', s: 12.5, w: 600}) + t(190 + k * 95, 30, b, {a: 'middle', s: 12.5, w: 600})).join('');
+  rows.forEach(([name, hit], r) => { const y = 56 + r * 28; s += line(4, y - 15, W - 4, y - 15, GRID) + t(4, y + 4, name, {s: 13}) + hit.map((h, k) => h ? `<circle cx="${190 + k * 95}" cy="${y}" r="7" fill="${GREEN}"/>` : `<circle cx="${190 + k * 95}" cy="${y}" r="3" fill="${GRID}"/>`).join(''); });
+  return svg(56 + rows.length * 28 - 8, 'How each method stops browning', 'Lemon juice slows the enzyme and undoes the first step. Vitamin C undoes the first step. Cold, salt water and cooking slow or destroy the enzyme. Film or water keeps out air.', s);
+}
+const greenClock = () => bands({min: 0, max: 15, ticks: [0, 2, 4, 7, 10, 15], unit: ' min', rows: [['Minutes in boiling water', [[0, 2, '#9ab87a', 'raw', INK], [2, 4, '#2fa84a', 'best'], [4, 7, '#5f9a3c', 'still green'], [7, 15, '#85833f', 'fading to olive']]]], title: 'How green vegetables change with time', desc: 'They are brightest and just tender at about 2 to 4 minutes, hold good color to about 5 to 7, and then fade to olive.'});
+
+export const figures = {'words-ladder': wordsLadder, anatomy, juiciness, 'fat-scale': fatScale, carryover, knife, pans, probe, rise, 'paris-ladder': parisLadder, 'butter-spoon': butterSpoon, 'butter-burn': butterBurn, 'steak-patty': steakPatty, 'kill-time': killTime, 'dry-yield': dryYield, 'dry-taste': dryTaste, 'salt-wait': saltWait, 'pan-drop': panDrop, 'salt-depth': saltDepthChart, 'tomahawk-weight': tomahawkWeight, 'pasta-salt': pastaSalt, 'starch-window': starchWindow, 'oil-crowd': oilCrowd, 'holland-heat': hollandHeat, 'custard-line': custardLine, 'rest-loss': restLoss, 'sear-heat': searHeat, 'brown-ladder': brownLadder, 'brine-limit': brineLimit, 'braise-line': braiseLine, 'egg-ladder': eggLadder, 'egg-clock': eggClock, 'ph-line': phLine, 'salt-day': saltDay, 'msg-swap': msgSwap, 'potato-temps': potatoTemps, 'onion-steps': onionSteps, 'pop-share': popShare, 'stale-places': stalePlaces, 'apple-stops': appleStops, 'green-clock': greenClock};

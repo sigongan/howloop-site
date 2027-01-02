@@ -4,6 +4,7 @@ description: Salt doesn’t make the water hotter. It seasons the pasta, and mos
 category: sauces-and-seasoning
 order: 2
 published: 2026-11-18
+updated: 2027-01-02
 related: why-sauces-split, is-pink-himalayan-salt-healthier, what-is-msg
 summary:
   - Salt raises the boiling point by about a third of a degree Fahrenheit. It’s there for the taste.

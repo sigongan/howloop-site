@@ -4,6 +4,7 @@ description: Mayonnaise and hollandaise are mostly fat, held apart by a spoonful
 category: sauces-and-seasoning
 order: 1
 published: 2026-11-18
+updated: 2027-01-02
 related: should-you-salt-pasta-water, why-custard-curdles, stop-putting-butter-in-before-your-steak
 summary:
   - A creamy sauce is millions of fat droplets kept apart by a thin film of water. When the film runs out, the droplets join and the sauce splits.
