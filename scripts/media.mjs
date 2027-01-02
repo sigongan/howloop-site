@@ -62,8 +62,8 @@ export function photo(key, {ratio = 2 / 3, sizes = '100vw', eager = false, cls =
 // Every caption on the page has to say so. key: [[file, label, alt text], ...]
 export const CUTS = {
   ribeye: [
-    ['ribeye-130f', 'Medium rare, 130°F (54°C)', 'The cut side of a ribeye: red meat on both sides of a pale, solid wedge of fat'],
-    ['ribeye-140f', 'Medium, 140°F (60°C)', 'The same ribeye with rosy pink meat and a softer, more golden, see-through wedge of fat'],
+    ['ribeye-130f-v2', 'Medium rare, 130°F (54°C)', 'The cut side of a ribeye: red meat on both sides of a pale, solid wedge of fat'],
+    ['ribeye-140f-v2', 'Medium, 140°F (60°C)', 'The same ribeye with pale rosy pink meat and a slightly more golden wedge of fat'],
   ],
 };
 export function cuts(key) {
