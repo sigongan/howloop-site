@@ -192,8 +192,8 @@
   .picture { @apply my-9; }
   .picture img { @apply m-0 w-full; }
   .picture figcaption { @apply mt-3; }
-  .cuts .cut-name { @apply m-0 mb-1.5 text-base font-semibold text-heading; }
-  .cuts img + .cut-name { @apply mt-5; }
+  .cuts .cut-name { @apply m-0 pb-1.5 text-base font-semibold text-heading; }
+  .cuts img + .cut-name { @apply pt-5; }
   .credit { @apply whitespace-nowrap opacity-85; }
   .table-wrap { @apply my-8 overflow-x-auto border-y-2 border-heading bg-white; }
   .table-wrap table { @apply m-0 w-full text-left text-[1.02rem] leading-snug; }
