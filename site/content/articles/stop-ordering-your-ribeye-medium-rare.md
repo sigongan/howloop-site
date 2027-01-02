@@ -114,7 +114,7 @@ Trust the direction more than the exact degree. Our 16 is near the top of the ra
 ## How to cook it at home
 
 1. **Buy it thick.** Get 1½ inches or more, or the middle is done before the outside is brown. Look at the wedge as well. Steaks from the shoulder end of the rib carry more of it.
-2. **Salt it early or late.** Salt at least 40 minutes ahead, or right before it cooks. In between, the surface is wet and won’t brown.
+2. **Salt it early or late.** Salt at least 40 minutes ahead, or right before it cooks. In between, [the surface is wet](/youre-ruining-your-steak-10-minutes-before-you-cook-it/) and won’t brown.
 3. **Stand it on its edge.** Hold the steak with tongs, fat side down, in a pan over medium heat. Give it three or four minutes, until that strip is golden.
 4. **Go low.** Put it on a rack in a 250°F (120°C) oven until the middle reads 130°F. Start checking after 30 minutes.
 5. **Sear it hard.** One minute a side in a very hot pan.
